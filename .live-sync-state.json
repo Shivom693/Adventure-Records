@@ -1,0 +1,17 @@
+{
+  "status": "stopped",
+  "startedAt": "2026-11-17T15:12:13.766Z",
+  "liveUrl": "https://music-b2696.web.app",
+  "firebaseProject": "music-b2696",
+  "lastUpdated": "2026-11-17T15:33:09.967Z",
+  "pid": 3264,
+  "currentBatchFiles": [
+    "C:\\Users\\HP\\Desktop\\music\\src\\context\\AuthContext.jsx"
+  ],
+  "lastBuildStatus": "success",
+  "lastHostingDeploy": "2026-11-17T15:33:09.506Z",
+  "lastSuccessfulDeployment": "2026-11-17T15:33:09.966Z",
+  "lastDeploymentDurationSec": "80.4",
+  "lastBackendTestStatus": "passed",
+  "stoppedAt": "2026-11-17T15:37:16.889Z"
+}
