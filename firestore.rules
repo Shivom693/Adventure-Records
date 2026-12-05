@@ -22,13 +22,29 @@ service cloud.firestore {
       return request.auth.token.email != null && request.auth.token.email == 'bhoomiadventure7@gmail.com';
     }
 
+    function isVipFreeAccount() {
+      return request.auth.token.email != null && request.auth.token.email == 'tripathihariom573@gmail.com';
+    }
+
     // User Profiles
     match /users/{userId} {
       allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
-      allow create: if isAuthenticated() && isOwner(userId);
+      allow create: if isAuthenticated() && (
+        isAdmin() || (
+          isOwner(userId) &&
+          (!('role' in request.resource.data) || request.resource.data.role == 'Artist') &&
+          (!('verificationStatus' in request.resource.data) || request.resource.data.verificationStatus == 'None') &&
+          (!('walletBalance' in request.resource.data) || request.resource.data.walletBalance == 0) &&
+          (!('balance' in request.resource.data) || request.resource.data.balance == 0) &&
+          (!('totalRoyalties' in request.resource.data) || request.resource.data.totalRoyalties == 0) &&
+          (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == false)
+        )
+      );
       allow update: if isAuthenticated() && (
         isAdmin() || 
-        (isOwner(userId) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'verificationStatus']))
+        (isOwner(userId) && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'role', 'verificationStatus', 'walletBalance', 'balance', 'totalRoyalties', 'payouts', 'isAdmin'
+        ]))
       );
       allow delete: if isAdmin();
     }
@@ -38,13 +54,25 @@ service cloud.firestore {
       allow read: if isAuthenticated() && (
         resource.data.userId == request.auth.uid || isAdmin()
       );
-      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid && !isFraudFlagged();
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid && !isFraudFlagged() && (
+        isAdmin() || (
+          request.resource.data.status in ['submitted', 'draft', 'pending'] && (
+            isVipFreeAccount() || (
+              request.resource.data.uploadUnlocked == false &&
+              request.resource.data.paymentStatus in ['pending_verification', 'pending']
+            )
+          )
+        )
+      );
       allow update: if isAuthenticated() && (
         isAdmin() || 
         (
           resource.data.userId == request.auth.uid && 
           !isFraudFlagged() &&
-          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status', 'rejectionReason', 'changesRequired', 'paymentStatus', 'uploadUnlocked'])
+          request.resource.data.userId == resource.data.userId &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+            'status', 'rejectionReason', 'changesRequired', 'paymentStatus', 'uploadUnlocked', 'userEmail'
+          ])
         )
       );
       allow delete: if isAdmin();
@@ -56,8 +84,15 @@ service cloud.firestore {
         resource.data.userId == request.auth.uid || isAdmin()
       );
       allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid && !isFraudFlagged();
-      allow update, delete: if isAuthenticated() && (
-        resource.data.userId == request.auth.uid || isAdmin()
+      allow update: if isAuthenticated() && (
+        isAdmin() || (
+          resource.data.userId == request.auth.uid &&
+          !isFraudFlagged() &&
+          request.resource.data.userId == resource.data.userId
+        )
+      );
+      allow delete: if isAuthenticated() && (
+        isAdmin() || (resource.data.userId == request.auth.uid && !isFraudFlagged())
       );
     }
 
@@ -74,7 +109,12 @@ service cloud.firestore {
       allow read: if isAuthenticated() && (
         resource.data.userId == request.auth.uid || isAdmin()
       );
-      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid && !isFraudFlagged();
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && !isFraudFlagged()
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.status == 'Pending';
       allow update, delete: if isAdmin();
     }
 
@@ -83,7 +123,20 @@ service cloud.firestore {
       allow read: if isAuthenticated() && (
         resource.data.userId == request.auth.uid || isAdmin()
       );
-      allow create: if true;
+      allow create: if request.resource.data.keys().hasAll(['subject', 'message', 'email', 'name', 'status'])
+        && request.resource.data.status == 'Open'
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() > 0
+        && request.resource.data.subject.size() <= 200
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 5000
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 2
+        && request.resource.data.email.size() <= 150
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 150;
       allow update, delete: if isAdmin();
     }
 
@@ -95,12 +148,17 @@ service cloud.firestore {
         isAdmin()
       );
       // Customers can only register a newly created PENDING order linked to their own account
-      allow create: if isAuthenticated() 
+      allow create: if isAuthenticated()
+        && !isFraudFlagged()
         && (request.resource.data.userId == request.auth.uid || request.resource.data.userEmail == request.auth.token.email)
         && (
           request.resource.data.status == 'PENDING' ||
           request.resource.data.status == 'CREATED'
-        );
+        )
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && (!('verifiedBy' in request.resource.data) || request.resource.data.verifiedBy == null)
+        && (!('verifiedAt' in request.resource.data) || request.resource.data.verifiedAt == null);
       // Strictly only Backend Admin or authenticated Admin can modify payment status to SUCCESS
       allow update: if isAuthenticated() && isAdmin();
       allow delete: if isAdmin();
@@ -111,7 +169,13 @@ service cloud.firestore {
       allow read: if isAuthenticated() && (
         resource.data.userId == request.auth.uid || isAdmin()
       );
-      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid && !isFraudFlagged();
+      allow create: if isAdmin() || (
+        isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && !isFraudFlagged()
+        && request.resource.data.status in ['PENDING', 'pending', 'CREATED']
+        && (!('subscriptionStatus' in request.resource.data) || request.resource.data.subscriptionStatus in ['PENDING', 'pending'])
+      );
       allow update, delete: if isAdmin();
     }
 

@@ -154,7 +154,7 @@ setInterval(() => {
       ipRequestCounts.set(ip, validTimestamps);
     }
   }
-}, 10 * 60 * 1000);
+}, 10 * 60 * 1000).unref();
 
 app.use((req, res, next) => {
   const ip = req.ip || req.socket.remoteAddress || 'unknown_client';
@@ -198,6 +198,22 @@ const authRateLimiter = (req, res, next) => {
 
 app.use(['/api/auth/login', '/api/auth/admin-login', '/api/auth/signup', '/api/send-otp', '/api/auth/forgot-password', '/api/auth/reset-password', '/api/payments/submit', '/api/notify-payment-submitted'], authRateLimiter);
 
+// Payment order-creation rate limiter (Max 60 order attempts per 15 minutes per IP)
+const paymentOrderRateMap = new Map();
+const PAYMENT_ORDER_LIMIT = 60;
+app.use(['/api/create-order', '/api/razorpay/create-order', '/api/payments/create-order'], (req, res, next) => {
+  const ip = req.ip || req.socket.remoteAddress || 'unknown_client';
+  const now = Date.now();
+  let attempts = paymentOrderRateMap.get(ip) || [];
+  attempts = attempts.filter(ts => now - ts < AUTH_RATE_LIMIT_WINDOW);
+  if (attempts.length >= PAYMENT_ORDER_LIMIT) {
+    return res.status(429).json({ success: false, message: 'Too many payment order requests. Please wait a few minutes.' });
+  }
+  attempts.push(now);
+  paymentOrderRateMap.set(ip, attempts);
+  next();
+});
+
 // Ensure DB is initialized on first request (essential for serverless platforms like Vercel)
 let dbInitPromise = null;
 const ensureDb = () => {
@@ -211,8 +227,11 @@ app.use(async (_req, _res, next) => {
   next();
 });
 
-// Serve static uploaded files
-app.use('/uploads', express.static(getWritableDir('uploads'), {
+// Serve static uploaded files cleanly across frontend origin
+app.use('/uploads', (_req, res, next) => {
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  next();
+}, express.static(getWritableDir('uploads'), {
   maxAge: '1d',
   etag: true
 }));

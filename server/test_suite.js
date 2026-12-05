@@ -481,6 +481,47 @@ async function runTests() {
     assert(resNamespaced.status === 200 || resNamespaced.status === 401, 'Namespaced /api/razorpay/create-order responds correctly (200 or 401)');
   }
 
+  console.log('\n--- SUITE 8: AUTH HARDENING & PRIVILEGE ESCALATION PROTECTION ---');
+  {
+    // 1. /api/auth/firebase-sync rejects unauthenticated spoof attempt without ID token
+    const resSpoofSync = await fetch(`${BASE_URL}/api/auth/firebase-sync`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'adventureof693@gmail.com',
+        role: 'Admin',
+        firebaseUid: 'spoofed_uid'
+      })
+    });
+    assert(resSpoofSync.status === 401, 'Blocks unauthenticated /api/auth/firebase-sync spoof attempt (401)');
+
+    // 2. /api/auth/firebase-sync rejects forged Firebase ID token
+    const resBadTokenSync = await fetch(`${BASE_URL}/api/auth/firebase-sync`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'adventureof693@gmail.com',
+        idToken: 'forged.jwt.token'
+      })
+    });
+    assert(resBadTokenSync.status === 401, 'Rejects forged Firebase ID token in /api/auth/firebase-sync (401)');
+
+    // 3. /api/auth/signup never elevates user to Admin even if role: "Admin" supplied
+    const attackerEmail = `attacker_${Date.now()}@gmail.com`;
+    await fetch(`${BASE_URL}/api/auth/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: attackerEmail,
+        password: 'StrongPassword#2026',
+        name: 'Test Role Guard',
+        role: 'Admin'
+      })
+    });
+    const createdAttacker = await db.users.findOne({ email: attackerEmail });
+    assert(createdAttacker && createdAttacker.role === 'Artist', 'Signup ignores role="Admin" and assigns "Artist"');
+  }
+
   console.log('\n========================================================');
   console.log(`🎉 ALL ${passedTests}/${totalTests} TESTS PASSED SUCCESSFULLY!`);
   console.log('========================================================\n');

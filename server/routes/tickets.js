@@ -106,7 +106,7 @@ setInterval(() => {
       ticketRateLimitMap.set(ip, valid);
     }
   }
-}, 10 * 60 * 1000);
+}, 10 * 60 * 1000).unref();
 
 const ticketRateLimiter = (req, res, next) => {
   const ip = req.ip || req.socket.remoteAddress || 'unknown_ip';

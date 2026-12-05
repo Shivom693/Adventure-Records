@@ -4,20 +4,11 @@ import { ShieldCheck, Mail, Lock, AlertCircle, RefreshCw, Key, Eye, EyeOff, Chec
 import { API_URL } from '../config';
 
 // Fetch with a custom timeout (ms)
-const fetchWithTimeout = (url, options, timeoutMs = 70000) => {
+const fetchWithTimeout = (url, options, timeoutMs = 25000) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   return fetch(url, { ...options, signal: controller.signal })
     .finally(() => clearTimeout(timer));
-};
-
-// Ping the health endpoint to wake Render from sleep (silent, best-effort)
-const wakeServer = async (backendUrl) => {
-  try {
-    await fetchWithTimeout(`${backendUrl}/api/health`, { method: 'GET' }, 65000);
-  } catch (_) {
-    // ignore — we'll surface the error in the login attempt itself
-  }
 };
 
 const AdminLogin = () => {
@@ -56,7 +47,7 @@ const AdminLogin = () => {
     }
   }, [navigate]);
 
-  // Admin Login — with Render cold-start retry logic
+  // Admin Login — connects directly to Vercel backend
   const handleAdminCredentialsSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -77,25 +68,12 @@ const AdminLogin = () => {
     }
 
     setLoading(true);
-    setLoadingMsg('Connecting to server...');
-
-    const backendUrl = API_URL || 'https://adventure-music-backend.onrender.com';
-
-    // 3. Wake up the Render server first (it sleeps after 15min of inactivity)
-    //    This ping ensures the server is awake before we send credentials.
-    const wakePromise = wakeServer(backendUrl);
-
-    // Show user-friendly message after 3s if server hasn't responded yet
-    const msgTimer = setTimeout(() => {
-      setLoadingMsg('Server is waking up, please wait (~30s)...');
-    }, 3000);
-
-    await wakePromise;
-    clearTimeout(msgTimer);
     setLoadingMsg('Authenticating...');
 
+    const backendUrl = API_URL || 'https://adventure-records-backend.vercel.app';
+
     try {
-      // 4. Send credentials to the backend (70s timeout for slow Render cold starts)
+      // Send credentials to the backend
       const response = await fetchWithTimeout(
         `${backendUrl}/api/auth/login`,
         {
@@ -106,7 +84,7 @@ const AdminLogin = () => {
             password: password.trim()
           })
         },
-        70000
+        25000
       );
 
       const data = await response.json();
@@ -118,7 +96,7 @@ const AdminLogin = () => {
         return;
       }
 
-      // 5. Enforce Admin role on client (server returns user with role field)
+      // Enforce Admin role on client (server validates role inside signed JWT too)
       if (!data.user || data.user.role !== 'Admin') {
         setError('Unauthorized. Access restricted to authorized platform administrators only.');
         generateCaptcha();
@@ -126,13 +104,14 @@ const AdminLogin = () => {
         return;
       }
 
-      // 6. Store JWT token and user info
+      // Store JWT token and user info
       const userResponse = { ...data.user };
       delete userResponse.password;
       delete userResponse.otpCode;
       delete userResponse.resetOtpCode;
 
       localStorage.setItem('token', data.token);
+      localStorage.setItem('tokenSource', 'backend');
       localStorage.setItem('user', JSON.stringify(userResponse));
       window.dispatchEvent(new Event('auth-change'));
 

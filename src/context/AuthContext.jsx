@@ -204,19 +204,30 @@ export const AuthProvider = ({ children }) => {
     return profile;
   };
 
-  const syncWithBackend = async (profile) => {
+  const syncWithBackend = async (profile, fbUser = null) => {
     if (!profile?.email) return;
     try {
       const backendUrl = API_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      let idToken = '';
+      if (fbUser && typeof fbUser.getIdToken === 'function') {
+        idToken = await fbUser.getIdToken();
+      } else if (auth?.currentUser) {
+        idToken = await auth.currentUser.getIdToken();
+      }
+      if (!idToken) return;
+
       const res = await fetch(`${backendUrl}/api/auth/firebase-sync`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${idToken}`
+        },
         body: JSON.stringify({
           email: profile.email,
           name: profile.name,
           artistName: profile.artistName,
-          role: profile.role,
-          firebaseUid: profile.uid
+          firebaseUid: profile.uid,
+          idToken
         })
       });
       if (res.ok) {
@@ -239,7 +250,7 @@ export const AuthProvider = ({ children }) => {
     await setPersistence(auth, browserLocalPersistence);
     const result = await signInWithPopup(auth, googleProvider);
     const profile = await buildUserProfile(result.user);
-    await syncWithBackend(profile);
+    await syncWithBackend(profile, result.user);
     setUser(profile);
     setFirebaseUser(result.user);
     window.dispatchEvent(new Event('auth-change'));
@@ -257,7 +268,7 @@ export const AuthProvider = ({ children }) => {
       await updateProfile(userCredential.user, { displayName: name.trim() });
     }
     const profile = await buildUserProfile(userCredential.user);
-    await syncWithBackend(profile);
+    await syncWithBackend(profile, userCredential.user);
     setUser(profile);
     setFirebaseUser(userCredential.user);
     window.dispatchEvent(new Event('auth-change'));

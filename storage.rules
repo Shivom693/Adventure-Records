@@ -17,28 +17,37 @@ service firebase.storage {
       );
     }
 
+    function isFraudFlagged() {
+      return request.auth.token.email != null && request.auth.token.email == 'bhoomiadventure7@gmail.com';
+    }
+
     // User Audio WAV/FLAC Files (max 50 MB per file)
     match /audio/{userId}/{allPaths=**} {
       allow read: if isOwner(userId) || isAdmin();
       allow write: if isOwner(userId)
+        && !isFraudFlagged()
+        && request.resource.size > 0
         && request.resource.size < 50 * 1024 * 1024
         && (request.resource.contentType.matches('audio/.*')
             || request.resource.contentType == 'application/octet-stream');
-      allow delete: if isOwner(userId) || isAdmin();
+      allow delete: if (isOwner(userId) && !isFraudFlagged()) || isAdmin();
     }
 
     // User Release Artwork Images (max 10 MB per file)
     match /artwork/{userId}/{allPaths=**} {
       allow read: if true; // Public artwork display for store ingestion
       allow write: if isOwner(userId)
+        && !isFraudFlagged()
+        && request.resource.size > 0
         && request.resource.size < 10 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
-      allow delete: if isOwner(userId) || isAdmin();
+      allow delete: if (isOwner(userId) && !isFraudFlagged()) || isAdmin();
     }
 
     // Support Ticket Document Attachments (max 5 MB per file, JPG/PNG/PDF only)
     match /support_attachments/{ticketId}/{allPaths=**} {
-      allow create: if request.resource.size < 5 * 1024 * 1024
+      allow create: if request.resource.size > 0
+        && request.resource.size < 5 * 1024 * 1024
         && (request.resource.contentType.matches('image/(jpeg|png|jpg)') 
             || request.resource.contentType == 'application/pdf');
       allow read: if isAdmin();
@@ -50,9 +59,11 @@ service firebase.storage {
     match /payment_proofs/{userId}/{allPaths=**} {
       allow read: if isOwner(userId) || isAdmin();
       allow write: if isOwner(userId)
+        && !isFraudFlagged()
+        && request.resource.size > 0
         && request.resource.size < 5 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
-      allow delete: if isOwner(userId) || isAdmin();
+      allow delete: if (isOwner(userId) && !isFraudFlagged()) || isAdmin();
     }
 
     // Deny all other paths by default

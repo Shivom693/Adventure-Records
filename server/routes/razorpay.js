@@ -195,10 +195,36 @@ router.post('/verify-payment', async (req, res) => {
 
     console.log(`✅ [RAZORPAY SIGNATURE VERIFIED] Payment ${resolvedPaymentId} for order ${resolvedOrderId}`);
 
-    // If verified, mark payment as paid & unlock release in database
+    // If verified, verify consistency against stored order record if present
     const internalOrderId = `AR_RZP_${resolvedOrderId}`;
     const verifiedAt = new Date().toISOString();
-    const rupees = amount ? Math.round(Number(amount)) / 100 : undefined;
+    let rupees = amount ? Math.round(Number(amount)) / 100 : undefined;
+
+    try {
+      const { db } = await import('../db/dbFallback.js');
+      const existingOrder = await db.payments.findOne({ orderId: internalOrderId });
+      if (existingOrder) {
+        if (existingOrder.amountPaise && amount && Math.round(Number(amount)) !== Number(existingOrder.amountPaise)) {
+          return res.status(400).json({
+            success: false,
+            error: 'Verified amount mismatch with original order.',
+            message: 'Verified amount does not match original order amount.'
+          });
+        }
+        if (existingOrder.status === 'SUCCESS') {
+          return res.status(200).json({
+            success: true,
+            message: 'Payment already verified.',
+            payment_id: existingOrder.gatewayPaymentId || resolvedPaymentId,
+            order_id: resolvedOrderId,
+            verifiedAt: existingOrder.verifiedAt || verifiedAt
+          });
+        }
+        if (!rupees && existingOrder.amount) {
+          rupees = existingOrder.amount;
+        }
+      }
+    } catch (_) {}
 
     try {
       await syncPaymentSuccess({

@@ -38,7 +38,63 @@ setInterval(() => {
       record.count = 0;
     }
   }
-}, 30 * 60 * 1000);
+}, 30 * 60 * 1000).unref();
+
+// Cached Google Public Keys for cryptographic Firebase ID Token verification
+let firebaseCertCache = { certs: null, expiresAt: 0 };
+const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || 'music-b2696';
+
+async function verifyFirebaseIdToken(idToken) {
+  if (!idToken || typeof idToken !== 'string') {
+    throw new Error('Missing Firebase ID token.');
+  }
+
+  // 1. Prefer Firebase Admin SDK if configured with service account
+  try {
+    const { getApps } = await import('firebase-admin/app');
+    if (getApps().length > 0) {
+      const { getAuth } = await import('firebase-admin/auth');
+      return await getAuth().verifyIdToken(idToken);
+    }
+  } catch (_) {}
+
+  // 2. Cryptographically verify JWT signature using Google's public x509 certificates
+  const decodedComplete = jwt.decode(idToken, { complete: true });
+  const kid = decodedComplete?.header?.kid;
+  if (!kid || decodedComplete?.header?.alg !== 'RS256') {
+    throw new Error('Invalid Firebase ID token format.');
+  }
+
+  if (!firebaseCertCache.certs || Date.now() >= firebaseCertCache.expiresAt) {
+    const certRes = await fetch('https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com');
+    if (!certRes.ok) {
+      throw new Error('Unable to fetch Google public keys to verify Firebase token.');
+    }
+    const cacheControl = certRes.headers.get('cache-control') || '';
+    const maxAgeMatch = cacheControl.match(/max-age=(\d+)/i);
+    const maxAgeMs = maxAgeMatch ? Number(maxAgeMatch[1]) * 1000 : 3600 * 1000;
+    firebaseCertCache = {
+      certs: await certRes.json(),
+      expiresAt: Date.now() + maxAgeMs
+    };
+  }
+
+  const publicCert = firebaseCertCache.certs?.[kid];
+  if (!publicCert) {
+    throw new Error('Firebase token key ID not recognized.');
+  }
+
+  const verified = jwt.verify(idToken, publicCert, {
+    algorithms: ['RS256'],
+    audience: FIREBASE_PROJECT_ID,
+    issuer: `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`
+  });
+
+  if (!verified?.sub) {
+    throw new Error('Invalid Firebase token subject.');
+  }
+  return verified;
+}
 
 const checkLoginAttempts = (ip) => {
   const record = loginAttempts.get(ip);
@@ -120,12 +176,14 @@ router.post('/signup', async (req, res) => {
       loginHistory: []
     };
 
+    const safeRole = role === 'Label' ? 'Label' : 'Artist';
+
     const newUser = await db.users.create({
       email,
       password: hashedPassword,
       name: name || '',
       artistName: artistName || name || 'New Artist',
-      role: role || 'Artist',
+      role: safeRole,
       phone: phone || '',
       ...defaultStats
     });
@@ -356,17 +414,45 @@ router.post('/admin-login', async (req, res) => {
   }
 });
 
-// 6. SOCIAL / GOOGLE SYNC ROUTE
+// 6. SOCIAL / GOOGLE SYNC ROUTE (Cryptographically verifies Firebase ID token)
 router.post('/firebase-sync', async (req, res) => {
-  const { email, name, artistName, role, phone, firebaseUid } = req.body;
+  const { email, name, artistName, phone, firebaseUid, idToken: bodyToken } = req.body;
+  const authHeader = req.headers['authorization'];
+  const bearerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const idToken = bodyToken || bearerToken;
   const ip = req.ip || req.socket.remoteAddress;
 
-  if (!email) {
-    return res.status(400).json({ message: 'Email is required for syncing.' });
+  if (!idToken) {
+    return res.status(401).json({ message: 'Valid Firebase ID token is required.' });
   }
 
+  let verifiedClaims;
   try {
-    let user = await db.users.findOne({ email });
+    verifiedClaims = await verifyFirebaseIdToken(idToken);
+  } catch (err) {
+    return res.status(401).json({ message: 'Invalid or expired Firebase ID token.' });
+  }
+
+  const verifiedEmail = String(verifiedClaims.email || '').toLowerCase().trim();
+  const verifiedUid = String(verifiedClaims.uid || verifiedClaims.sub || '').trim();
+
+  if (!verifiedEmail) {
+    return res.status(401).json({ message: 'Verified email claim missing from Firebase token.' });
+  }
+
+  if (email && String(email).toLowerCase().trim() !== verifiedEmail) {
+    return res.status(403).json({ message: 'Forbidden. Email does not match verified Firebase token.' });
+  }
+
+  if (firebaseUid && String(firebaseUid).trim() !== verifiedUid) {
+    return res.status(403).json({ message: 'Forbidden. UID does not match verified Firebase token.' });
+  }
+
+  const adminEmail = (process.env.ADMIN_EMAIL || 'adventureof693@gmail.com').toLowerCase().trim();
+  const resolvedRole = verifiedEmail === adminEmail ? 'Admin' : 'Artist';
+
+  try {
+    let user = await db.users.findOne({ email: verifiedEmail });
 
     if (!user) {
       const defaultStats = {
@@ -382,18 +468,18 @@ router.post('/firebase-sync', async (req, res) => {
       };
 
       user = await db.users.create({
-        email,
-        name: name || '',
-        artistName: artistName || name || 'Google Artist',
-        role: role || 'Artist',
+        email: verifiedEmail,
+        name: name || verifiedClaims.name || '',
+        artistName: artistName || name || verifiedClaims.name || 'Google Artist',
+        role: resolvedRole,
         phone: phone || '',
-        firebaseUid,
+        firebaseUid: verifiedUid,
         ...defaultStats
       });
     } else {
-      // Sync UID & Append session log
-      const updates = { isActive: true };
-      if (firebaseUid && !user.firebaseUid) updates.firebaseUid = firebaseUid;
+      // Sync UID & Append session log (never elevate role from client input)
+      const updates = { isActive: true, role: resolvedRole };
+      if (verifiedUid && !user.firebaseUid) updates.firebaseUid = verifiedUid;
       
       const loginLogs = [...(user.loginHistory || [])];
       loginLogs.unshift({ ip, userAgent: 'Google Sign-in popup Auth', timestamp: new Date().toISOString() });
@@ -403,13 +489,15 @@ router.post('/firebase-sync', async (req, res) => {
     }
 
     const token = jwt.sign(
-      { id: user._id || user.id, email: user.email, role: user.role }, 
+      { id: user._id || user.id, email: user.email, role: resolvedRole }, 
       getJwtSecret(), 
       { expiresIn: '12h' }
     );
 
-    const userResponse = { ...user };
+    const userResponse = { ...user, role: resolvedRole };
     delete userResponse.password;
+    delete userResponse.otpCode;
+    delete userResponse.resetOtpCode;
 
     res.status(200).json({
       message: 'Firebase sync successful!',
