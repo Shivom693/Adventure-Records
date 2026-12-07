@@ -1,66 +1,7 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Check, Star, ChevronDown, Music, Disc, Disc2 } from 'lucide-react';
+import { Star, ChevronDown } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
-
-const pricingPlans = [
-  {
-    icon: <Music className="w-6 h-6 text-emerald-500" />,
-    emoji: '🎵',
-    name: 'SINGLE',
-    price: '₹100',
-    period: 'Release',
-    subtitle: 'For one-track releases',
-    features: [
-      'Worldwide digital distribution',
-      'Release delivery to supported platforms',
-      'ISRC support',
-      'UPC/EAN support',
-      'Release metadata management',
-      'Basic release analytics'
-    ],
-    cta: 'Release a Single',
-    popular: false
-  },
-  {
-    icon: <Disc className="w-6 h-6 text-sky-500" />,
-    emoji: '💿',
-    name: 'EP',
-    price: '₹500',
-    period: 'Release',
-    subtitle: 'For 2–6 track releases',
-    features: [
-      'Worldwide digital distribution',
-      'Release delivery to supported platforms',
-      'ISRC support',
-      'UPC/EAN support',
-      'Complete metadata management',
-      'Release analytics',
-      'Catalog management'
-    ],
-    cta: 'Distribute Your EP',
-    popular: true
-  },
-  {
-    icon: <Disc2 className="w-6 h-6 text-purple-500" />,
-    emoji: '💽',
-    name: 'ALBUM',
-    price: '₹1,000',
-    period: 'Release',
-    subtitle: 'For 7+ track releases',
-    features: [
-      'Worldwide digital distribution',
-      'Release delivery to supported platforms',
-      'ISRC support',
-      'UPC/EAN support',
-      'Complete metadata management',
-      'Release analytics',
-      'Catalog management'
-    ],
-    cta: 'Distribute Your Album',
-    popular: false
-  }
-];
+import PricingCardsGrid from '../components/PricingCardsGrid';
 
 const faqs = [
   {
@@ -100,7 +41,7 @@ const Pricing = () => {
       />
 
       {/* Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 text-center space-y-4">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 text-center space-y-4">
         <div className="minimal-badge mx-auto">One-Time Payment Per Release</div>
         <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#050315] dark:text-white tracking-tight">
           Distribution Pricing
@@ -113,85 +54,33 @@ const Pricing = () => {
         </p>
       </section>
 
-      {/* Pricing Cards Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mb-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
-          {pricingPlans.map((plan, idx) => (
-            <div
-              key={idx}
-              className={`minimal-card p-8 flex flex-col justify-between relative transition-all duration-300 ${
-                plan.popular 
-                  ? 'border-black dark:border-white/40 shadow-xl bg-white dark:bg-[#141418] ring-1 ring-black/10 dark:ring-white/20' 
-                  : 'bg-white dark:bg-[#141418]'
-              }`}
-            >
-              {plan.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-black dark:bg-white text-white dark:text-black font-extrabold text-[10px] uppercase tracking-widest border border-black dark:border-white shadow-md">
-                  Most Popular
-                </span>
-              )}
-
-              <div className="space-y-6">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-2xl">{plan.emoji}</span>
-                    <h3 className="font-heading font-black text-2xl text-[#050315] dark:text-white tracking-wide">{plan.name}</h3>
-                  </div>
-                  <p className="text-zinc-600 dark:text-zinc-400 text-xs font-medium">{plan.subtitle}</p>
-                </div>
-
-                <div className="border-b border-black/15 dark:border-white/15 pb-6">
-                  <span className="font-heading font-black text-4xl text-[#050315] dark:text-white">{plan.price}</span>
-                  <span className="text-zinc-500 dark:text-zinc-400 text-xs font-semibold"> / {plan.period}</span>
-                </div>
-
-                <ul className="space-y-3 text-xs text-[#050315] dark:text-zinc-200">
-                  {plan.features.map((feat, fIdx) => (
-                    <li key={fIdx} className="flex items-center gap-2.5">
-                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 font-bold" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="pt-8">
-                <Link
-                  to="/upload"
-                  className={`block w-full py-4 rounded-xl font-bold text-center text-xs tracking-wide transition-all ${
-                    plan.popular 
-                      ? 'btn-primary shadow-lg' 
-                      : 'btn-secondary'
-                  }`}
-                >
-                  {plan.cta} →
-                </Link>
-              </div>
-            </div>
-          ))}
+      {/* Highlighted Pricing Cards Grid */}
+      <section className="py-10 mb-16 border-y border-[#585589]/20 dark:border-white/10 bg-gradient-to-b from-slate-50/80 via-[#585589]/[0.04] to-white dark:from-[#0f0e1c] dark:via-[#121024] dark:to-[#0a0a0c]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <PricingCardsGrid ctaTarget="/upload" />
         </div>
       </section>
 
       {/* ⭐ Simple Pricing. No Confusion Banner */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="minimal-card p-8 sm:p-10 bg-white dark:bg-[#141418] border-black/20 dark:border-white/15 text-center space-y-6">
+        <div className="minimal-card p-8 sm:p-10 bg-white dark:bg-[#141418] border-2 border-[#585589]/35 dark:border-indigo-400/35 shadow-[0_16px_45px_-14px_rgba(88,85,137,0.28)] text-center space-y-6">
           <div className="inline-flex items-center gap-2 text-[#050315] dark:text-white font-extrabold text-lg sm:text-xl">
             <Star className="w-5 h-5 fill-current text-amber-500" />
             <span>Simple Pricing. No Confusion.</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10 space-y-1">
-              <p className="font-heading font-black text-2xl text-[#050315] dark:text-white">₹100</p>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 font-semibold">Single Release</p>
+            <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
+              <p className="font-heading font-black text-3xl text-emerald-700 dark:text-emerald-400">₹100</p>
+              <p className="text-xs text-zinc-700 dark:text-zinc-300 font-bold">Single Release</p>
             </div>
-            <div className="p-4 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10 space-y-1">
-              <p className="font-heading font-black text-2xl text-[#050315] dark:text-white">₹500</p>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 font-semibold">EP Release</p>
+            <div className="p-4 rounded-xl bg-[#585589]/12 dark:bg-indigo-500/15 border border-[#585589]/40 space-y-1">
+              <p className="font-heading font-black text-3xl text-[#050315] dark:text-white">₹500</p>
+              <p className="text-xs text-[#4338ca] dark:text-indigo-300 font-bold">EP Release • Popular</p>
             </div>
-            <div className="p-4 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10 space-y-1">
-              <p className="font-heading font-black text-2xl text-[#050315] dark:text-white">₹1,000</p>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 font-semibold">Album Release</p>
+            <div className="p-4 rounded-xl bg-purple-500/10 border border-purple-500/30 space-y-1">
+              <p className="font-heading font-black text-3xl text-purple-700 dark:text-purple-300">₹1,000</p>
+              <p className="text-xs text-zinc-700 dark:text-zinc-300 font-bold">Album Release</p>
             </div>
           </div>
 

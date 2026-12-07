@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import InteractiveVinyl from '../components/vinyl/InteractiveVinyl';
 import SeoHead from '../components/SeoHead';
+import PricingCardsGrid from '../components/PricingCardsGrid';
 import shivomImg from '../assets/shivom-tripathi.jpg';
 import misfitImg from '../assets/misfit-arya.jpg';
 
@@ -63,59 +64,6 @@ const processSteps = [
     step: "04",
     title: "Track & Earn",
     desc: "Monitor streaming analytics and collect 100% of your earned royalties."
-  }
-];
-
-const pricingPlans = [
-  {
-    name: 'SINGLE',
-    price: '₹100',
-    period: 'Release',
-    description: 'For one-track releases',
-    features: [
-      'Worldwide digital distribution',
-      'Release delivery to supported platforms',
-      'ISRC support',
-      'UPC/EAN support',
-      'Release metadata management',
-      'Basic release analytics'
-    ],
-    cta: 'Release a Single',
-    popular: false
-  },
-  {
-    name: 'EP',
-    price: '₹500',
-    period: 'Release',
-    description: 'For 2–6 track releases',
-    features: [
-      'Worldwide digital distribution',
-      'Release delivery to supported platforms',
-      'ISRC support',
-      'UPC/EAN support',
-      'Complete metadata management',
-      'Release analytics',
-      'Catalog management'
-    ],
-    cta: 'Distribute Your EP',
-    popular: true
-  },
-  {
-    name: 'ALBUM',
-    price: '₹1,000',
-    period: 'Release',
-    description: 'For 7+ track releases',
-    features: [
-      'Worldwide digital distribution',
-      'Release delivery to supported platforms',
-      'ISRC support',
-      'UPC/EAN support',
-      'Complete metadata management',
-      'Release analytics',
-      'Catalog management'
-    ],
-    cta: 'Distribute Your Album',
-    popular: false
   }
 ];
 
@@ -438,61 +386,22 @@ const Home = () => {
       </section>
 
       {/* 7. PRICING SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 border-t border-white/10">
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <div className="minimal-badge">Simple Pricing</div>
-          <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white">
-            Simple distribution. No unnecessary complexity.
-          </h2>
-        </div>
+      <section
+        id="pricing"
+        className="relative py-24 sm:py-28 border-t border-b border-[#585589]/25 dark:border-white/10 bg-gradient-to-b from-slate-50/90 via-[#585589]/[0.04] to-white dark:from-[#0f0e1c] dark:via-[#121024] dark:to-[#0a0a0c]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+            <div className="minimal-badge mx-auto">Simple Pricing • 100% Royalties</div>
+            <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#050315] dark:text-white tracking-tight">
+              Simple distribution. No unnecessary complexity.
+            </h2>
+            <p className="text-zinc-600 dark:text-zinc-300 text-sm sm:text-base max-w-xl mx-auto">
+              Pay once per release with zero annual fees. Keep 100% of every stream and download.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
-          {pricingPlans.map((plan, idx) => (
-            <div
-              key={idx}
-              className={`minimal-card p-8 flex flex-col justify-between relative transition-all duration-300 ${
-                plan.popular ? 'border-[#585589]/50 shadow-[0_0_40px_rgba(88,85,137,0.15)] bg-[#1a1835]' : ''
-              }`}
-            >
-              {plan.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#585589] text-white font-bold text-[10px] uppercase tracking-widest">
-                  Most Popular
-                </span>
-              )}
-
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-heading font-bold text-xl text-white">{plan.name}</h3>
-                  <p className="text-zinc-400 text-xs mt-1">{plan.description}</p>
-                </div>
-
-                <div className="border-b border-white/10 pb-6">
-                  <span className="font-heading font-extrabold text-3xl text-white">{plan.price}</span>
-                  <span className="text-zinc-500 text-xs"> / {plan.period}</span>
-                </div>
-
-                <ul className="space-y-3 text-xs text-zinc-300">
-                  {plan.features.map((feat, fIdx) => (
-                    <li key={fIdx} className="flex items-center gap-2.5">
-                      <Check className="w-4 h-4 text-[#585589] shrink-0" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="pt-8">
-                <Link
-                  to={plan.name === 'LABEL' ? '/contact' : '/signup'}
-                  className={`block w-full py-3.5 rounded-xl font-semibold text-center text-xs transition-all ${
-                    plan.popular ? 'btn-primary' : 'btn-secondary'
-                  }`}
-                >
-                  {plan.cta}
-                </Link>
-              </div>
-            </div>
-          ))}
+          <PricingCardsGrid ctaTarget="/signup" />
         </div>
       </section>
 
