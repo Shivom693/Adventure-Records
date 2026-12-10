@@ -262,12 +262,12 @@ const Chatbot = () => {
 
           {/* Quick Suggestions Pills (Shown when conversation is short) */}
           {messages.length <= 2 && (
-            <div className="px-4 pb-2 pt-2 flex flex-wrap gap-2 border-t border-black/5 dark:border-white/5 bg-slate-50 dark:bg-white/2">
+            <div className="px-4 pb-2 pt-2 flex flex-wrap gap-2 border-t border-black/5 dark:border-white/5 bg-slate-50 dark:bg-white/[0.02]">
               {suggestions.map((sug, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleSendMessage(sug)}
-                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-[#585589]/20 border border-black/10 dark:border-white/10 text-[#050315] dark:text-zinc-300 hover:text-black dark:hover:text-white text-[11px] text-left transition-all duration-200 cursor-pointer font-medium shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-[#585589]/20 border border-black/10 dark:border-white/10 text-[#050315] dark:text-zinc-300 hover:text-black dark:hover:text-white text-[11px] text-left transition-all duration-200 cursor-pointer font-medium shadow-sm"
                 >
                   {sug}
                 </button>

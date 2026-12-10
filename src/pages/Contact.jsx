@@ -365,7 +365,7 @@ const Contact = () => {
                     {/* Upload Drop Area */}
                     <div 
                       onClick={() => fileInputRef.current?.click()}
-                      className="border border-dashed border-white/15 hover:border-amber-400/50 rounded-2xl p-4 sm:p-5 text-center cursor-pointer bg-white/2 hover:bg-white/4 transition-all"
+                      className="border border-dashed border-white/15 hover:border-amber-400/50 rounded-2xl p-4 sm:p-5 text-center cursor-pointer bg-black/[0.02] dark:bg-white/[0.02] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] transition-all"
                     >
                       <input
                         ref={fileInputRef}

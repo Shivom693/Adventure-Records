@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Music, Image, CheckCircle2, AlertCircle, ArrowRight, RefreshCw, Lock, ShieldCheck, QrCode, Link2, ExternalLink, Zap, Hourglass } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
-import { auth, db } from '../firebase';
-import { doc, updateDoc } from 'firebase/firestore';
-import { createFirestoreRelease, uploadArtworkToStorage, uploadAudioToStorage, fetchUserPayments, subscribeUserPayments } from '../services/dataService';
+import { Music, Image, CheckCircle2, AlertCircle, ArrowRight, RefreshCw, Lock, Link2, ExternalLink, Zap } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { auth } from '../firebase';
+import { createFirestoreRelease, fetchUserPayments, subscribeUserPayments } from '../services/dataService';
 import UpiPaymentModal from '../components/UpiPaymentModal';
 
 const UploadRelease = () => {
@@ -23,9 +22,6 @@ const UploadRelease = () => {
     explicit: false
   });
 
-  const [audioFile, setAudioFile] = useState(null);
-  const [artworkFile, setArtworkFile] = useState(null);
-  const [artworkPreview, setArtworkPreview] = useState(null);
   const [audioDriveLink, setAudioDriveLink] = useState('');
   const [artworkDriveLink, setArtworkDriveLink] = useState('');
   const [uploading, setUploading] = useState(false);
@@ -37,11 +33,7 @@ const UploadRelease = () => {
 
   // Payment Verification Lock State
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-  const [userPayments, setUserPayments] = useState([]);
   const [paymentVerified, setPaymentVerified] = useState(false);
-  const [paymentPending, setPaymentPending] = useState(false);
-
-  const navigate = useNavigate();
 
   const getReleasePrice = (type) => {
     if (type === 'EP') return 500;
@@ -69,24 +61,19 @@ const UploadRelease = () => {
     // Hard lock & fraud alert for flagged fake accounts
     if (userEmail && userEmail.toLowerCase().trim() === 'bhoomiadventure7@gmail.com') {
       setPaymentVerified(false);
-      setPaymentPending(false);
       setErrors(prev => ({ ...prev, fraud: '⚠️ Account Flagged: Payment submitted under this account was detected as fake. Release uploads are suspended.' }));
       return;
     }
 
     if (userEmail && userEmail.toLowerCase().trim() === 'tripathihariom573@gmail.com') {
       setPaymentVerified(true);
-      setPaymentPending(false);
       return;
     }
 
     const processPayments = (payments) => {
-      setUserPayments(payments);
-
       // A payment unlocks upload if status === 'SUCCESS' or 'verified'
       if (userEmail && userEmail.toLowerCase().trim() === 'bhoomiadventure7@gmail.com') {
         setPaymentVerified(false);
-        setPaymentPending(false);
         return;
       }
 
@@ -95,13 +82,7 @@ const UploadRelease = () => {
         p.amount >= currentPrice
       );
 
-      if (verifiedPay) {
-        setPaymentVerified(true);
-        setPaymentPending(false);
-      } else {
-        setPaymentVerified(false);
-        setPaymentPending(false);
-      }
+      setPaymentVerified(Boolean(verifiedPay));
     };
 
     // 1. Initial Fetch
@@ -122,36 +103,6 @@ const UploadRelease = () => {
     }));
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: null }));
-    }
-  };
-
-  const handleAudioDrop = (e) => {
-    if (!paymentVerified) {
-      setIsPaymentModalOpen(true);
-      return;
-    }
-    const file = e.target.files?.[0];
-    if (file) {
-      if (['audio/wav', 'audio/x-wav', 'audio/flac', 'audio/mpeg', 'audio/mp3'].includes(file.type) || 
-          file.name.endsWith('.wav') || file.name.endsWith('.flac') || file.name.endsWith('.mp3')) {
-        setAudioFile(file);
-        setErrors(prev => ({ ...prev, audio: null }));
-      } else {
-        setErrors(prev => ({ ...prev, audio: 'Please upload a valid WAV, FLAC, or MP3 audio file.' }));
-      }
-    }
-  };
-
-  const handleArtworkDrop = (e) => {
-    if (!paymentVerified) {
-      setIsPaymentModalOpen(true);
-      return;
-    }
-    const file = e.target.files?.[0];
-    if (file) {
-      setArtworkFile(file);
-      setArtworkPreview(URL.createObjectURL(file));
-      setErrors(prev => ({ ...prev, artwork: null }));
     }
   };
 
@@ -284,7 +235,6 @@ const UploadRelease = () => {
   const handlePaymentModalSuccess = (payment) => {
     if (payment?.status === 'SUCCESS' || payment?.status === 'verified' || payment?.method === 'RAZORPAY') {
       setPaymentVerified(true);
-      setPaymentPending(false);
     }
   };
 
@@ -362,7 +312,7 @@ const UploadRelease = () => {
                 Go to Dashboard
               </Link>
               <button 
-                onClick={() => { setSuccess(false); setAudioFile(null); setArtworkFile(null); setArtworkPreview(null); }}
+                onClick={() => { setSuccess(false); }}
                 className="btn-secondary px-6 py-3 rounded-xl text-xs font-semibold"
               >
                 Create Another Release

@@ -112,12 +112,28 @@ const RazorpayCheckout = ({
 
     const identity = resolveUserIdentity(userId, userEmail, customerName);
 
+    const buildAuthHeaders = async () => {
+      const headers = { 'Content-Type': 'application/json' };
+      try {
+        let token = '';
+        if (auth?.currentUser && typeof auth.currentUser.getIdToken === 'function') {
+          token = await auth.currentUser.getIdToken();
+        } else {
+          token = localStorage.getItem('token') || '';
+        }
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+      } catch {
+        // Proceed without token for guest checkout compatibility
+      }
+      return headers;
+    };
+
     // 2. Create order on backend
     let orderData;
     try {
       const res = await fetch(`${API_URL}/api/razorpay/create-order`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await buildAuthHeaders(),
         body: JSON.stringify({
           amount: Math.round(amountRupees) * 100,  // convert to paise
           currency: 'INR',
@@ -186,7 +202,7 @@ const RazorpayCheckout = ({
         try {
           const verifyRes = await fetch(`${API_URL}/api/razorpay/verify-payment`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: await buildAuthHeaders(),
             body: JSON.stringify({
               razorpay_order_id,
               razorpay_payment_id,

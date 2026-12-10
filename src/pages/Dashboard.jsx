@@ -2,16 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { 
   Play, Users, CircleDollarSign, Landmark, Upload, 
-  ShieldCheck, Smartphone, Eye, CheckCircle, Info, Send, 
-  ShieldAlert, UserCheck, KeyRound, Clock, Laptop, FileText, AlertCircle, RefreshCw, MessageSquare
+  CheckCircle, Info, Send, 
+  ShieldAlert, UserCheck, AlertCircle, RefreshCw, MessageSquare
 } from 'lucide-react';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { 
   fetchUserReleases, fetchUserRoyalties, fetchUserPayouts, 
   fetchUserTickets, submitSupportTicket, requestPayoutFirestore 
 } from '../services/dataService';
-import { API_URL } from '../config';
 
 const Dashboard = () => {
   const { user: contextUser, authLoading } = useAuth();
@@ -87,6 +87,29 @@ const Dashboard = () => {
       const uid = currentUser?.uid || currentUser?.id || auth?.currentUser?.uid;
 
       if (uid) {
+        // Hydrate persisted artist profile from Firestore if present
+        if (db) {
+          try {
+            const userDoc = await getDoc(doc(db, 'users', uid));
+            if (userDoc.exists()) {
+              const fsData = userDoc.data();
+              currentUser = { ...currentUser, ...fsData };
+              setUser(currentUser);
+              setProfileData({
+                artistName: currentUser.artistName || currentUser.displayName || '',
+                fullName: currentUser.name || currentUser.fullName || '',
+                phone: currentUser.phone || '',
+                genre: currentUser.genre || 'Pop',
+                bio: currentUser.bio || '',
+                spotifyUrl: currentUser.spotifyUrl || '',
+                instagramUrl: currentUser.instagramUrl || ''
+              });
+            }
+          } catch {
+            // Fall back smoothly to local profile
+          }
+        }
+
         // Run all queries concurrently with timeouts
         const [userReleases, userRoyalties, userPayouts, userTickets] = await Promise.all([
           fetchUserReleases(uid).catch(() => []),
@@ -127,8 +150,13 @@ const Dashboard = () => {
       return;
     }
 
-    if (amount > royalties.totalEarnings) {
-      setPayoutError('Withdrawal amount exceeds available verified balance.');
+    const reservedPayoutsTotal = (Array.isArray(payouts) ? payouts : [])
+      .filter((p) => ['Pending', 'Paid', 'approved'].includes(p.status))
+      .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+    const availableBalance = Math.max(0, Number(royalties.totalEarnings || 0) - reservedPayoutsTotal);
+
+    if (amount > availableBalance) {
+      setPayoutError(`Withdrawal amount exceeds available verified balance (₹${availableBalance.toLocaleString()}).`);
       return;
     }
 
@@ -181,8 +209,8 @@ const Dashboard = () => {
     }
   };
 
-  // Real Profile Update Submit
-  const handleProfileSubmit = (e) => {
+  // Real Profile Update Submit (persists to Cloud Firestore + local cache)
+  const handleProfileSubmit = async (e) => {
     e.preventDefault();
     setProfileError('');
     setProfileSuccess('');
@@ -195,11 +223,7 @@ const Dashboard = () => {
     setSavingProfile(true);
 
     try {
-      const storedUserStr = localStorage.getItem('user');
-      const currentUser = storedUserStr ? JSON.parse(storedUserStr) : {};
-
-      const updatedUser = {
-        ...currentUser,
+      const profileUpdates = {
         artistName: profileData.artistName.trim(),
         name: profileData.fullName.trim(),
         fullName: profileData.fullName.trim(),
@@ -207,17 +231,27 @@ const Dashboard = () => {
         genre: profileData.genre,
         bio: profileData.bio.trim(),
         spotifyUrl: profileData.spotifyUrl.trim(),
-        instagramUrl: profileData.instagramUrl.trim()
+        instagramUrl: profileData.instagramUrl.trim(),
+        updatedAt: new Date().toISOString()
       };
+
+      const uid = user?.uid || user?.id || auth?.currentUser?.uid;
+      if (db && uid) {
+        await setDoc(doc(db, 'users', uid), profileUpdates, { merge: true });
+      }
+
+      const storedUserStr = localStorage.getItem('user');
+      const currentUser = storedUserStr ? JSON.parse(storedUserStr) : {};
+      const updatedUser = { ...currentUser, ...profileUpdates };
 
       localStorage.setItem('user', JSON.stringify(updatedUser));
       setUser(updatedUser);
       window.dispatchEvent(new Event('auth-change'));
 
-      setProfileSuccess('Artist Profile updated successfully!');
+      setProfileSuccess('Artist Profile saved to your account successfully!');
       setTimeout(() => setProfileSuccess(''), 4000);
     } catch (err) {
-      setProfileError('Failed to save profile updates.');
+      setProfileError(err?.message || 'Failed to save profile updates.');
     } finally {
       setSavingProfile(false);
     }
@@ -368,7 +402,7 @@ const Dashboard = () => {
                 Streaming & Royalty Performance
               </h3>
               {(!safeRoyalties.items || safeRoyalties.items.length === 0) ? (
-                <div className="p-12 text-center space-y-4 border border-dashed border-white/10 rounded-2xl bg-white/2">
+                <div className="p-12 text-center space-y-4 border border-dashed border-white/10 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02]">
                   <Info className="w-10 h-10 text-zinc-500 mx-auto" />
                   <h4 className="font-heading font-bold text-base text-white">No Analytics Data Available Yet</h4>
                   <p className="text-zinc-400 text-xs max-w-md mx-auto leading-relaxed">
@@ -420,7 +454,7 @@ const Dashboard = () => {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {releases.map((rel, idx) => (
-                  <div key={idx} className="minimal-card p-6 bg-[#09090d] border-white/10 space-y-4">
+                  <div key={rel.id || idx} className="minimal-card p-6 bg-[#09090d] border-white/10 space-y-4">
                     <div className="flex items-start gap-4">
                       <img 
                         src={rel.artworkUrl || 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=200&auto=format&fit=crop'}
@@ -496,7 +530,7 @@ const Dashboard = () => {
             </div>
 
             {payouts.length === 0 ? (
-              <div className="p-10 text-center space-y-3 border border-dashed border-white/10 rounded-2xl bg-white/2">
+              <div className="p-10 text-center space-y-3 border border-dashed border-white/10 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02]">
                 <Landmark className="w-10 h-10 text-zinc-500 mx-auto" />
                 <h4 className="font-heading font-bold text-base text-white">No Payout History Yet</h4>
                 <p className="text-zinc-400 text-xs max-w-sm mx-auto">
@@ -506,7 +540,7 @@ const Dashboard = () => {
             ) : (
               <div className="space-y-4">
                 {payouts.map((pay, idx) => (
-                  <div key={idx} className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+                  <div key={pay.id || idx} className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
                     <div>
                       <p className="font-bold text-white text-sm">₹{pay.amount.toLocaleString()}</p>
                       <p className="text-zinc-400 text-[10px]">{pay.method || 'Bank Transfer'} • {pay.createdAt?.split('T')[0]}</p>
@@ -606,13 +640,13 @@ const Dashboard = () => {
               <h3 className="font-heading font-bold text-lg text-white">Your Tickets ({tickets.length})</h3>
 
               {tickets.length === 0 ? (
-                <div className="p-8 text-center space-y-2 border border-dashed border-white/10 rounded-2xl bg-white/2">
+                <div className="p-8 text-center space-y-2 border border-dashed border-white/10 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02]">
                   <p className="text-zinc-500 text-xs">You're all caught up! No active support tickets.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {tickets.map((tic, idx) => (
-                    <div key={idx} className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs">
+                    <div key={tic.ticketId || tic.id || idx} className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-white">{tic.subject}</span>
                         <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase ${
@@ -774,7 +808,7 @@ const Dashboard = () => {
 
       {/* Payout Request Modal */}
       {payoutModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
           <div className="w-full max-w-md minimal-card rounded-3xl p-8 bg-[#0d0d12] border-white/15 relative space-y-6">
             <h3 className="font-heading font-bold text-xl text-white">Request Earnings Withdrawal</h3>
             

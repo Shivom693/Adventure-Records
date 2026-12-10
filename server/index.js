@@ -23,10 +23,10 @@ dotenv.config();
 
 // Global Crash Prevention & Process Resilience
 process.on('uncaughtException', (err) => {
-  console.error('âš ï¸ High-Traffic Handler: Uncaught Exception:', err.stack || err);
+  console.error('⚠️ High-Traffic Handler: Uncaught Exception:', err.stack || err);
 });
 process.on('unhandledRejection', (reason, promise) => {
-  console.error('âš ï¸ High-Traffic Handler: Unhandled Rejection at:', promise, 'reason:', reason);
+  console.error('⚠️ High-Traffic Handler: Unhandled Rejection at:', promise, 'reason:', reason);
 });
 
 const __filename = fileURLToPath(import.meta.url);

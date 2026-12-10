@@ -39,7 +39,7 @@ const Labels = () => {
         </div>
         <h1 className="font-heading font-black text-4xl sm:text-6xl text-white tracking-tight">
           Scalable Infrastructure for <br />
-          <span className="bg-gradient-to-r from-[#DEDCFF] via-white to-[#585589] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#4338ca] via-[#6366f1] to-[#3b82f6] dark:from-[#DEDCFF] dark:via-white dark:to-[#585589] bg-clip-text text-transparent">
             Record Labels & Imprints
           </span>
         </h1>

@@ -474,6 +474,14 @@
   border-color: rgba(0, 0, 0, 0.14) !important;
 }
 
+/* Light mode subtle dark translucent boxes inside cards */
+.light .minimal-card .bg-black\/30,
+.light .minimal-card .bg-black\/40,
+.light .minimal-card .bg-black\/50,
+.light .minimal-card .bg-black\/60 {
+  background-color: #f8fafc !important;
+}
+
 /* Light mode text contrast overrides (WCAG AA 4.5:1+) */
 .light .text-white {
   color: #09090b !important;

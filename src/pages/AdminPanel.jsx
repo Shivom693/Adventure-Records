@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  ShieldAlert, Settings, BadgeAlert, CheckCircle, RefreshCw, 
-  User as UserIcon, ListMusic, CreditCard, ChevronRight, XCircle,
-  Bot, FileText, Check, AlertTriangle, Eye, ShieldCheck,
-  UserCheck, AlertCircle, MessageSquare, ExternalLink, Paperclip, Zap,
+  ShieldAlert, CheckCircle, RefreshCw, 
+  ListMusic, CreditCard,
+  FileText, Check, AlertTriangle, ShieldCheck,
+  AlertCircle, ExternalLink, Paperclip,
   Copy, Music, Image as ImageIcon, Clock
 } from 'lucide-react';
 import { auth, db } from '../firebase';
@@ -121,23 +121,27 @@ const AdminPanel = () => {
   const loadAdminData = async () => {
     try {
       const storedUserStr = localStorage.getItem('user');
+      const token = localStorage.getItem('token');
+      const tokenSource = localStorage.getItem('tokenSource');
       const authUser = auth?.currentUser;
 
-      if (!storedUserStr && !authUser) {
+      const hasBackendSession = Boolean(storedUserStr && token && tokenSource === 'backend' && !token.startsWith('token_'));
+
+      if (!authUser && !hasBackendSession) {
         navigate('/admin-login');
         return;
       }
 
       let parsedUser = null;
-      if (storedUserStr) {
-        try { parsedUser = JSON.parse(storedUserStr); } catch (e) {}
+      if (hasBackendSession) {
+        try { parsedUser = JSON.parse(storedUserStr); } catch { parsedUser = null; }
       }
       if (!parsedUser && authUser) {
         parsedUser = {
           uid: authUser.uid,
           email: authUser.email,
           artistName: authUser.displayName || 'Owner Console',
-          role: authUser.email === 'adventureof693@gmail.com' ? 'Admin' : 'Artist'
+          role: authUser.email?.toLowerCase().trim() === 'adventureof693@gmail.com' ? 'Admin' : 'Artist'
         };
       }
 
@@ -151,13 +155,14 @@ const AdminPanel = () => {
 
       // 1. Fetch real gateway payments from Firestore & Gateway API
       const allPayments = await fetchAllPaymentsAdmin();
-      // Automatically mark bhoomiadventure7@gmail.com as FAKE / REJECTED in Firestore & UI
+      // Automatically flag bhoomiadventure7@gmail.com as REJECTED (only sync Firestore if not already updated)
       for (const pay of allPayments) {
         if (pay.userEmail && pay.userEmail.toLowerCase().trim() === 'bhoomiadventure7@gmail.com') {
+          const alreadyRejected = pay.status === 'rejected' && pay.rejectedReason;
           pay.status = 'rejected';
           pay.rejectedReason = 'Fake payment detected - account flagged by Owner';
           pay.isFraudFlagged = true;
-          if (db && pay.id) {
+          if (!alreadyRejected && db && pay.id) {
             try {
               await updateDoc(doc(db, 'payments', pay.id), {
                 status: 'rejected',
@@ -175,7 +180,9 @@ const AdminPanel = () => {
                   updatedAt: new Date().toISOString()
                 });
               }
-            } catch (e) {}
+            } catch {
+              // Ignore non-existent release target errors
+            }
           }
         }
       }
@@ -183,14 +190,14 @@ const AdminPanel = () => {
 
       // 2. Fetch real releases from Firestore
       const allReleases = await fetchAllReleasesAdmin();
-      // Auto-reject any releases submitted by bhoomiadventure7@gmail.com
       for (const rel of allReleases) {
         if (rel.userEmail && rel.userEmail.toLowerCase().trim() === 'bhoomiadventure7@gmail.com') {
+          const alreadyRejected = rel.status === 'rejected' && rel.paymentStatus === 'rejected' && !rel.uploadUnlocked;
           rel.paymentStatus = 'rejected';
           rel.status = 'rejected';
           rel.rejectionReason = 'Fake payment detected by Owner.';
           rel.uploadUnlocked = false;
-          if (db && rel.id) {
+          if (!alreadyRejected && db && rel.id) {
             try {
               await updateDoc(doc(db, 'releases', rel.id), {
                 paymentStatus: 'rejected',
@@ -199,7 +206,9 @@ const AdminPanel = () => {
                 uploadUnlocked: false,
                 updatedAt: new Date().toISOString()
               });
-            } catch (e) {}
+            } catch {
+              // Non-blocking fallback
+            }
           }
         }
       }
@@ -392,7 +401,7 @@ const AdminPanel = () => {
             </div>
 
             {payments.length === 0 ? (
-              <div className="p-10 text-center space-y-2 border border-dashed border-white/10 rounded-2xl bg-white/2">
+              <div className="p-10 text-center space-y-2 border border-dashed border-white/10 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02]">
                 <p className="text-zinc-500 text-xs">No payment gateway records found.</p>
               </div>
             ) : (
@@ -403,7 +412,7 @@ const AdminPanel = () => {
                   const isFailed = pay.status === 'FAILED' || pay.status === 'rejected' || pay.status === 'CANCELLED';
 
                   return (
-                    <div key={idx} className="p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 hover:border-white/20 transition-all">
+                    <div key={pay.orderId || pay.id || idx} className="p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 hover:border-white/20 transition-all">
                       <div className="space-y-3 flex-1">
                         <div className="flex flex-wrap items-center gap-2.5">
                           {isSuccess && (
@@ -502,7 +511,7 @@ const AdminPanel = () => {
           <div className="minimal-card p-8 bg-[#09090d] border-white/10 space-y-6">
             <h3 className="font-heading font-bold text-lg text-white">Ingestion Review Pipeline</h3>
             {releases.length === 0 ? (
-              <div className="p-10 text-center space-y-2 border border-dashed border-white/10 rounded-2xl bg-white/2">
+              <div className="p-10 text-center space-y-2 border border-dashed border-white/10 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02]">
                 <p className="text-zinc-500 text-xs">No catalog releases in submission queue.</p>
               </div>
             ) : (
@@ -513,7 +522,7 @@ const AdminPanel = () => {
                   const artistName = rel.primaryArtist || rel.artistName || 'Unknown Artist';
 
                   return (
-                    <div key={idx} className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4 hover:border-white/20 transition-all">
+                    <div key={rel.id || idx} className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4 hover:border-white/20 transition-all">
                       {/* Top Header Row: Artwork, Title, Artist, Metadata, Status, Actions */}
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-start gap-4">
@@ -763,13 +772,13 @@ const AdminPanel = () => {
           <div className="minimal-card p-8 bg-[#09090d] border-white/10 space-y-6">
             <h3 className="font-heading font-bold text-lg text-white">Support Tickets Queue</h3>
             {tickets.length === 0 ? (
-              <div className="p-10 text-center space-y-2 border border-dashed border-white/10 rounded-2xl bg-white/2">
+              <div className="p-10 text-center space-y-2 border border-dashed border-white/10 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02]">
                 <p className="text-zinc-500 text-xs">No open support tickets.</p>
               </div>
             ) : (
               <div className="space-y-4">
                 {tickets.map((tic, idx) => (
-                  <div key={idx} className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                  <div key={tic.ticketId || tic.id || idx} className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
@@ -807,7 +816,7 @@ const AdminPanel = () => {
 
                     {/* Attachments Section */}
                     {tic.attachments && tic.attachments.length > 0 && (
-                      <div className="p-3 rounded-xl bg-white/3 border border-white/10 space-y-1.5">
+                      <div className="p-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-white/10 space-y-1.5">
                         <span className="text-[10px] text-zinc-400 uppercase font-semibold block">Attached Documents ({tic.attachments.length}):</span>
                         <div className="flex flex-wrap gap-2">
                           {tic.attachments.map((att, aIdx) => {
@@ -857,7 +866,7 @@ const AdminPanel = () => {
 
       {/* Payment Action Modal */}
       {selectedPayment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4 font-outfit">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-outfit">
           <div className="w-full max-w-md minimal-card rounded-3xl p-8 bg-[#0d0d12] border-white/15 space-y-6">
             <div>
               <h3 className="font-heading font-bold text-xl text-white">
@@ -919,7 +928,7 @@ const AdminPanel = () => {
 
       {/* Release Review Modal */}
       {selectedRelease && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4 font-outfit overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-outfit overflow-y-auto">
           <div className="w-full max-w-lg minimal-card rounded-3xl p-8 bg-[#0d0d12] border-white/15 space-y-6 my-auto max-h-[92vh] overflow-y-auto">
             <div className="flex items-start gap-4 pb-3 border-b border-white/10">
               <img 
