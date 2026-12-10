@@ -143,7 +143,7 @@ export function createVinylTextures() {
   // Speed Badge: 33 ⅓ RPM • STEREO
   ctx.fillStyle = '#ffffff';
   ctx.font = '700 38px "Outfit", sans-serif';
-  ctx.fillText('★ 33 ⅓ RPM  •  HIGH FIDELITY STEREO ★', center, center + 330);
+  ctx.fillText('33 ⅓ RPM  •  HIGH FIDELITY STEREO', center, center + 330);
 
   // Center Spindle Hole Metallic Ring
   const holeRadius = size * 0.08;

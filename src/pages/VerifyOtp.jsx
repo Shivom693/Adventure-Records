@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Disc, CheckCircle2, ArrowRight, RefreshCw, AlertCircle, Mail } from 'lucide-react';
+import { CheckCircle2, ArrowRight, RefreshCw, AlertCircle, Mail } from 'lucide-react';
 import { verifyOtpCode, resendOtpCode, maskEmail } from '../services/authService';
 
 const VerifyOtp = () => {

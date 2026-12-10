@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { 
   ShieldAlert, Settings, BadgeAlert, CheckCircle, RefreshCw, 
   User as UserIcon, ListMusic, CreditCard, ChevronRight, XCircle,
-  Sparkles, Bot, FileText, Check, AlertTriangle, Eye, ShieldCheck,
+  Bot, FileText, Check, AlertTriangle, Eye, ShieldCheck,
   UserCheck, AlertCircle, MessageSquare, ExternalLink, Paperclip, Zap,
   Copy, Music, Image as ImageIcon, Clock
 } from 'lucide-react';
@@ -427,7 +427,7 @@ const AdminPanel = () => {
                           ) : null}
 
                           <span className="text-xs text-zinc-400 font-semibold uppercase tracking-wider">
-                            {pay.paymentType === 'release' ? '🎵 Release Distribution' : '⭐ Subscription Plan'}
+                            {pay.paymentType === 'release' ? '🎵 Release Distribution' : 'Subscription Plan'}
                           </span>
                         </div>
 
@@ -948,8 +948,7 @@ const AdminPanel = () => {
               const { audioLink, artworkLink } = getDriveLinkData(selectedRelease);
               return (
                 <div className="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-3">
-                  <h4 className="text-xs font-bold text-zinc-300 uppercase tracking-wider flex items-center gap-2">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                  <h4 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
                     Submitted Verification Files
                   </h4>
 

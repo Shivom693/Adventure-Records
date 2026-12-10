@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Music, CheckCircle2, ShieldCheck, HelpCircle, ChevronDown, 
-  ArrowRight, Disc, Disc2, Star, AlertCircle, FileText, Lock
+  ArrowRight, AlertCircle, FileText, Lock
 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
@@ -146,8 +146,8 @@ const FreeMusicDistribution = () => {
               </p>
             </div>
             <div className="space-y-2">
-              <h3 className="font-bold text-white flex items-center gap-2">
-                <Disc className="w-4 h-4 text-[#DEDCFF]" /> Cover Artwork Specifications
+              <h3 className="font-bold text-white">
+                Cover Artwork Specifications
               </h3>
               <p className="text-zinc-400 text-xs leading-relaxed">
                 Square image (3000 × 3000 pixels) in JPG or PNG format, RGB color mode. Artwork must not contain social media handles, pricing text, or blurry elements.

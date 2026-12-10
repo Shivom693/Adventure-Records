@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Disc, FileText, Search, ArrowUp, CheckCircle, Mail, MapPin, Globe, AlertTriangle, ListChecks, HelpCircle } from 'lucide-react';
+import { FileText, Search, ArrowUp, CheckCircle, Mail, MapPin, Globe, AlertTriangle, ListChecks, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const isrcSections = [
@@ -420,8 +420,8 @@ const IsrcRules = () => {
 
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-center space-y-4">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold uppercase tracking-wider mb-2">
-          <Disc className="w-4 h-4" /> Identifier Guidelines
+        <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold uppercase tracking-wider mb-2">
+          Identifier Guidelines
         </div>
         <h1 className="font-orbitron font-black text-3xl sm:text-5xl text-white">
           UPC / ISRC <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">RULES</span>

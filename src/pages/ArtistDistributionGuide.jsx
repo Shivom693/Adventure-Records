@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Music, CheckCircle2, ShieldCheck, ChevronDown, ArrowRight, UserCheck, Sparkles, Award } from 'lucide-react';
+import { Music, CheckCircle2, ShieldCheck, ChevronDown, ArrowRight, UserCheck, Award } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const faqs = [
@@ -93,7 +93,6 @@ const ArtistDistributionGuide = () => {
             </p>
           </div>
           <div className="minimal-card p-6 bg-[#0d0d12] space-y-3">
-            <Sparkles className="w-8 h-8 text-[#DEDCFF]" />
             <h2 className="font-bold text-white text-lg">Instant Global Reach</h2>
             <p className="text-zinc-400 text-xs leading-relaxed">
               Distribute to 150+ streaming platforms across 200+ countries, putting your music directly into the ears of global fans.

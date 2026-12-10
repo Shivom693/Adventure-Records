@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Music, Star, Zap, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Music, Zap, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
 import shivomImg from '../assets/shivom-tripathi.jpg';
 import misfitImg from '../assets/misfit-arya.jpg';
 
@@ -55,7 +55,7 @@ const Artists = () => {
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 text-center space-y-4">
         <div className="minimal-badge mx-auto">
-          <Sparkles className="w-4 h-4 text-[#DEDCFF]" /> Empowering Independent Creators
+          Empowering Independent Creators
         </div>
         <h1 className="font-heading font-black text-4xl sm:text-6xl text-white tracking-tight">
           Built for <span className="bg-gradient-to-r dark:from-[#DEDCFF] dark:via-white dark:to-[#585589] from-[#4338ca] via-[#6366f1] to-[#3b82f6] bg-clip-text text-transparent">Independent Artists</span>

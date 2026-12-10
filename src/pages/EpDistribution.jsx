@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Music, CheckCircle2, ChevronDown, ArrowRight, Disc2 } from 'lucide-react';
+import { Music, CheckCircle2, ChevronDown, ArrowRight } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const EpDistribution = () => {
@@ -83,9 +83,6 @@ const EpDistribution = () => {
 
         {/* Pricing Box */}
         <div className="minimal-card p-8 bg-[#09090d] border border-[#585589]/40 text-center space-y-4">
-          <div className="inline-flex items-center justify-center p-4 rounded-full bg-[#585589]/20 text-[#DEDCFF] mb-2">
-            <Disc2 className="w-10 h-10" />
-          </div>
           <h2 className="font-heading font-bold text-2xl text-white">EP Distribution Plan</h2>
           <div className="font-heading font-black text-5xl text-white">₹500 <span className="text-sm font-normal text-zinc-400">/ one-time</span></div>
           <p className="text-zinc-400 text-xs sm:text-sm max-w-md mx-auto">

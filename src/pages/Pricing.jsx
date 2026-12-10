@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Star, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import PricingCardsGrid from '../components/PricingCardsGrid';
 
@@ -61,12 +61,11 @@ const Pricing = () => {
         </div>
       </section>
 
-      {/* ⭐ Simple Pricing. No Confusion Banner */}
+      {/* Simple Pricing. No Confusion Banner */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="minimal-card p-8 sm:p-10 bg-white dark:bg-[#141418] border-2 border-[#585589]/35 dark:border-indigo-400/35 shadow-[0_16px_45px_-14px_rgba(88,85,137,0.28)] text-center space-y-6">
-          <div className="inline-flex items-center gap-2 text-[#050315] dark:text-white font-extrabold text-lg sm:text-xl">
-            <Star className="w-5 h-5 fill-current text-amber-500" />
-            <span>Simple Pricing. No Confusion.</span>
+          <div className="text-[#050315] dark:text-white font-extrabold text-lg sm:text-xl">
+            Simple Pricing. No Confusion.
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">

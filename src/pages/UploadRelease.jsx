@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Music, Image, CheckCircle2, AlertCircle, ArrowRight, Disc, RefreshCw, Lock, ShieldCheck, QrCode, Link2, ExternalLink, Zap, Sparkles, Hourglass } from 'lucide-react';
+import { Music, Image, CheckCircle2, AlertCircle, ArrowRight, RefreshCw, Lock, ShieldCheck, QrCode, Link2, ExternalLink, Zap, Hourglass } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { auth, db } from '../firebase';
 import { doc, updateDoc } from 'firebase/firestore';
@@ -374,8 +374,8 @@ const UploadRelease = () => {
             
             {/* Section 1: Basic Release Metadata */}
             <div className="minimal-card p-8 space-y-6 bg-[#09090d]">
-              <h3 className="font-heading font-bold text-lg text-white border-b border-white/10 pb-3 flex items-center gap-2">
-                <Disc className="w-5 h-5 text-white" /> 1. Release Metadata
+              <h3 className="font-heading font-bold text-lg text-white border-b border-white/10 pb-3">
+                1. Release Metadata
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">

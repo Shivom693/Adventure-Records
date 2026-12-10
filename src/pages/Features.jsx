@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Globe, Shield, Activity, Share2, Sparkles, Check, ArrowRight, Zap } from 'lucide-react';
+import { Globe, Shield, Activity, Share2, Check, ArrowRight, Zap } from 'lucide-react';
 
 const features = [
   {
@@ -16,7 +16,7 @@ const features = [
     highlights: ["Daily Stream Logs", "Geographic Breakdowns", "Playlist Placement Alerts"]
   },
   {
-    icon: <Sparkles className="w-8 h-8 text-[#585589]" />,
+    icon: null,
     title: "AI Audio Mastering",
     description: "Prepare your tracks for streaming platforms automatically. Our integrated AI mastering engine matches loudness to LUFS standard specs for Spotify and Apple Music.",
     highlights: ["LUFS Loudness Matching", "Audio Quality Check", "Format Conversion (WAV/MP3)"]
@@ -72,10 +72,12 @@ const Features = () => {
               className="glass-panel rounded-3xl p-8 hover:border-[#585589]/40 transition-all duration-500 hover:translate-y-[-5px] shadow-[0_4px_30px_rgba(0,0,0,0.4)] flex flex-col group"
             >
               {/* Icon */}
-              <div className="p-3 rounded-2xl w-fit mb-6 border border-white/5 group-hover:border-[#585589]/40 transition-colors duration-300"
-                style={{ background: 'rgba(255,255,255,0.05)' }}>
-                {feat.icon}
-              </div>
+              {feat.icon && (
+                <div className="p-3 rounded-2xl w-fit mb-6 border border-white/5 group-hover:border-[#585589]/40 transition-colors duration-300"
+                  style={{ background: 'rgba(255,255,255,0.05)' }}>
+                  {feat.icon}
+                </div>
+              )}
 
               {/* Title */}
               <h3 className="font-heading font-bold text-xl mb-4 group-hover:text-[#DEDCFF] transition-colors"

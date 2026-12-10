@@ -3,8 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { 
   Play, Users, CircleDollarSign, Landmark, Upload, 
   ShieldCheck, Smartphone, Eye, CheckCircle, Info, Send, 
-  ShieldAlert, UserCheck, KeyRound, Clock, Laptop, FileText, AlertCircle, RefreshCw, MessageSquare,
-  Disc
+  ShieldAlert, UserCheck, KeyRound, Clock, Laptop, FileText, AlertCircle, RefreshCw, MessageSquare
 } from 'lucide-react';
 import { auth, db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
@@ -291,7 +290,6 @@ const Dashboard = () => {
           <div className="minimal-card p-6 bg-[#0d0d12] border-white/10 space-y-2">
             <div className="flex justify-between items-center text-zinc-400 text-xs uppercase font-bold tracking-wider">
               <span>Total Releases</span>
-              <Disc className="w-4 h-4 text-white" />
             </div>
             <h3 className="font-heading font-extrabold text-3xl text-white">{totalReleasesCount}</h3>
             <p className="text-zinc-500 text-[11px]">Actual catalog releases</p>
@@ -409,7 +407,6 @@ const Dashboard = () => {
 
             {releases.length === 0 ? (
               <div className="minimal-card p-14 text-center space-y-4 bg-[#0d0d12] border-white/10">
-                <Disc className="w-12 h-12 text-zinc-600 mx-auto" />
                 <h4 className="font-heading font-bold text-xl text-white">No releases yet</h4>
                 <p className="text-zinc-400 text-xs max-w-md mx-auto leading-relaxed">
                   Create your first release and start your global music distribution journey with Adventure Records.

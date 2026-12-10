@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Cpu, TrendingUp, Music, Compass, Star } from 'lucide-react';
+import { ShieldCheck, Cpu, TrendingUp, Music, Compass } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const pillars = [
