@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Disc, Music, Play, Radio, Share2, Video, Globe, Zap, Sparkles } from 'lucide-react';
+import { Music, Play, Radio, Share2, Video, Globe, Zap } from 'lucide-react';
 
 const platformNodes = [
   {
@@ -89,11 +89,6 @@ const EcosystemVisual = () => {
         transition={{ duration: 0.6 }}
         className="relative z-20 flex flex-col items-center justify-center p-5 sm:p-6 rounded-3xl bg-[#0c0b1a]/90 backdrop-blur-2xl border-2 border-[#585589] shadow-[0_0_50px_rgba(88,85,137,0.5)] text-center group"
       >
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#585589] p-[2px] flex items-center justify-center shadow-lg mb-2 group-hover:scale-105 transition-transform duration-300">
-          <div className="w-full h-full bg-[#0c0b1a] rounded-[14px] flex items-center justify-center">
-            <Disc className="w-6 h-6 sm:w-7 sm:h-7 text-[#DEDCFF] animate-spin-slow" />
-          </div>
-        </div>
         <span className="font-heading font-black text-xs sm:text-sm text-white tracking-wider uppercase">
           Adventure Records
         </span>

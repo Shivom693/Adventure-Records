@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Bot, X, Send, Sparkles, User, RotateCcw, RefreshCw, WifiOff } from 'lucide-react';
+import { Bot, X, Send, User, RotateCcw, RefreshCw, WifiOff } from 'lucide-react';
 import { queryAiAssistant } from '../services/aiService';
 
 const Chatbot = () => {
@@ -164,14 +164,9 @@ const Chatbot = () => {
 
           {/* Header Bar */}
           <div className="p-4 bg-slate-100 dark:bg-[#0e0e14] border-b border-black/10 dark:border-white/10 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-black/10 dark:bg-[#585589]/20 text-[#050315] dark:text-[#DEDCFF] border border-black/15 dark:border-[#585589]/40">
-                <Sparkles className="w-4 h-4 animate-pulse" />
-              </div>
-              <div>
-                <h4 className="font-heading font-bold text-sm text-[#050315] dark:text-white">Adventure AI</h4>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-semibold tracking-wider uppercase">Official Music Assistant</p>
-              </div>
+            <div>
+              <h4 className="font-heading font-bold text-sm text-[#050315] dark:text-white">Adventure AI</h4>
+              <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-semibold tracking-wider uppercase">Official Music Assistant</p>
             </div>
             
             <div className="flex items-center gap-1">

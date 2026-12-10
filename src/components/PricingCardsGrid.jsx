@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Music, Disc, Disc2, Sparkles, ShieldCheck, Zap } from 'lucide-react';
+import { Check, Music, ShieldCheck, Zap } from 'lucide-react';
 
 export const PRICING_PLANS = [
   {
@@ -32,7 +32,7 @@ export const PRICING_PLANS = [
     name: 'EP',
     badge: 'Most Popular',
     emoji: '💿',
-    icon: Disc,
+    icon: null,
     price: '₹500',
     period: 'Per Release',
     subtitle: 'For 2–6 track releases',
@@ -58,7 +58,7 @@ export const PRICING_PLANS = [
     name: 'ALBUM',
     badge: 'Full Catalog',
     emoji: '💽',
-    icon: Disc2,
+    icon: null,
     price: '₹1,000',
     period: 'Per Release',
     subtitle: 'For 7+ track releases',
@@ -99,8 +99,8 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
           <ShieldCheck className="w-3.5 h-3.5" /> 100% Artist Royalties
         </span>
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#585589]/35 bg-[#585589]/10 text-[#4338ca] dark:text-indigo-300">
-          <Sparkles className="w-3.5 h-3.5" /> Zero Annual Renewal Fees
+        <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#585589]/35 bg-[#585589]/10 text-[#4338ca] dark:text-indigo-300">
+          Zero Annual Renewal Fees
         </span>
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border border-sky-500/35 bg-sky-500/10 text-sky-700 dark:text-sky-300">
           <Zap className="w-3.5 h-3.5" /> Instant Razorpay UPI / Card Unlock
@@ -120,7 +120,7 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
             >
               {plan.popular && (
                 <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-black text-white dark:bg-[#585589] dark:text-white font-extrabold text-[10px] uppercase tracking-widest border border-black dark:border-indigo-300/50 shadow-lg whitespace-nowrap">
-                  ★ Most Popular
+                  Most Popular
                 </span>
               )}
 
@@ -136,8 +136,8 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
                     <p className="text-zinc-600 dark:text-zinc-400 text-xs font-medium">{plan.subtitle}</p>
                   </div>
 
-                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0 inline-flex items-center gap-1 ${plan.pillClass}`}>
-                    <IconComponent className="w-3 h-3" />
+                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0 inline-flex items-center ${IconComponent ? 'gap-1 ' : ''}${plan.pillClass}`}>
+                    {IconComponent && <IconComponent className="w-3 h-3" />}
                     {plan.popular ? 'Best Value' : plan.badge}
                   </span>
                 </div>

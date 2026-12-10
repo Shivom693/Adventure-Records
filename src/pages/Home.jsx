@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Globe, ShieldCheck, BarChart3, Layers, ArrowRight, CheckCircle2, ChevronDown, 
-  Disc, Sparkles, Music, Zap, FileText, Check, HelpCircle, User, ArrowUpRight
+  Music, Zap, FileText, Check, HelpCircle, User, ArrowUpRight
 } from 'lucide-react';
 import InteractiveVinyl from '../components/vinyl/InteractiveVinyl';
 import SeoHead from '../components/SeoHead';
@@ -167,12 +167,11 @@ const Home = () => {
           {/* Left Content */}
           <div className="lg:col-span-7 space-y-8 text-center lg:text-left z-10">
             <div className="space-y-3">
-              <p className="text-xs sm:text-sm uppercase tracking-[0.3em] font-extrabold text-[#050315] dark:text-white bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10 px-4 py-1.5 rounded-full w-fit mx-auto lg:mx-0 shadow-sm flex items-center gap-2">
-                <Disc className="w-4 h-4 animate-spin-slow text-black dark:text-white" />
+              <p className="text-xs sm:text-sm uppercase tracking-[0.3em] font-extrabold text-[#050315] dark:text-white bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10 px-4 py-1.5 rounded-full w-fit mx-auto lg:mx-0 shadow-sm">
                 ADVENTURE RECORDS
               </p>
               <div className="minimal-badge">
-                <Sparkles className="w-3.5 h-3.5 text-[#050315] dark:text-[#DEDCFF]" /> Professional Music Distribution
+                Professional Music Distribution
               </div>
             </div>
 
