@@ -105,29 +105,26 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-[#070709] text-zinc-100 font-outfit">
-      
-      {/* Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-white/[0.02] blur-[150px] rounded-full pointer-events-none" />
+    <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
-      <div className="max-w-md w-full minimal-card p-8 sm:p-10 bg-[#0d0d12] border-white/15 shadow-2xl space-y-8 relative">
-        
+      <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 shadow-sm space-y-8 relative">
+
         {/* Brand Logo & Heading */}
         <div className="text-center space-y-3">
           <div className="flex justify-center mb-1">
             <BrandLogo variant="auth" />
           </div>
 
-          <h1 className="font-heading font-bold text-2xl sm:text-3xl text-white tracking-tight">
-            {resetComplete 
-              ? 'Password Reset Complete' 
-              : isResetMode 
-              ? 'Set New Password' 
-              : sent 
-              ? 'Check Your Email' 
+          <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white tracking-tight">
+            {resetComplete
+              ? 'Password Reset Complete'
+              : isResetMode
+              ? 'Set New Password'
+              : sent
+              ? 'Check Your Email'
               : 'Forgot Password'}
           </h1>
-          <p className="text-xs text-zinc-400 leading-relaxed">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {resetComplete
               ? 'Your password has been updated in Firebase Authentication. You can now sign in.'
               : isResetMode
@@ -139,7 +136,7 @@ const ForgotPassword = () => {
         </div>
 
         {error && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2.5">
+          <div className="p-4 rounded-none bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -149,7 +146,7 @@ const ForgotPassword = () => {
         {!isResetMode && !sent && (
           <form onSubmit={handleSendResetEmail} className="space-y-6">
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-2">Email Address</label>
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Email Address</label>
               <div className="relative">
                 <input
                   type="email"
@@ -157,7 +154,7 @@ const ForgotPassword = () => {
                   value={email}
                   onChange={(e) => { setEmail(e.target.value); setError(''); }}
                   placeholder="name@domain.com"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pl-11 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#585589] transition-all"
+                  className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                 />
                 <Mail className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
               </div>
@@ -166,7 +163,7 @@ const ForgotPassword = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3.5 rounded-xl text-sm font-semibold shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+              className="btn-primary w-full py-3.5 rounded-none text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -180,7 +177,7 @@ const ForgotPassword = () => {
             </button>
 
             <div className="text-center pt-2 text-xs">
-              <Link to="/login" className="text-zinc-400 hover:text-white transition-colors">
+              <Link to="/login" className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
                 Remember your password? Sign in
               </Link>
             </div>
@@ -189,14 +186,14 @@ const ForgotPassword = () => {
 
         {/* 2. Email Sent Success Screen */}
         {!isResetMode && sent && (
-          <div className="space-y-6 text-center animate-fade-in">
-            <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
-              <ShieldCheck className="w-8 h-8 text-emerald-400" />
+          <div className="space-y-6 text-center">
+            <div className="w-14 h-14 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+              <ShieldCheck className="w-7 h-7" />
             </div>
 
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300 space-y-2 text-left leading-relaxed">
-              <p className="font-semibold text-white">Next steps:</p>
-              <ol className="list-decimal pl-4 space-y-1 text-zinc-400">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 text-left leading-relaxed">
+              <p className="font-semibold text-[#0a0a0a] dark:text-white">Next steps:</p>
+              <ol className="list-decimal pl-4 space-y-1 text-zinc-600 dark:text-zinc-400">
                 <li>Check your email inbox (and spam folder).</li>
                 <li>Click the secure link in the Firebase email.</li>
                 <li>Set your new password and log in.</li>
@@ -204,13 +201,13 @@ const ForgotPassword = () => {
             </div>
 
             <div className="space-y-3 pt-2">
-              <Link to="/login" className="btn-primary w-full py-3.5 rounded-xl text-xs font-semibold inline-block text-center shadow-lg">
+              <Link to="/login" className="btn-primary w-full py-3.5 rounded-none text-xs font-semibold inline-block text-center">
                 Return to Login
               </Link>
               <button
                 type="button"
                 onClick={() => { setSent(false); setError(''); }}
-                className="text-xs text-zinc-400 hover:text-white transition-colors block mx-auto"
+                className="text-xs text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors block mx-auto"
               >
                 Did not receive email? Try again
               </button>
@@ -222,7 +219,7 @@ const ForgotPassword = () => {
         {isResetMode && !resetComplete && (
           <form onSubmit={handleConfirmPasswordReset} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">New Password</label>
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">New Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -230,14 +227,14 @@ const ForgotPassword = () => {
                   value={newPassword}
                   onChange={(e) => { setNewPassword(e.target.value); setError(''); }}
                   placeholder="Minimum 8 characters"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pl-11 pr-11 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#585589] transition-all"
+                  className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 pr-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                 />
                 <Lock className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Confirm New Password</label>
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">Confirm New Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -245,7 +242,7 @@ const ForgotPassword = () => {
                   value={confirmPassword}
                   onChange={(e) => { setConfirmPassword(e.target.value); setError(''); }}
                   placeholder="Re-enter password"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pl-11 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#585589] transition-all"
+                  className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                 />
                 <Lock className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
               </div>
@@ -254,7 +251,7 @@ const ForgotPassword = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3.5 rounded-xl text-sm font-semibold shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2"
+              className="btn-primary w-full py-3.5 rounded-none text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer mt-2"
             >
               {loading ? (
                 <>
@@ -269,17 +266,17 @@ const ForgotPassword = () => {
 
         {/* 4. Password Reset Complete Screen */}
         {isResetMode && resetComplete && (
-          <div className="py-6 text-center space-y-5 animate-fade-in">
-            <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+          <div className="py-6 text-center space-y-5">
+            <div className="w-14 h-14 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h2 className="font-heading font-bold text-lg text-white">Password Reset Successfully!</h2>
-            <p className="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
+            <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Password Reset Successfully</h2>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-sm mx-auto">
               Your new password has been updated in Firebase Authentication. You can now log into your Adventure Records account.
             </p>
             <div className="pt-2">
-              <Link to="/login" className="btn-primary px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider inline-block">
-                Sign In Now →
+              <Link to="/login" className="btn-primary px-8 py-3.5 rounded-none text-xs font-bold uppercase tracking-wider inline-block">
+                Sign In Now &rarr;
               </Link>
             </div>
           </div>

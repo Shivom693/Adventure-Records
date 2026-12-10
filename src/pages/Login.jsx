@@ -95,42 +95,39 @@ const Login = () => {
   };
 
   return (
-    <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-[#070709] text-zinc-100 font-outfit">
-      
-      {/* Glow Ambient Light */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-white/[0.02] blur-[150px] rounded-full pointer-events-none" />
+    <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
-      <div className="max-w-md w-full minimal-card p-8 sm:p-10 bg-[#0d0d12] border-white/15 shadow-2xl space-y-8 relative">
-        
+      <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 shadow-sm space-y-8 relative">
+
         {/* Brand Logo & Header */}
         <div className="text-center space-y-4">
           <div className="flex justify-center mb-1">
             <BrandLogo variant="auth" />
           </div>
 
-          <h1 className="font-heading font-bold text-2xl sm:text-3xl text-white tracking-tight">
+          <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white tracking-tight">
             Welcome back.
           </h1>
-          <p className="text-xs text-zinc-400 leading-relaxed">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Sign in to manage your music, releases and royalties.
           </p>
         </div>
 
         {error && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2.5">
+          <div className="p-4 rounded-none bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         <div className="space-y-6">
-          
+
           {/* Google Sign In */}
           <button
             type="button"
             onClick={handleGoogleLogin}
             disabled={loading}
-            className="btn-secondary w-full py-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-3 cursor-pointer"
+            className="btn-secondary w-full py-3.5 rounded-none text-xs font-semibold flex items-center justify-center gap-3 cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-6.887 4.114-4.68 0-8.46-3.87-8.46-8.514 0-4.644 3.78-8.514 8.46-8.514 2.428 0 4.103.951 5.03 1.802l3.076-3.076C18.285.926 15.547 0 12.24 0 5.58 0 0 5.485 0 12.285S5.58 24.57 12.24 24.57c6.643 0 11.237-4.671 11.237-11.43 0-.759-.09-1.346-.225-1.855H12.24z" />
@@ -140,15 +137,15 @@ const Login = () => {
 
           {/* Divider */}
           <div className="relative flex items-center justify-center">
-            <div className="w-full border-t border-white/10"></div>
-            <span className="bg-[#0d0d12] px-3 text-[10px] uppercase font-bold tracking-widest text-zinc-500 absolute">OR</span>
+            <div className="w-full border-t border-black/15 dark:border-white/15"></div>
+            <span className="bg-white dark:bg-[#141414] px-3 text-[10px] uppercase font-bold tracking-widest text-zinc-500 absolute">OR</span>
           </div>
 
           {/* Email / Password Form */}
           <form onSubmit={handleEmailLogin} className="space-y-4">
-            
+
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-2">Email Address</label>
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Email Address</label>
               <div className="relative">
                 <input
                   type="email"
@@ -156,7 +153,7 @@ const Login = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@domain.com"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pl-11 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#585589] transition-all"
+                  className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                 />
                 <Mail className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
               </div>
@@ -164,8 +161,8 @@ const Login = () => {
 
             <div>
               <div className="flex justify-between items-center mb-2">
-                <label className="block text-xs font-semibold text-zinc-300">Password</label>
-                <Link to="/forgot-password" className="text-xs text-zinc-400 hover:text-white transition-colors">
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">Password</label>
+                <Link to="/forgot-password" className="text-xs text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
                   Forgot password?
                 </Link>
               </div>
@@ -176,13 +173,13 @@ const Login = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pl-11 pr-11 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#585589] transition-all"
+                  className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 pr-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                 />
                 <Lock className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-black dark:hover:text-white transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -192,7 +189,7 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3.5 rounded-xl text-sm font-semibold shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+              className="btn-primary w-full py-3.5 rounded-none text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -208,15 +205,15 @@ const Login = () => {
           </form>
 
           {/* Footer Link */}
-          <div className="text-center pt-2 text-xs text-zinc-400 space-y-2">
+          <div className="text-center pt-2 text-xs text-zinc-600 dark:text-zinc-400 space-y-2">
             <div>
-              Don't have an artist account?{' '}
-              <Link to="/signup" className="text-white font-semibold underline">
+              Don&apos;t have an artist account?{' '}
+              <Link to="/signup" className="text-[#0a0a0a] dark:text-white font-semibold underline">
                 Create an account
               </Link>
             </div>
-            <div className="pt-2 border-t border-white/5">
-              <Link to="/admin-login" className="inline-flex items-center gap-1.5 text-[11px] text-red-400/80 hover:text-red-400 font-semibold tracking-wide transition-colors">
+            <div className="pt-2 border-t border-black/10 dark:border-white/10">
+              <Link to="/admin-login" className="inline-flex items-center gap-1.5 text-[11px] text-red-600 dark:text-red-400 font-semibold tracking-wide transition-colors">
                 <ShieldAlert className="w-3.5 h-3.5" /> Admin Console Portal
               </Link>
             </div>

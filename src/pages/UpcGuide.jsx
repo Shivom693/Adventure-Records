@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Barcode, CheckCircle2, ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const faqs = [
@@ -60,8 +60,8 @@ const UpcGuide = () => {
   };
 
   return (
-    <div className="relative pt-12 pb-24 min-h-screen bg-[#070709] text-zinc-100 font-outfit">
-      
+    <div className="relative pt-12 pb-24 min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+
       <SeoHead
         title="What is a UPC Barcode in Music Distribution? | Adventure Records"
         description="Comprehensive guide to Universal Product Codes (UPC/EAN). Learn how UPC barcodes track single, EP, and album releases across digital service providers."
@@ -71,50 +71,52 @@ const UpcGuide = () => {
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
+
         {/* Header */}
-        <div className="space-y-4 border-b border-white/10 pb-8 text-center sm:text-left">
-          <div className="minimal-badge">Technical Guide</div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+        <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            Technical Guide
+          </p>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             What is a UPC Barcode?
           </h1>
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
             Everything independent artists need to know about Universal Product Codes (UPC) and EAN barcodes for album, EP, and single release packages.
           </p>
         </div>
 
         {/* Comparison Table */}
-        <div className="minimal-card p-8 bg-[#09090d] space-y-6">
-          <h2 className="font-heading font-bold text-xl text-white border-b border-white/10 pb-3">
+        <div className="minimal-card rounded-none p-8 space-y-6">
+          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
             ISRC vs. UPC: Key Differences
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm text-zinc-300 border-collapse">
+            <table className="w-full text-left text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 border-collapse">
               <thead>
-                <tr className="border-b border-white/10 text-white font-bold">
+                <tr className="border-b border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-white font-bold">
                   <th className="py-3 px-4">Feature</th>
-                  <th className="py-3 px-4 text-[#DEDCFF]">ISRC Code</th>
-                  <th className="py-3 px-4 text-[#DEDCFF]">UPC Barcode</th>
+                  <th className="py-3 px-4">ISRC Code</th>
+                  <th className="py-3 px-4">UPC Barcode</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-black/10 dark:divide-white/10">
                 <tr>
-                  <td className="py-3 px-4 font-semibold text-white">Full Name</td>
+                  <td className="py-3 px-4 font-semibold text-[#0a0a0a] dark:text-white">Full Name</td>
                   <td className="py-3 px-4">International Standard Recording Code</td>
                   <td className="py-3 px-4">Universal Product Code / EAN</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-semibold text-white">Applies To</td>
+                  <td className="py-3 px-4 font-semibold text-[#0a0a0a] dark:text-white">Applies To</td>
                   <td className="py-3 px-4">Individual audio track</td>
                   <td className="py-3 px-4">Entire release product (Single/EP/Album)</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-semibold text-white">Example Code</td>
+                  <td className="py-3 px-4 font-semibold text-[#0a0a0a] dark:text-white">Example Code</td>
                   <td className="py-3 px-4 font-mono text-xs">US-S1Z-24-00001</td>
                   <td className="py-3 px-4 font-mono text-xs">198123456789</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-semibold text-white">Quantity per Release</td>
+                  <td className="py-3 px-4 font-semibold text-[#0a0a0a] dark:text-white">Quantity per Release</td>
                   <td className="py-3 px-4">1 ISRC per track (10 songs = 10 ISRCs)</td>
                   <td className="py-3 px-4">1 UPC per overall release package</td>
                 </tr>
@@ -124,48 +126,48 @@ const UpcGuide = () => {
         </div>
 
         {/* Links */}
-        <div className="minimal-card p-8 bg-[#09090d] space-y-4">
-          <h2 className="font-heading font-bold text-lg text-white">Related Technical Guides</h2>
+        <div className="minimal-card rounded-none p-8 space-y-4">
+          <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Related Technical Guides</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium">
-            <Link to="/isrc" className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 text-white flex items-center justify-between">
+            <Link to="/isrc" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
-                <p className="font-bold text-white">ISRC Code Guide</p>
-                <p className="text-zinc-400 text-xs">Track-level identifiers</p>
+                <p className="font-bold">ISRC Code Guide</p>
+                <p className="text-zinc-600 dark:text-zinc-400 text-xs">Track-level identifiers</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to="/copyright" className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 text-white flex items-center justify-between">
+            <Link to="/copyright" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
-                <p className="font-bold text-white">Copyright Guide</p>
-                <p className="text-zinc-400 text-xs">Protect original master rights</p>
+                <p className="font-bold">Copyright Guide</p>
+                <p className="text-zinc-600 dark:text-zinc-400 text-xs">Protect original master rights</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to="/pricing" className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 text-white flex items-center justify-between">
+            <Link to="/pricing" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
-                <p className="font-bold text-white">Pricing & Plans</p>
-                <p className="text-zinc-400 text-xs">Single, EP & Album rates</p>
+                <p className="font-bold">Pricing &amp; Plans</p>
+                <p className="text-zinc-600 dark:text-zinc-400 text-xs">Single, EP &amp; Album rates</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
 
         {/* FAQs */}
-        <div className="space-y-4 pt-4 border-t border-white/10">
-          <h2 className="font-heading font-bold text-2xl text-white">Frequently Asked Questions</h2>
-          <div className="space-y-3">
+        <div className="space-y-4 pt-4 border-t border-black/15 dark:border-white/15">
+          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             {faqs.map((faq, idx) => (
-              <div key={idx} className="minimal-card overflow-hidden">
+              <div key={idx}>
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-5 text-left font-semibold text-white text-xs sm:text-sm flex justify-between items-center gap-4 hover:text-zinc-300 transition-colors"
+                  className="w-full py-5 text-left font-semibold text-[#0a0a0a] dark:text-white text-xs sm:text-sm flex justify-between items-center gap-4 hover:opacity-75 transition-opacity"
                 >
                   <span>{faq.question}</span>
-                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-300 ${openFaq === idx ? 'rotate-180 text-white' : 'text-zinc-500'}`} />
+                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${openFaq === idx ? 'rotate-180' : 'text-zinc-500'}`} />
                 </button>
                 {openFaq === idx && (
-                  <div className="px-5 pb-5 text-xs text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+                  <div className="pb-5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     {faq.answer}
                   </div>
                 )}

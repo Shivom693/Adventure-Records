@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, FileCode2, HelpCircle, ShieldCheck, ArrowRight, ExternalLink } from 'lucide-react';
+import { BookOpen, HelpCircle, ArrowRight } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const resourcesList = [
@@ -61,8 +61,8 @@ const Resources = () => {
   ];
 
   return (
-    <div className="relative pt-12 pb-24 overflow-x-hidden min-h-screen bg-[#070709] font-outfit">
-      
+    <div className="relative pt-12 pb-24 overflow-x-hidden min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-white font-outfit">
+
       <SeoHead
         title="Music Distribution Resources & Guides | Adventure Records"
         description="Comprehensive guides on music distribution, ISRC codes, UPC barcodes, music copyright, and release strategies for independent artists."
@@ -70,44 +70,43 @@ const Resources = () => {
         breadcrumbs={breadcrumbs}
       />
 
-      {/* Background Ambient Glows */}
-      <div className="absolute top-20 left-10 w-[500px] h-[350px] bg-[#585589]/10 blur-[160px] rounded-full pointer-events-none" />
-
       {/* Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 text-center space-y-4">
-        <div className="minimal-badge mx-auto">
-          <BookOpen className="w-4 h-4 text-[#DEDCFF]" /> Knowledge Center & Educational Guides
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
+        <div className="max-w-3xl space-y-4 text-left">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            <BookOpen className="w-3.5 h-3.5" /> Knowledge Center &amp; Guides
+          </div>
+          <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
+            Creator Resources &amp; Guides
+          </h1>
+          <p className="text-zinc-600 dark:text-zinc-400 text-base leading-relaxed">
+            Everything you need to know about releasing music, audio formats, copyright guidelines, barcode rules, and transparent distribution.
+          </p>
         </div>
-        <h1 className="font-heading font-black text-4xl sm:text-6xl text-white tracking-tight">
-          Creator Resources & Guides
-        </h1>
-        <p className="text-zinc-400 text-base max-w-2xl mx-auto leading-relaxed">
-          Everything you need to know about releasing music, audio formats, copyright guidelines, barcode rules, and honest distribution.
-        </p>
       </section>
 
       {/* Resources Cards Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mb-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-black/15 dark:bg-white/15 border border-black/15 dark:border-white/15">
           {resourcesList.map((res, idx) => (
-            <div 
+            <div
               key={idx}
-              className="minimal-card minimal-card-hover p-6 flex flex-col justify-between space-y-4 bg-[#0d0d12]"
+              className="p-6 flex flex-col justify-between space-y-4 bg-white dark:bg-[#111111]"
             >
               <div className="space-y-3">
-                <span className="px-2.5 py-1 rounded-full bg-[#585589]/20 border border-[#585589]/40 text-[#DEDCFF] text-[10px] font-bold uppercase tracking-wider">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                   {res.badge}
                 </span>
-                <h3 className="font-heading font-bold text-lg text-white pt-1">{res.title}</h3>
-                <p className="text-zinc-400 text-xs leading-relaxed">{res.description}</p>
+                <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">{res.title}</h3>
+                <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">{res.description}</p>
               </div>
 
-              <div className="pt-4">
+              <div className="pt-4 border-t border-black/10 dark:border-white/10">
                 <Link
                   to={res.link}
-                  className="inline-flex items-center gap-2 text-[#DEDCFF] hover:text-white font-semibold text-xs tracking-wide group"
+                  className="inline-flex items-center gap-2 text-[#0a0a0a] dark:text-white hover:underline font-semibold text-xs tracking-wide"
                 >
-                  Read Guide <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#DEDCFF]" />
+                  Read Guide <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
@@ -116,16 +115,20 @@ const Resources = () => {
       </section>
 
       {/* Help Banner */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-8">
-        <div className="minimal-card p-10 bg-[#0d0d12] border border-[#585589]/30 space-y-6 shadow-[0_0_30px_rgba(88,85,137,0.1)]">
-          <HelpCircle className="w-10 h-10 text-[#DEDCFF] mx-auto" />
-          <h2 className="font-heading font-bold text-2xl text-white">Need Personalized Support?</h2>
-          <p className="text-zinc-400 text-sm max-w-xl mx-auto">
-            Our support team and AI Assistant are available 24/7 to answer your distribution questions.
-          </p>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div className="minimal-card rounded-none p-8 sm:p-10 border-2 border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-start gap-4 text-left max-w-xl">
+            <HelpCircle className="w-7 h-7 text-[#0a0a0a] dark:text-white shrink-0 mt-1" />
+            <div className="space-y-1">
+              <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Need Direct Support?</h2>
+              <p className="text-zinc-600 dark:text-zinc-400 text-sm">
+                Our support desk and help assistant are available to answer your distribution questions.
+              </p>
+            </div>
+          </div>
           <Link
             to="/contact"
-            className="btn-primary inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-sm"
+            className="btn-primary inline-flex items-center gap-2 px-8 py-3.5 rounded-none font-semibold text-sm shrink-0"
           >
             Contact Support Team
           </Link>

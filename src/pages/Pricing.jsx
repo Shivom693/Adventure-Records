@@ -31,8 +31,8 @@ const Pricing = () => {
   ];
 
   return (
-    <div className="relative pt-12 pb-24 overflow-x-hidden min-h-screen bg-white dark:bg-[#0a0a0c] text-[#050315] dark:text-white font-outfit">
-      
+    <div className="relative pt-12 pb-24 overflow-x-hidden min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-white font-outfit">
+
       <SeoHead
         title="Music Distribution Pricing | Single ₹100, EP ₹500, Album ₹1,000 | Adventure Records"
         description="Transparent one-time release pricing for independent music distribution. Single ₹100, EP ₹500, Album ₹1,000 with 0% royalty commission and zero annual fees."
@@ -41,72 +41,79 @@ const Pricing = () => {
       />
 
       {/* Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 text-center space-y-4">
-        <div className="minimal-badge mx-auto">One-Time Payment Per Release</div>
-        <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#050315] dark:text-white tracking-tight">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 text-left sm:text-center space-y-3">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+          One-Time Payment Per Release
+        </p>
+        <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
           Distribution Pricing
         </h1>
-        <p className="text-[#050315] dark:text-zinc-200 text-lg sm:text-xl font-medium max-w-xl mx-auto">
-          Release your music. Reach the world.
+        <p className="text-zinc-700 dark:text-zinc-200 text-lg sm:text-xl font-medium max-w-xl sm:mx-auto">
+          Release your music. Keep 100% of royalties.
         </p>
-        <p className="text-zinc-600 dark:text-zinc-400 text-sm max-w-2xl mx-auto leading-relaxed">
-          Simple, transparent pricing with one-time payment per release. No hidden renewal fees.
+        <p className="text-zinc-600 dark:text-zinc-400 text-sm max-w-2xl sm:mx-auto leading-relaxed">
+          Transparent pricing with a single payment per release and zero annual renewal fees.
         </p>
       </section>
 
       {/* Highlighted Pricing Cards Grid */}
-      <section className="py-10 mb-16 border-y border-[#585589]/20 dark:border-white/10 bg-gradient-to-b from-slate-50/80 via-[#585589]/[0.04] to-white dark:from-[#0f0e1c] dark:via-[#121024] dark:to-[#0a0a0c]">
+      <section className="py-10 mb-16 border-y border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <PricingCardsGrid ctaTarget="/upload" />
         </div>
       </section>
 
-      {/* Simple Pricing. No Confusion Banner */}
+      {/* Simple Pricing Breakdown Table */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="minimal-card p-8 sm:p-10 bg-white dark:bg-[#141418] border-2 border-[#585589]/35 dark:border-indigo-400/35 shadow-[0_16px_45px_-14px_rgba(88,85,137,0.28)] text-center space-y-6">
-          <div className="text-[#050315] dark:text-white font-extrabold text-lg sm:text-xl">
-            Simple Pricing. No Confusion.
+        <div className="minimal-card p-8 sm:p-10 bg-white dark:bg-[#141414] border-2 border-black dark:border-white space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/15 dark:border-white/15 pb-4">
+            <h2 className="text-[#0a0a0a] dark:text-white font-extrabold text-lg sm:text-xl">
+              Simple Pricing. No Confusion.
+            </h2>
+            <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">
+              0% Royalty Commission
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
-              <p className="font-heading font-black text-3xl text-emerald-700 dark:text-emerald-400">₹100</p>
-              <p className="text-xs text-zinc-700 dark:text-zinc-300 font-bold">Single Release</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-black/15 dark:bg-white/15 border border-black/15 dark:border-white/15">
+            <div className="p-5 bg-white dark:bg-[#141414] space-y-1">
+              <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹100</p>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 font-bold">Single Release</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#585589]/12 dark:bg-indigo-500/15 border border-[#585589]/40 space-y-1">
-              <p className="font-heading font-black text-3xl text-[#050315] dark:text-white">₹500</p>
-              <p className="text-xs text-[#4338ca] dark:text-indigo-300 font-bold">EP Release • Popular</p>
+            <div className="p-5 bg-zinc-100 dark:bg-[#1c1c1c] space-y-1">
+              <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹500</p>
+              <p className="text-xs text-[#0a0a0a] dark:text-white font-bold">EP Release · Popular</p>
             </div>
-            <div className="p-4 rounded-xl bg-purple-500/10 border border-purple-500/30 space-y-1">
-              <p className="font-heading font-black text-3xl text-purple-700 dark:text-purple-300">₹1,000</p>
-              <p className="text-xs text-zinc-700 dark:text-zinc-300 font-bold">Album Release</p>
+            <div className="p-5 bg-white dark:bg-[#141414] space-y-1">
+              <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹1,000</p>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 font-bold">Album Release</p>
             </div>
           </div>
 
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 font-medium pt-2">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">
             One-time distribution fee per release. Keep 100% of your earnings.
           </p>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="border-t border-black/10 dark:border-white/10 py-20 bg-slate-50 dark:bg-[#09090d]">
+      <section className="border-t border-black/15 dark:border-white/15 py-20 bg-zinc-50 dark:bg-[#111111]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center space-y-2">
-            <h2 className="font-heading font-bold text-3xl text-[#050315] dark:text-white">
+          <div className="text-left space-y-2">
+            <h2 className="font-heading font-bold text-3xl text-[#0a0a0a] dark:text-white">
               Pricing FAQs
             </h2>
           </div>
 
-          <div className="space-y-4">
+          <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15 bg-white dark:bg-[#141414]">
             {faqs.map((faq, idx) => (
-              <div key={idx} className="minimal-card overflow-hidden bg-white dark:bg-[#141418]">
+              <div key={idx}>
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-6 text-left font-semibold text-[#050315] dark:text-white text-sm sm:text-base flex justify-between items-center gap-4 hover:text-black/70 dark:hover:text-zinc-300 transition-colors"
+                  className="w-full p-6 text-left font-semibold text-[#0a0a0a] dark:text-white text-sm sm:text-base flex justify-between items-center gap-4 hover:opacity-75 transition-opacity"
                 >
                   <span>{faq.question}</span>
-                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-300 ${openFaq === idx ? 'rotate-180 text-black dark:text-white' : 'text-zinc-500'}`} />
+                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${openFaq === idx ? 'rotate-180 text-black dark:text-white' : 'text-zinc-500'}`} />
                 </button>
                 {openFaq === idx && (
                   <div className="px-6 pb-6 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed border-t border-black/10 dark:border-white/10 pt-4">

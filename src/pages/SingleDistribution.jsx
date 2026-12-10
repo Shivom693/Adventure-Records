@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Music, CheckCircle2, ChevronDown, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ArrowRight } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const SingleDistribution = () => {
@@ -58,8 +58,8 @@ const SingleDistribution = () => {
   };
 
   return (
-    <div className="relative pt-12 pb-24 min-h-screen bg-[#070709] text-zinc-100 font-outfit">
-      
+    <div className="relative pt-12 pb-24 min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+
       <SeoHead
         title="Single Music Distribution | ₹100 One-Time Fee | Adventure Records"
         description="Release your single track to Spotify, Apple Music, JioSaavn, Wynk & 150+ stores for a one-time ₹100 fee. Keep 100% of royalties and master rights."
@@ -69,106 +69,110 @@ const SingleDistribution = () => {
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
+
         {/* Header */}
-        <div className="space-y-4 border-b border-white/10 pb-8 text-center sm:text-left">
-          <div className="minimal-badge">Single Track Release</div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+        <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            Single Track Release
+          </p>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             Single Music Distribution
           </h1>
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
             Distribute your standalone single track worldwide for a simple one-time payment of ₹100.
           </p>
         </div>
 
         {/* Pricing Box */}
-        <div className="minimal-card p-8 bg-[#09090d] border border-[#585589]/40 text-center space-y-4">
-          <h2 className="font-heading font-bold text-2xl text-white">Single Distribution Plan</h2>
-          <div className="font-heading font-black text-5xl text-white">₹100 <span className="text-sm font-normal text-zinc-400">/ one-time</span></div>
-          <p className="text-zinc-400 text-xs sm:text-sm max-w-md mx-auto">
-            Includes 1 track, 150+ global stores, official ISRC & UPC barcodes, and 100% royalty payouts to your account.
-          </p>
-          <div className="pt-4">
-            <Link to="/pricing" className="btn-primary inline-block px-8 py-3 rounded-xl font-bold text-sm">
-              Distribute Single Now →
-            </Link>
+        <div className="minimal-card rounded-none p-8 border-2 border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-2 text-left">
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Single Distribution Plan</h2>
+            <div className="font-heading font-black text-5xl text-[#0a0a0a] dark:text-white">
+              ₹100 <span className="text-sm font-normal text-zinc-600 dark:text-zinc-400">/ one-time</span>
+            </div>
+            <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm max-w-md">
+              Includes 1 track, 150+ global stores, official ISRC &amp; UPC barcodes, and 100% royalty payouts to your account.
+            </p>
           </div>
+          <Link to="/pricing" className="btn-primary inline-block px-8 py-3.5 rounded-none font-bold text-sm shrink-0">
+            Distribute Single Now &rarr;
+          </Link>
         </div>
 
         {/* What's Included */}
-        <div className="minimal-card p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#050315] dark:text-white border-b border-black/15 dark:border-white/10 pb-3">What's Included in Single Distribution</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-[#050315] dark:text-zinc-300">
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10">
-              <CheckCircle2 className="w-4 h-4 text-[#050315] dark:text-[#DEDCFF] shrink-0 font-bold" />
+        <div className="minimal-card rounded-none p-8 space-y-6">
+          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">What&apos;s Included in Single Distribution</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-[#0a0a0a] dark:text-zinc-300">
+            <div className="flex items-center gap-3 p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
+              <CheckCircle2 className="w-4 h-4 text-[#0a0a0a] dark:text-white shrink-0" />
               <span>1 Audio Track (WAV / FLAC format)</span>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10">
-              <CheckCircle2 className="w-4 h-4 text-[#050315] dark:text-[#DEDCFF] shrink-0 font-bold" />
+            <div className="flex items-center gap-3 p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
+              <CheckCircle2 className="w-4 h-4 text-[#0a0a0a] dark:text-white shrink-0" />
               <span>150+ Worldwide Streaming Services</span>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10">
-              <CheckCircle2 className="w-4 h-4 text-[#050315] dark:text-[#DEDCFF] shrink-0 font-bold" />
-              <span>Free Official ISRC & UPC Assigned</span>
+            <div className="flex items-center gap-3 p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
+              <CheckCircle2 className="w-4 h-4 text-[#0a0a0a] dark:text-white shrink-0" />
+              <span>Free Official ISRC &amp; UPC Assigned</span>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10">
-              <CheckCircle2 className="w-4 h-4 text-[#050315] dark:text-[#DEDCFF] shrink-0 font-bold" />
+            <div className="flex items-center gap-3 p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
+              <CheckCircle2 className="w-4 h-4 text-[#0a0a0a] dark:text-white shrink-0" />
               <span>100% Streaming Royalty Rights</span>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10">
-              <CheckCircle2 className="w-4 h-4 text-[#050315] dark:text-[#DEDCFF] shrink-0 font-bold" />
+            <div className="flex items-center gap-3 p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
+              <CheckCircle2 className="w-4 h-4 text-[#0a0a0a] dark:text-white shrink-0" />
               <span>Fast 24-48 Hour Store Delivery</span>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10">
-              <CheckCircle2 className="w-4 h-4 text-[#050315] dark:text-[#DEDCFF] shrink-0 font-bold" />
+            <div className="flex items-center gap-3 p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
+              <CheckCircle2 className="w-4 h-4 text-[#0a0a0a] dark:text-white shrink-0" />
               <span>Zero Annual Recurring Fees</span>
             </div>
           </div>
         </div>
 
         {/* Links */}
-        <div className="minimal-card p-8 bg-[#09090d] space-y-4">
-          <h2 className="font-heading font-bold text-lg text-white">Compare Release Types</h2>
+        <div className="minimal-card rounded-none p-8 space-y-4">
+          <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Compare Release Types</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium">
-            <Link to="/ep-distribution" className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 text-white flex items-center justify-between">
+            <Link to="/ep-distribution" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
-                <p className="font-bold text-white">EP Distribution</p>
-                <p className="text-zinc-400 text-xs">2–6 tracks • ₹500</p>
+                <p className="font-bold">EP Distribution</p>
+                <p className="text-zinc-600 dark:text-zinc-400 text-xs">2–6 tracks • ₹500</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to="/album-distribution" className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 text-white flex items-center justify-between">
+            <Link to="/album-distribution" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
-                <p className="font-bold text-white">Album Distribution</p>
-                <p className="text-zinc-400 text-xs">7+ tracks • ₹1,000</p>
+                <p className="font-bold">Album Distribution</p>
+                <p className="text-zinc-600 dark:text-zinc-400 text-xs">7+ tracks • ₹1,000</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to="/pricing" className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 text-white flex items-center justify-between">
+            <Link to="/pricing" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
-                <p className="font-bold text-white">Full Pricing Table</p>
-                <p className="text-zinc-400 text-xs">All options compared</p>
+                <p className="font-bold">Full Pricing Table</p>
+                <p className="text-zinc-600 dark:text-zinc-400 text-xs">All options compared</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
 
         {/* FAQs */}
-        <div className="space-y-4 pt-4 border-t border-white/10">
-          <h2 className="font-heading font-bold text-2xl text-white">Frequently Asked Questions</h2>
-          <div className="space-y-3">
+        <div className="space-y-4 pt-4 border-t border-black/15 dark:border-white/15">
+          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             {faqs.map((faq, idx) => (
-              <div key={idx} className="minimal-card overflow-hidden">
+              <div key={idx}>
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-5 text-left font-semibold text-white text-xs sm:text-sm flex justify-between items-center gap-4 hover:text-zinc-300 transition-colors"
+                  className="w-full py-5 text-left font-semibold text-[#0a0a0a] dark:text-white text-xs sm:text-sm flex justify-between items-center gap-4 hover:opacity-75 transition-opacity"
                 >
                   <span>{faq.question}</span>
-                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-300 ${openFaq === idx ? 'rotate-180 text-white' : 'text-zinc-500'}`} />
+                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${openFaq === idx ? 'rotate-180' : 'text-zinc-500'}`} />
                 </button>
                 {openFaq === idx && (
-                  <div className="px-5 pb-5 text-xs text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+                  <div className="pb-5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     {faq.answer}
                   </div>
                 )}

@@ -49,11 +49,11 @@ const Signup = () => {
       case 2:
         return { score: 1, label: 'Weak', color: 'bg-red-500', width: 'w-1/4' };
       case 3:
-        return { score: 2, label: 'Fair', color: 'bg-[#585589]', width: 'w-2/4' };
+        return { score: 2, label: 'Fair', color: 'bg-amber-500', width: 'w-2/4' };
       case 4:
-        return { score: 3, label: 'Strong', color: 'bg-blue-500', width: 'w-3/4' };
+        return { score: 3, label: 'Strong', color: 'bg-zinc-700 dark:bg-zinc-300', width: 'w-3/4' };
       case 5:
-        return { score: 4, label: 'Exceptional', color: 'bg-emerald-500', width: 'w-full' };
+        return { score: 4, label: 'Strong', color: 'bg-emerald-500', width: 'w-full' };
       default:
         return { score: 0, label: 'Empty', color: 'bg-zinc-800', width: 'w-0' };
     }
@@ -118,29 +118,26 @@ const Signup = () => {
   };
 
   return (
-    <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-[#070709] text-zinc-100 font-outfit">
-      
-      {/* Glow Ambient Light */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-white/[0.02] blur-[150px] rounded-full pointer-events-none" />
+    <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
-      <div className="max-w-md w-full minimal-card p-8 sm:p-10 bg-[#0d0d12] border-white/15 shadow-2xl space-y-8 relative">
-        
+      <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 shadow-sm space-y-8 relative">
+
         {/* Brand Logo & Header */}
         <div className="text-center space-y-4">
           <div className="flex justify-center mb-1">
             <BrandLogo variant="auth" />
           </div>
 
-          <h1 className="font-heading font-bold text-2xl sm:text-3xl text-white tracking-tight">
+          <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white tracking-tight">
             Create an Account
           </h1>
-          <p className="text-xs text-zinc-400 leading-relaxed">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Join Adventure Records to distribute your music worldwide.
           </p>
         </div>
 
         {error && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2.5">
+          <div className="p-4 rounded-none bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -152,7 +149,7 @@ const Signup = () => {
             type="button"
             onClick={handleGoogleSignup}
             disabled={loading}
-            className="btn-secondary w-full py-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-3 cursor-pointer"
+            className="btn-secondary w-full py-3.5 rounded-none text-xs font-semibold flex items-center justify-center gap-3 cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-6.887 4.114-4.68 0-8.46-3.87-8.46-8.514 0-4.644 3.78-8.514 8.46-8.514 2.428 0 4.103.951 5.03 1.802l3.076-3.076C18.285.926 15.547 0 12.24 0 5.58 0 0 5.485 0 12.285S5.58 24.57 12.24 24.57c6.643 0 11.237-4.671 11.237-11.43 0-.759-.09-1.346-.225-1.855H12.24z" />
@@ -162,15 +159,15 @@ const Signup = () => {
 
           {/* Divider */}
           <div className="relative flex items-center justify-center">
-            <div className="w-full border-t border-white/10"></div>
-            <span className="bg-[#0d0d12] px-3 text-[10px] uppercase font-bold tracking-widest text-zinc-500 absolute">OR</span>
+            <div className="w-full border-t border-black/15 dark:border-white/15"></div>
+            <span className="bg-white dark:bg-[#141414] px-3 text-[10px] uppercase font-bold tracking-widest text-zinc-500 absolute">OR</span>
           </div>
 
         <form onSubmit={handleSignupSubmit} className="space-y-4">
-          
+
           {/* Full Name */}
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Full Name</label>
+            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">Full Name</label>
             <div className="relative">
               <input
                 type="text"
@@ -179,7 +176,7 @@ const Signup = () => {
                 value={formData.name}
                 onChange={handleInputChange}
                 placeholder="John Doe"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pl-11 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#585589] transition-all"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
               />
               <User className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
             </div>
@@ -187,7 +184,7 @@ const Signup = () => {
 
           {/* Email Address */}
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Email Address</label>
+            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">Email Address</label>
             <div className="relative">
               <input
                 type="email"
@@ -196,7 +193,7 @@ const Signup = () => {
                 value={formData.email}
                 onChange={handleInputChange}
                 placeholder="name@domain.com"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pl-11 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#585589] transition-all"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
               />
               <Mail className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
             </div>
@@ -204,7 +201,7 @@ const Signup = () => {
 
           {/* Password */}
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Password</label>
+            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">Password</label>
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
@@ -213,13 +210,13 @@ const Signup = () => {
                 value={formData.password}
                 onChange={handleInputChange}
                 placeholder="Minimum 8 characters"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pl-11 pr-11 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#585589] transition-all"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 pr-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
               />
               <Lock className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-black dark:hover:text-white transition-colors"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -228,11 +225,11 @@ const Signup = () => {
             {/* Password Strength Meter */}
             {formData.password && (
               <div className="space-y-1 mt-2">
-                <div className="flex justify-between items-center text-[10px] text-zinc-400 font-medium">
+                <div className="flex justify-between items-center text-[10px] text-zinc-600 dark:text-zinc-400 font-medium">
                   <span>Password Strength</span>
-                  <span className="font-bold text-white">{strength.label}</span>
+                  <span className="font-bold text-[#0a0a0a] dark:text-white">{strength.label}</span>
                 </div>
-                <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+                <div className="w-full h-1 bg-black/10 dark:bg-white/10 rounded-none overflow-hidden">
                   <div className={`h-full ${strength.color} ${strength.width} transition-all duration-300`} />
                 </div>
               </div>
@@ -241,7 +238,7 @@ const Signup = () => {
 
           {/* Confirm Password */}
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Confirm Password</label>
+            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">Confirm Password</label>
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
@@ -250,7 +247,7 @@ const Signup = () => {
                 value={formData.confirmPassword}
                 onChange={handleInputChange}
                 placeholder="Re-enter password"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pl-11 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#585589] transition-all"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
               />
               <Lock className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
             </div>
@@ -261,7 +258,7 @@ const Signup = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3.5 rounded-xl text-sm font-semibold shadow-lg flex items-center justify-center gap-2"
+              className="btn-primary w-full py-3.5 rounded-none text-sm font-semibold flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -276,9 +273,9 @@ const Signup = () => {
         </form>
 
         {/* Footer Link */}
-        <div className="text-center pt-2 text-xs text-zinc-400">
+        <div className="text-center pt-2 text-xs text-zinc-600 dark:text-zinc-400">
           Already have an account?{' '}
-          <Link to="/login" className="text-white font-semibold underline">
+          <Link to="/login" className="text-[#0a0a0a] dark:text-white font-semibold underline">
             Sign In
           </Link>
         </div>

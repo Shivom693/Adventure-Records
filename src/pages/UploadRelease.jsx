@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Music, Image, CheckCircle2, AlertCircle, ArrowRight, RefreshCw, Lock, Link2, ExternalLink, Zap } from 'lucide-react';
+import { Music, Image, CheckCircle2, AlertCircle, ArrowRight, RefreshCw, Lock, Link2, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { auth } from '../firebase';
 import { createFirestoreRelease, fetchUserPayments, subscribeUserPayments } from '../services/dataService';
@@ -61,7 +61,7 @@ const UploadRelease = () => {
     // Hard lock & fraud alert for flagged fake accounts
     if (userEmail && userEmail.toLowerCase().trim() === 'bhoomiadventure7@gmail.com') {
       setPaymentVerified(false);
-      setErrors(prev => ({ ...prev, fraud: '⚠️ Account Flagged: Payment submitted under this account was detected as fake. Release uploads are suspended.' }));
+      setErrors(prev => ({ ...prev, fraud: 'Account Flagged: Payment submitted under this account was detected as fake. Release uploads are suspended.' }));
       return;
     }
 
@@ -239,41 +239,40 @@ const UploadRelease = () => {
   };
 
   return (
-    <div className="relative pt-20 pb-24 min-h-screen bg-[#070709] text-zinc-100 font-outfit">
+    <div className="relative pt-20 pb-24 min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
       
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Page Header */}
-        <div className="space-y-3 border-b border-white/10 pb-8 text-center sm:text-left">
-          <div className="minimal-badge">Artist Distribution Portal</div>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+        <div className="space-y-3 border-b border-black/10 dark:border-white/10 pb-8 text-left">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Artist Distribution Portal</p>
+          <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             Create New Release
           </h1>
-          <p className="text-zinc-400 text-sm">
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm">
             Select release format, pay securely via Razorpay (Cards, UPI, NetBanking, Wallets), and unlock uploads instantly.
           </p>
         </div>
 
         {/* Payment Locked Banner (Not yet paid) */}
         {!paymentVerified && (
-          <div className="p-6 rounded-2xl border transition-all bg-red-500/10 border-red-500/30 text-red-300">
+          <div className="p-6 rounded-none border transition-all bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 font-bold text-sm text-white">
-                  <Lock className="w-5 h-5 text-red-400" />
+                <div className="flex items-center gap-2 font-bold text-sm text-[#0a0a0a] dark:text-white">
+                  <Lock className="w-5 h-5 text-red-600 dark:text-red-400" />
                   <span>Audio & Artwork Upload Locked (₹{currentPrice} Payment Verification Required)</span>
                 </div>
-                <p className="text-xs text-zinc-300">
-                  Pay <strong className="text-white">₹{currentPrice}</strong> for {formData.releaseType} release via Razorpay. Uploads unlock instantly upon payment confirmation.
+                <p className="text-xs text-zinc-700 dark:text-zinc-300">
+                  Pay <strong className="text-[#0a0a0a] dark:text-white">₹{currentPrice}</strong> for {formData.releaseType} release via Razorpay. Uploads unlock instantly upon payment confirmation.
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsPaymentModalOpen(true)}
-                className="btn-primary px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-500/20 shrink-0 cursor-pointer"
+                className="btn-primary px-6 py-3.5 rounded-none text-xs font-bold uppercase tracking-wider flex items-center gap-2 shrink-0 cursor-pointer"
               >
-                <Zap className="w-4 h-4" />
                 <span>Pay ₹{currentPrice} with Razorpay</span>
               </button>
             </div>
@@ -282,38 +281,38 @@ const UploadRelease = () => {
 
         {/* 3. Payment Verified Banner (Approved by Admin) */}
         {paymentVerified && (
-          <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-3 animate-fade-in">
-            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+          <div className="p-4 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-3">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <div>
-              <span className="font-bold text-white text-sm block">Payment Verified ✓</span>
+              <span className="font-bold text-[#0a0a0a] dark:text-white text-sm block">Payment Verified</span>
               <span>Audio track and high-res cover artwork uploads are fully unlocked for distribution.</span>
             </div>
           </div>
         )}
 
         {errors.form && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2.5">
+          <div className="p-4 rounded-none bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errors.form}</span>
           </div>
         )}
 
         {success ? (
-          <div className="minimal-card p-12 text-center space-y-6 max-w-xl mx-auto border-emerald-500/30 bg-[#0d0d14]">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
+          <div className="minimal-card rounded-none p-12 text-center space-y-6 max-w-xl mx-auto border-emerald-500/40">
+            <div className="w-16 h-16 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h2 className="font-heading font-bold text-2xl text-white">Release Submitted Successfully!</h2>
-            <p className="text-zinc-400 text-xs leading-relaxed">
-              Your release "<span className="text-white font-semibold">{formData.title}</span>" has been stored in Cloud Firestore and submitted to the curation queue.
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Release Submitted Successfully!</h2>
+            <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
+              Your release "<span className="text-[#0a0a0a] dark:text-white font-semibold">{formData.title}</span>" has been stored in Cloud Firestore and submitted to the curation queue.
             </p>
             <div className="flex justify-center gap-4 pt-2">
-              <Link to="/dashboard" className="btn-primary px-6 py-3 rounded-xl text-xs font-semibold">
+              <Link to="/dashboard" className="btn-primary px-6 py-3 rounded-none text-xs font-semibold">
                 Go to Dashboard
               </Link>
               <button 
                 onClick={() => { setSuccess(false); }}
-                className="btn-secondary px-6 py-3 rounded-xl text-xs font-semibold"
+                className="btn-secondary px-6 py-3 rounded-none text-xs font-semibold"
               >
                 Create Another Release
               </button>
@@ -323,57 +322,57 @@ const UploadRelease = () => {
           <form onSubmit={handleSubmit} className="space-y-8">
             
             {/* Section 1: Basic Release Metadata */}
-            <div className="minimal-card p-8 space-y-6 bg-[#09090d]">
-              <h3 className="font-heading font-bold text-lg text-white border-b border-white/10 pb-3">
+            <div className="minimal-card rounded-none p-8 space-y-6">
+              <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
                 1. Release Metadata
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">Release Title *</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Release Title *</label>
                   <input
                     type="text"
                     name="title"
                     value={formData.title}
                     onChange={handleChange}
                     placeholder="e.g. Midnight Drive"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
-                  {errors.title && <p className="text-red-400 text-[10px] mt-1">{errors.title}</p>}
+                  {errors.title && <p className="text-red-600 dark:text-red-400 text-[10px] mt-1">{errors.title}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">Primary Artist Name *</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Primary Artist Name *</label>
                   <input
                     type="text"
                     name="artistName"
                     value={formData.artistName}
                     onChange={handleChange}
                     placeholder="e.g. Kai Nova"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
-                  {errors.artistName && <p className="text-red-400 text-[10px] mt-1">{errors.artistName}</p>}
+                  {errors.artistName && <p className="text-red-600 dark:text-red-400 text-[10px] mt-1">{errors.artistName}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">Featuring Artists</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Featuring Artists</label>
                   <input
                     type="text"
                     name="featuringArtists"
                     value={formData.featuringArtists}
                     onChange={handleChange}
                     placeholder="e.g. Misfit Arya (Optional)"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">Release Type & Pricing</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Release Type & Pricing</label>
                   <select
                     name="releaseType"
                     value={formData.releaseType}
                     onChange={handleChange}
-                    className="w-full bg-[#0d0d12] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-white/40 transition-all font-semibold"
+                    className="w-full bg-zinc-50 dark:bg-[#111111] border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors font-semibold"
                   >
                     <option value="Single">Single (1 Track) — ₹100</option>
                     <option value="EP">EP (2 - 6 Tracks) — ₹500</option>
@@ -382,12 +381,12 @@ const UploadRelease = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">Primary Genre</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Primary Genre</label>
                   <select
                     name="genre"
                     value={formData.genre}
                     onChange={handleChange}
-                    className="w-full bg-[#0d0d12] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-[#111111] border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   >
                     <option value="Hip Hop">Hip Hop / Rap</option>
                     <option value="Pop">Pop</option>
@@ -399,81 +398,81 @@ const UploadRelease = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">Language</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Language</label>
                   <input
                     type="text"
                     name="language"
                     value={formData.language}
                     onChange={handleChange}
                     placeholder="e.g. Hindi, English, Punjabi"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">Target Release Date *</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">Target Release Date *</label>
                   <input
                     type="date"
                     name="releaseDate"
                     value={formData.releaseDate}
                     onChange={handleChange}
-                    className="w-full bg-[#0d0d12] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-[#111111] border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
-                  {errors.releaseDate && <p className="text-red-400 text-[10px] mt-1">{errors.releaseDate}</p>}
+                  {errors.releaseDate && <p className="text-red-600 dark:text-red-400 text-[10px] mt-1">{errors.releaseDate}</p>}
                 </div>
               </div>
             </div>
 
             {/* Section 2: Rights & Identifiers */}
-            <div className="minimal-card p-8 space-y-6 bg-[#09090d]">
-              <h3 className="font-heading font-bold text-lg text-white border-b border-white/10 pb-3">
+            <div className="minimal-card rounded-none p-8 space-y-6">
+              <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
                 2. Copyright & Identifiers
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">℗ Phonographic Copyright Line</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">℗ Phonographic Copyright Line</label>
                   <input
                     type="text"
                     name="pLine"
                     value={formData.pLine}
                     onChange={handleChange}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">© Copyright Line</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">© Copyright Line</label>
                   <input
                     type="text"
                     name="cLine"
                     value={formData.cLine}
                     onChange={handleChange}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">ISRC Code (Optional)</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">ISRC Code (Optional)</label>
                   <input
                     type="text"
                     name="isrc"
                     value={formData.isrc}
                     onChange={handleChange}
                     placeholder="Leave blank if not assigned"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-2">UPC / EAN Barcode (Optional)</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">UPC / EAN Barcode (Optional)</label>
                   <input
                     type="text"
                     name="upc"
                     value={formData.upc}
                     onChange={handleChange}
                     placeholder="Leave blank if not assigned"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-white/40 transition-all"
+                    className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                 </div>
               </div>
@@ -483,28 +482,28 @@ const UploadRelease = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               
               {/* Audio Drive Link */}
-              <div className={`minimal-card p-8 space-y-4 bg-[#09090d] relative ${!paymentVerified ? 'opacity-70' : ''}`}>
+              <div className={`minimal-card rounded-none p-8 space-y-4 relative ${!paymentVerified ? 'opacity-80' : ''}`}>
                 <div className="flex justify-between items-center">
-                  <h3 className="font-heading font-bold text-base text-white flex items-center gap-2">
-                    <Music className="w-4 h-4 text-white" /> Audio File *
+                  <h3 className="font-heading font-bold text-base text-[#0a0a0a] dark:text-white flex items-center gap-2">
+                    <Music className="w-4 h-4 text-[#0a0a0a] dark:text-white" /> Audio File *
                   </h3>
                   {!paymentVerified && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-[10px] font-bold uppercase flex items-center gap-1">
+                    <span className="px-2.5 py-0.5 rounded-none bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-[10px] font-bold uppercase flex items-center gap-1">
                       <Lock className="w-3 h-3" /> Locked
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-zinc-400">Supported formats: WAV, FLAC, MP3 (16-bit / 24-bit 44.1kHz)</p>
+                <p className="text-[11px] text-zinc-600 dark:text-zinc-400">Supported formats: WAV, FLAC, MP3 (16-bit / 24-bit 44.1kHz)</p>
 
                 {!paymentVerified ? (
                   <button
                     type="button"
                     onClick={() => setIsPaymentModalOpen(true)}
-                    className="w-full border-2 border-dashed border-red-500/20 rounded-2xl p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-all hover:bg-red-500/10"
+                    className="w-full border-2 border-dashed border-red-500/30 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
                   >
-                    <Lock className="w-8 h-8 text-red-400 mb-2" />
-                    <span className="text-xs font-bold text-white">Click to Pay ₹{currentPrice} & Unlock</span>
-                    <span className="text-[10px] text-red-400/80 mt-1">Payment Verification Required</span>
+                    <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
+                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Click to Pay ₹{currentPrice} & Unlock</span>
+                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">Payment Verification Required</span>
                   </button>
                 ) : (
                   <div className="space-y-3">
@@ -523,14 +522,14 @@ const UploadRelease = () => {
                           }
                         }}
                         placeholder="https://drive.google.com/file/d/..."
-                        className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-10 py-3.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/40 transition-all"
+                        className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none pl-10 pr-10 py-3.5 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-emerald-500 transition-colors"
                       />
                       {audioDriveLink && (
                         <a 
                           href={audioDriveLink} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-400 hover:text-emerald-300 transition-colors"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors"
                           title="Open link"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -538,39 +537,39 @@ const UploadRelease = () => {
                       )}
                     </div>
                     {audioDriveLink && (
-                      <p className="text-emerald-400/80 text-[10px] flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> Audio Drive link attached ✓
+                      <p className="text-emerald-600 dark:text-emerald-400/80 text-[10px] flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3" /> Audio Drive link attached
                       </p>
                     )}
                   </div>
                 )}
 
-                {errors.audio && <p className="text-red-400 text-[10px] mt-1">{errors.audio}</p>}
+                {errors.audio && <p className="text-red-600 dark:text-red-400 text-[10px] mt-1">{errors.audio}</p>}
               </div>
 
               {/* Artwork Drive Link */}
-              <div className={`minimal-card p-8 space-y-4 bg-[#09090d] relative ${!paymentVerified ? 'opacity-70' : ''}`}>
+              <div className={`minimal-card rounded-none p-8 space-y-4 relative ${!paymentVerified ? 'opacity-80' : ''}`}>
                 <div className="flex justify-between items-center">
-                  <h3 className="font-heading font-bold text-base text-white flex items-center gap-2">
-                    <Image className="w-4 h-4 text-white" /> Cover Artwork *
+                  <h3 className="font-heading font-bold text-base text-[#0a0a0a] dark:text-white flex items-center gap-2">
+                    <Image className="w-4 h-4 text-[#0a0a0a] dark:text-white" /> Cover Artwork *
                   </h3>
                   {!paymentVerified && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-[10px] font-bold uppercase flex items-center gap-1">
+                    <span className="px-2.5 py-0.5 rounded-none bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-[10px] font-bold uppercase flex items-center gap-1">
                       <Lock className="w-3 h-3" /> Locked
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-zinc-400">Recommended: Square 3000 × 3000 px JPG/PNG file</p>
+                <p className="text-[11px] text-zinc-600 dark:text-zinc-400">Recommended: Square 3000 × 3000 px JPG/PNG file</p>
 
                 {!paymentVerified ? (
                   <button
                     type="button"
                     onClick={() => setIsPaymentModalOpen(true)}
-                    className="w-full border-2 border-dashed border-red-500/20 rounded-2xl p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-all hover:bg-red-500/10"
+                    className="w-full border-2 border-dashed border-red-500/30 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
                   >
-                    <Lock className="w-8 h-8 text-red-400 mb-2" />
-                    <span className="text-xs font-bold text-white">Click to Pay ₹{currentPrice} & Unlock</span>
-                    <span className="text-[10px] text-red-400/80 mt-1">Payment Verification Required</span>
+                    <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
+                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Click to Pay ₹{currentPrice} & Unlock</span>
+                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">Payment Verification Required</span>
                   </button>
                 ) : (
                   <div className="space-y-3">
@@ -589,14 +588,14 @@ const UploadRelease = () => {
                           }
                         }}
                         placeholder="https://drive.google.com/file/d/..."
-                        className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-10 py-3.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/40 transition-all"
+                        className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none pl-10 pr-10 py-3.5 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-emerald-500 transition-colors"
                       />
                       {artworkDriveLink && (
                         <a 
                           href={artworkDriveLink} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-400 hover:text-emerald-300 transition-colors"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors"
                           title="Open link"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -604,26 +603,26 @@ const UploadRelease = () => {
                       )}
                     </div>
                     {artworkDriveLink && (
-                      <p className="text-emerald-400/80 text-[10px] flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> Artwork Drive link attached ✓
+                      <p className="text-emerald-600 dark:text-emerald-400/80 text-[10px] flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3" /> Artwork Drive link attached
                       </p>
                     )}
                   </div>
                 )}
 
-                {errors.artwork && <p className="text-red-400 text-[10px] mt-1">{errors.artwork}</p>}
+                {errors.artwork && <p className="text-red-600 dark:text-red-400 text-[10px] mt-1">{errors.artwork}</p>}
               </div>
 
             </div>
 
             {/* Real Progress Bar during Firebase Storage upload */}
             {uploading && (
-              <div className="minimal-card p-6 space-y-2 bg-[#09090e]">
-                <div className="flex items-center justify-between text-xs text-white font-semibold">
+              <div className="minimal-card rounded-none p-6 space-y-2">
+                <div className="flex items-center justify-between text-xs text-[#0a0a0a] dark:text-white font-semibold">
                   <span>{uploadStage}</span>
                   <span>{uploadProgress}%</span>
                 </div>
-                <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-black/10 dark:bg-white/10 rounded-none overflow-hidden">
                   <div 
                     className="h-full bg-emerald-500 transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }} 
@@ -637,7 +636,7 @@ const UploadRelease = () => {
               <button
                 type="submit"
                 disabled={uploading}
-                className="btn-primary px-10 py-4 rounded-xl text-base font-semibold shadow-xl flex items-center gap-2 disabled:opacity-50"
+                className="btn-primary px-10 py-4 rounded-none text-base font-semibold flex items-center gap-2 disabled:opacity-50"
               >
                 {uploading ? (
                   <>
@@ -645,7 +644,7 @@ const UploadRelease = () => {
                   </>
                 ) : !paymentVerified ? (
                   <>
-                    <Lock className="w-4 h-4 text-red-400" /> Pay ₹{currentPrice} & Unlock Upload
+                    <Lock className="w-4 h-4 text-red-600 dark:text-red-400" /> Pay ₹{currentPrice} & Unlock Upload
                   </>
                 ) : (
                   <>
