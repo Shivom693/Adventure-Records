@@ -523,6 +523,66 @@ async function runTests() {
     });
     const createdAttacker = await db.users.findOne({ email: attackerEmail });
     assert(createdAttacker && createdAttacker.role === 'Artist', 'Signup ignores role="Admin" and assigns "Artist"');
+
+    // 4. Forged unsigned JWT on /api/chatbot/query must NOT leak victim catalog data
+    const victimUid = 'victim_uid_chat_test';
+    await db.releases.create({
+      title: 'Top Secret Unreleased Track',
+      artistName: 'Victim Artist',
+      userId: victimUid,
+      status: 'Pending'
+    });
+    const fakeHeader = Buffer.from(JSON.stringify({ alg: 'none', typ: 'JWT' })).toString('base64url');
+    const fakePayload = Buffer.from(JSON.stringify({ uid: victimUid, email: 'victim@example.com' })).toString('base64url');
+    const forgedJwt = `${fakeHeader}.${fakePayload}.forgedsig`;
+    const resChatSpoof = await fetch(`${BASE_URL}/api/chatbot/query`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${forgedJwt}`
+      },
+      body: JSON.stringify({ message: 'check my release status' })
+    });
+    const chatData = await resChatSpoof.json();
+    assert(
+      resChatSpoof.status === 200 && !(chatData.reply || '').includes('Top Secret Unreleased Track'),
+      'Chatbot ignores forged/unsigned JWT and never leaks another user release catalog'
+    );
+
+    // 5. Password-protected user cannot delete account without supplying password
+    const pwdUser = await db.users.create({
+      email: `pwd_guard_${Date.now()}@example.com`,
+      name: 'Password Guard User',
+      role: 'Artist',
+      isActive: true,
+      password: '$2a$10$dummyhashedpasswordstringforguardcheckonly00000000000000'
+    });
+    const pwdToken = jwt.sign({ id: pwdUser._id || pwdUser.id, email: pwdUser.email, role: 'Artist' }, secret, { expiresIn: '1h' });
+    const resDelNoPwd = await fetch(`${BASE_URL}/api/auth/account`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${pwdToken}`
+      },
+      body: JSON.stringify({})
+    });
+    assert(resDelNoPwd.status === 400, 'Account deletion rejects missing password for password-based account (400)');
+
+    // 6. Razorpay create-order blocks flagged fraud email
+    const resRzpFraud = await fetch(`${BASE_URL}/api/razorpay/create-order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount: 10000, currency: 'INR', userEmail: 'bhoomiadventure7@gmail.com' })
+    });
+    assert(resRzpFraud.status === 403, 'Razorpay /create-order blocks flagged fraud email with 403 Forbidden');
+
+    // 7. Dedicated /api/auth/admin-login rejects non-Admin account with 403
+    const resNonAdminLogin = await fetch(`${BASE_URL}/api/auth/admin-login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'testartist@example.com', password: 'SomePassword123!' })
+    });
+    assert(resNonAdminLogin.status === 403, '/api/auth/admin-login blocks non-Admin user with 403 Forbidden');
   }
 
   try { fs.rmSync(ISOLATED_DATA_DIR, { recursive: true, force: true }); } catch {}

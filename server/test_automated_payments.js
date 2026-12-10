@@ -8,8 +8,8 @@ process.env.ADVENTURE_DATA_DIR = ISOLATED_PAY_DIR;
 process.env.SMTP_DRY_RUN = 'true';
 import crypto from 'crypto';
 import express from 'express';
-import paymentRoutes from './routes/payments.js';
-import { db } from './db/dbFallback.js';
+const { default: paymentRoutes } = await import('./routes/payments.js');
+const { db } = await import('./db/dbFallback.js');
 
 const app = express();
 app.use(express.json({

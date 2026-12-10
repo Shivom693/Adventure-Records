@@ -33,8 +33,6 @@ const sleepMsNonBusy = (ms) => {
   }
 };
 
-const DATA_DIR = getWritableDir('data');
-
 // Check if MongoDB is connected
 let isMongoConnected = false;
 
@@ -62,7 +60,7 @@ export const connectDB = async () => {
 };
 
 const getCollectionPath = (collectionName) => {
-  return path.join(DATA_DIR, `${collectionName}.json`);
+  return path.join(getWritableDir('data'), `${collectionName}.json`);
 };
 
 const readCollection = (collectionName) => {
