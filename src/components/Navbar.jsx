@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Disc, ShieldAlert, LayoutDashboard, LogOut, X, Menu } from 'lucide-react';
+import { ShieldAlert, LayoutDashboard, LogOut, X, Menu } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import BrandLogo from './BrandLogo';
 import ThemeToggle from './ThemeToggle';

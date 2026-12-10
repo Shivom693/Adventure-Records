@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Disc, Share2, Globe, Video, Radio, Music, ShieldCheck, Cookie, Settings } from 'lucide-react';
+import { Share2, Globe, Video, Radio, Music, ShieldCheck, Cookie, Settings } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { triggerCookieSettingsModal } from '../context/CookieConsentContext';
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Keyboard, MousePointer, Pause, Play, Palette } from 'lucide-react';
+import { Keyboard, MousePointer, Pause, Play, Palette } from 'lucide-react';
 import VinylScene from './VinylScene';
 import { VINYL_COLORS } from './vinylTexture';
 
@@ -39,8 +39,7 @@ const InteractiveVinyl = () => {
         {/* TOP CONTROL PILLS */}
         <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-auto gap-2">
           {/* Badge: Interactive 3D Vinyl */}
-          <div className="vinyl-badge-dark flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#050315] border border-black/20 text-white text-xs font-semibold shadow-md">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+          <div className="vinyl-badge-dark flex items-center px-3.5 py-1.5 rounded-full bg-[#050315] border border-black/20 text-white text-xs font-semibold shadow-md">
             <span className="text-white">Interactive 3D Vinyl</span>
           </div>
 
