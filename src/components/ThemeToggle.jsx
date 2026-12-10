@@ -14,10 +14,10 @@ const ThemeToggle = ({ className = '' }) => {
   return (
     <button
       onClick={handleToggle}
-      className={`relative group p-2.5 rounded-xl border transition-all duration-300 focus:outline-none ${
+      className={`relative group p-2.5 rounded-none border transition-colors duration-200 focus:outline-none ${
         isDark
-          ? 'border-white/10 hover:border-[#585589]/50 hover:bg-[#585589]/10 text-zinc-400 hover:text-[#DEDCFF]'
-          : 'border-[#53527D]/20 hover:border-[#585589]/50 hover:bg-[#DEDCFF]/30 text-[#53527D] hover:text-[#585589]'
+          ? 'border-white/15 hover:border-white/40 hover:bg-white/10 text-zinc-400 hover:text-white'
+          : 'border-black/15 hover:border-black/40 hover:bg-black/5 text-zinc-700 hover:text-black'
       } ${className}`}
       title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
       aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
@@ -25,11 +25,11 @@ const ThemeToggle = ({ className = '' }) => {
     >
       {/* Sun Icon (shown in dark mode → click for light) */}
       <svg
-        className={`w-4 h-4 transition-all duration-500 absolute inset-0 m-auto ${
+        className={`w-4 h-4 transition-all duration-300 absolute inset-0 m-auto ${
           isDark
             ? 'opacity-100 rotate-0 scale-100'
             : 'opacity-0 rotate-90 scale-50'
-        } ${isAnimating ? 'animate-pulse' : ''}`}
+        }`}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -44,11 +44,11 @@ const ThemeToggle = ({ className = '' }) => {
 
       {/* Moon Icon (shown in light mode → click for dark) */}
       <svg
-        className={`w-4 h-4 transition-all duration-500 ${
+        className={`w-4 h-4 transition-all duration-300 ${
           !isDark
             ? 'opacity-100 rotate-0 scale-100'
             : 'opacity-0 -rotate-90 scale-50'
-        } ${isAnimating ? 'animate-pulse' : ''}`}
+        }`}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"

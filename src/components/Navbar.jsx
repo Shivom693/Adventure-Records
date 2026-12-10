@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { ShieldAlert, LayoutDashboard, LogOut, X, Menu } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -54,21 +54,21 @@ const Navbar = () => {
   /* ── Drawer animation variants ── */
   const drawerVariants = {
     hidden:  { x: '100%', opacity: 0 },
-    visible: { x: 0, opacity: 1, transition: { type: 'spring', stiffness: 320, damping: 32 } },
-    exit:    { x: '100%', opacity: 0, transition: { duration: 0.22, ease: 'easeIn' } },
+    visible: { x: 0, opacity: 1, transition: { duration: 0.2, ease: 'easeOut' } },
+    exit:    { x: '100%', opacity: 0, transition: { duration: 0.18, ease: 'easeIn' } },
   };
 
   const backdropVariants = {
     hidden:  { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.2 } },
-    exit:    { opacity: 0, transition: { duration: 0.2 } },
+    visible: { opacity: 1, transition: { duration: 0.18 } },
+    exit:    { opacity: 0, transition: { duration: 0.18 } },
   };
 
   const linkItemVariants = {
-    hidden:  { opacity: 0, x: 30 },
+    hidden:  { opacity: 0, x: 16 },
     visible: (i) => ({
       opacity: 1, x: 0,
-      transition: { delay: 0.06 + i * 0.055, type: 'spring', stiffness: 280, damping: 28 }
+      transition: { delay: 0.04 + i * 0.04, duration: 0.2 }
     }),
   };
 
@@ -78,11 +78,10 @@ const Navbar = () => {
       <motion.nav
         aria-label="Main Navigation"
         animate={{
-          height: scrolled ? 64 : 80,
-          boxShadow: scrolled ? '0 2px 24px rgba(0,0,0,0.10)' : '0 0px 0px rgba(0,0,0,0)',
+          height: scrolled ? 64 : 76,
         }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="sticky top-0 left-0 w-full z-50 backdrop-blur-xl border-b border-black/10 dark:border-white/10"
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        className="sticky top-0 left-0 w-full z-50 border-b border-black/15 dark:border-white/15"
         style={{ backgroundColor: 'var(--bg-nav)' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
@@ -100,21 +99,21 @@ const Navbar = () => {
                   to={link.path}
                   role="menuitem"
                   aria-current={active ? 'page' : undefined}
-                  className="relative py-1.5 font-outfit text-sm font-semibold tracking-wide transition-colors duration-200 text-[#050315] dark:text-white hover:text-black/70 dark:hover:text-white/70 group"
+                  className="relative py-1.5 font-outfit text-sm font-semibold tracking-wide transition-colors duration-200 text-[#0a0a0a] dark:text-white hover:text-black/70 dark:hover:text-white/70 group"
                 >
                   {link.name}
 
-                  {/* Animated active underline */}
+                  {/* Active underline */}
                   <motion.span
-                    className="absolute bottom-0 left-0 h-[2.5px] bg-black dark:bg-white rounded-full"
+                    className="absolute bottom-0 left-0 h-[2px] bg-black dark:bg-white rounded-none"
                     initial={false}
                     animate={{ width: active ? '100%' : '0%', opacity: active ? 1 : 0 }}
-                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                    transition={{ duration: 0.2, ease: 'easeOut' }}
                   />
 
                   {/* Hover underline (only when not active) */}
                   {!active && (
-                    <span className="absolute bottom-0 left-0 h-[2px] bg-black/30 dark:bg-white/30 rounded-full w-0 group-hover:w-full transition-all duration-250" />
+                    <span className="absolute bottom-0 left-0 h-[2px] bg-black/30 dark:bg-white/30 rounded-none w-0 group-hover:w-full transition-all duration-200" />
                   )}
                 </Link>
               );
@@ -129,7 +128,7 @@ const Navbar = () => {
                 {user.role === 'Admin' && (
                   <Link
                     to="/admin"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 text-xs font-bold uppercase tracking-wider transition-all"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-600 text-xs font-bold uppercase tracking-wider transition-colors"
                   >
                     <ShieldAlert className="w-3.5 h-3.5" />
                     Admin
@@ -138,24 +137,24 @@ const Navbar = () => {
 
                 <Link
                   to="/dashboard"
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-black/20 dark:border-white/15 bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-wider transition-all hover:opacity-90"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-none border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-wider transition-colors hover:opacity-90"
                 >
                   <LayoutDashboard className="w-3.5 h-3.5" />
                   Dashboard
                 </Link>
 
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15">
                   <div className="w-6 h-6 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-xs flex items-center justify-center uppercase">
                     {user.artistName ? user.artistName.charAt(0) : user.email.charAt(0)}
                   </div>
-                  <span className="text-xs font-semibold text-[#050315] dark:text-white max-w-[100px] truncate">
+                  <span className="text-xs font-semibold text-[#0a0a0a] dark:text-white max-w-[100px] truncate">
                     {user.artistName || 'Artist'}
                   </span>
                 </div>
 
                 <button
                   onClick={handleLogout}
-                  className="p-2 rounded-xl border border-black/10 dark:border-white/10 hover:border-red-500/40 hover:bg-red-500/10 text-black dark:text-white hover:text-red-600 transition-all cursor-pointer"
+                  className="p-2 rounded-none border border-black/15 dark:border-white/15 hover:border-red-500/40 hover:bg-red-500/10 text-black dark:text-white hover:text-red-600 transition-colors cursor-pointer"
                   title="Logout Account"
                   aria-label="Logout Account"
                 >
@@ -166,13 +165,13 @@ const Navbar = () => {
               <>
                 <Link
                   to="/login"
-                  className="font-outfit text-sm font-bold text-[#050315] dark:text-white hover:text-black/70 dark:hover:text-white/70 px-4 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+                  className="font-outfit text-sm font-bold text-[#0a0a0a] dark:text-white hover:text-black/70 dark:hover:text-white/70 px-4 py-2 rounded-none hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className="btn-primary font-outfit text-sm px-5 py-2.5 rounded-xl shadow-lg transition-all duration-300"
+                  className="btn-primary font-outfit text-sm px-5 py-2.5 rounded-none"
                 >
                   Get Started
                 </Link>
@@ -187,42 +186,19 @@ const Navbar = () => {
               <Link
                 to="/dashboard"
                 aria-label="User Dashboard"
-                className="p-2 rounded-xl border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/5 text-[#050315] dark:text-white"
+                className="p-2 rounded-none border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/5 text-[#0a0a0a] dark:text-white"
               >
                 <LayoutDashboard className="w-4 h-4" />
               </Link>
             )}
-            <motion.button
-              whileTap={{ scale: 0.88 }}
+            <button
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
               aria-label="Toggle Mobile Navigation Menu"
-              className="p-2.5 rounded-xl border border-black/15 dark:border-white/15 text-[#050315] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all focus:outline-none"
+              className="p-2.5 rounded-none border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors focus:outline-none"
             >
-              <AnimatePresence mode="wait" initial={false}>
-                {isOpen ? (
-                  <motion.span
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.18 }}
-                  >
-                    <X className="w-5 h-5" />
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.18 }}
-                  >
-                    <Menu className="w-5 h-5" />
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
       </motion.nav>
@@ -231,7 +207,7 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Blur backdrop */}
+            {/* Backdrop */}
             <motion.div
               key="drawer-backdrop"
               variants={backdropVariants}
@@ -239,7 +215,7 @@ const Navbar = () => {
               animate="visible"
               exit="exit"
               className="fixed inset-0 z-40 md:hidden"
-              style={{ background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(6px)' }}
+              style={{ background: 'rgba(0,0,0,0.5)' }}
               onClick={() => setIsOpen(false)}
               aria-hidden="true"
             />
@@ -255,7 +231,6 @@ const Navbar = () => {
               style={{
                 background: 'var(--bg-nav)',
                 borderLeft: '1px solid var(--border-default)',
-                boxShadow: '-12px 0 48px rgba(0,0,0,0.18)',
               }}
               role="dialog"
               aria-modal="true"
@@ -267,14 +242,13 @@ const Navbar = () => {
                 style={{ borderBottom: '1px solid var(--border-subtle)' }}
               >
                 <BrandLogo variant="navbar" />
-                <motion.button
-                  whileTap={{ scale: 0.88 }}
+                <button
                   onClick={() => setIsOpen(false)}
                   aria-label="Close Navigation Menu"
-                  className="p-2 rounded-xl border border-black/10 dark:border-white/10 text-[#050315] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+                  className="p-2 rounded-none border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                 >
                   <X className="w-5 h-5" />
-                </motion.button>
+                </button>
               </div>
 
               {/* Nav links */}
@@ -292,18 +266,15 @@ const Navbar = () => {
                       <Link
                         to={link.path}
                         onClick={() => setIsOpen(false)}
-                        className={`flex items-center justify-between px-4 py-3.5 rounded-2xl font-outfit text-base font-semibold transition-all duration-200 ${
+                        className={`flex items-center justify-between px-4 py-3.5 rounded-none font-outfit text-base font-semibold transition-colors duration-150 ${
                           active
-                            ? 'bg-black dark:bg-white text-white dark:text-black shadow-md'
-                            : 'text-[#050315] dark:text-white hover:bg-black/5 dark:hover:bg-white/8'
+                            ? 'bg-black dark:bg-white text-white dark:text-black'
+                            : 'text-[#0a0a0a] dark:text-white hover:bg-black/5 dark:hover:bg-white/5'
                         }`}
                       >
                         <span>{link.name}</span>
                         {active && (
-                          <motion.span
-                            layoutId="mobile-active-dot"
-                            className="w-2 h-2 rounded-full bg-white dark:bg-black"
-                          />
+                          <span className="w-1.5 h-1.5 rounded-none bg-white dark:bg-black" />
                         )}
                       </Link>
                     </motion.div>
@@ -319,72 +290,53 @@ const Navbar = () => {
                 {user ? (
                   <>
                     {user.role === 'Admin' && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.35 }}
+                      <Link
+                        to="/admin"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-3 px-4 py-3 rounded-none bg-red-500/10 border border-red-500/20 text-red-600 font-semibold w-full"
                       >
-                        <Link
-                          to="/admin"
-                          onClick={() => setIsOpen(false)}
-                          className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 font-semibold w-full"
-                        >
-                          <ShieldAlert className="w-4 h-4" />
-                          Admin Control Panel
-                        </Link>
-                      </motion.div>
+                        <ShieldAlert className="w-4 h-4" />
+                        Admin Control Panel
+                      </Link>
                     )}
 
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.38 }}
-                      className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/5"
-                    >
+                    <div className="flex items-center gap-3 px-4 py-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
                       <div className="w-9 h-9 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold flex items-center justify-center uppercase text-sm">
                         {user.artistName ? user.artistName.charAt(0) : user.email.charAt(0)}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#050315] dark:text-white truncate">
+                        <p className="text-sm font-semibold text-[#0a0a0a] dark:text-white truncate">
                           {user.artistName || 'Artist'}
                         </p>
-                        <p className="text-[11px] text-[#050315]/60 dark:text-white/50 truncate">{user.email}</p>
+                        <p className="text-[11px] text-zinc-600 dark:text-zinc-400 truncate">{user.email}</p>
                       </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.button
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.41 }}
+                    <button
                       onClick={() => { setIsOpen(false); handleLogout(); }}
-                      className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 font-medium transition-all hover:bg-red-500/20"
+                      className="w-full flex items-center gap-3 px-4 py-3 rounded-none bg-red-500/10 border border-red-500/20 text-red-600 font-medium transition-colors hover:bg-red-500/20"
                     >
                       <LogOut className="w-4 h-4" />
                       Logout Account
-                    </motion.button>
+                    </button>
                   </>
                 ) : (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.35 }}
-                    className="grid grid-cols-2 gap-3"
-                  >
+                  <div className="grid grid-cols-2 gap-3">
                     <Link
                       to="/login"
                       onClick={() => setIsOpen(false)}
-                      className="block text-center px-4 py-3 rounded-2xl border border-black/15 dark:border-white/15 text-[#050315] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 font-semibold transition-all text-sm"
+                      className="block text-center px-4 py-3 rounded-none border border-black/20 dark:border-white/20 text-[#0a0a0a] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 font-semibold transition-colors text-sm"
                     >
                       Login
                     </Link>
                     <Link
                       to="/signup"
                       onClick={() => setIsOpen(false)}
-                      className="block text-center px-4 py-3 rounded-2xl bg-black dark:bg-white text-white dark:text-black font-bold shadow-lg transition-all hover:opacity-90 text-sm"
+                      className="block text-center px-4 py-3 rounded-none bg-black dark:bg-white text-white dark:text-black font-bold transition-colors hover:opacity-90 text-sm"
                     >
                       Get Started
                     </Link>
-                  </motion.div>
+                  </div>
                 )}
               </div>
             </motion.aside>

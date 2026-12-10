@@ -8,7 +8,7 @@ export const VINYL_COLORS = [
   { id: 'red',     name: 'Deep Red',      hex: '#7F1D1D', color: 0x7f1d1d, edgeColor: 0x4a0e0e },
   { id: 'blue',    name: 'Royal Blue',    hex: '#1D4ED8', color: 0x1d4ed8, edgeColor: 0x12328b },
   { id: 'emerald', name: 'Emerald Green', hex: '#047857', color: 0x047857, edgeColor: 0x024734 },
-  { id: 'purple',  name: 'Purple',        hex: '#6D28D9', color: 0x6d28d9, edgeColor: 0x431887 },
+  { id: 'graphite', name: 'Matte Graphite', hex: '#3F3F46', color: 0x3f3f46, edgeColor: 0x27272a },
   { id: 'gold',    name: 'Gold',          hex: '#B8860B', color: 0xb8860b, edgeColor: 0x785707 },
   { id: 'silver',  name: 'Silver',        hex: '#71717A', color: 0x71717a, edgeColor: 0x44444a },
   { id: 'orange',  name: 'Orange',        hex: '#C2410C', color: 0xc2410c, edgeColor: 0x7c2908 }

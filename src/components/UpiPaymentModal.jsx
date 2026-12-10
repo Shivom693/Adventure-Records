@@ -3,8 +3,7 @@ import {
   X,
   ShieldCheck,
   CheckCircle2,
-  Loader2,
-  Zap
+  Loader2
 } from 'lucide-react';
 import RazorpayCheckout from './RazorpayCheckout';
 import { auth } from '../firebase';
@@ -90,29 +89,29 @@ const UpiPaymentModal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-lg bg-white dark:bg-[#0e0e14] border border-black/15 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 my-8 font-outfit text-zinc-900 dark:text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-white dark:bg-[#111111] border border-black/20 dark:border-white/20 rounded-none p-6 sm:p-8 shadow-sm space-y-6 my-8 font-outfit text-zinc-900 dark:text-white">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-all cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {paymentSuccess ? (
-          <div className="py-10 text-center space-y-5 animate-fade-in">
-            <div className="w-20 h-20 mx-auto rounded-full bg-emerald-500/10 border-2 border-emerald-400/50 flex items-center justify-center text-emerald-400 shadow-[0_0_40px_rgba(52,211,153,0.35)] animate-bounce">
-              <CheckCircle2 className="w-10 h-10" />
+          <div className="py-10 text-center space-y-5">
+            <div className="w-16 h-16 mx-auto rounded-none bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+              <CheckCircle2 className="w-8 h-8" />
             </div>
 
             <div className="space-y-2">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider">
-                <span>Verified by Razorpay</span>
-              </div>
+              <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+                Verified by Razorpay
+              </span>
               <h3 className="font-heading font-black text-2xl sm:text-3xl text-zinc-900 dark:text-white tracking-tight">
-                PAYMENT SUCCESSFUL!
+                PAYMENT SUCCESSFUL
               </h3>
               <p className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
                 Your payment has been verified successfully.
@@ -122,36 +121,36 @@ const UpiPaymentModal = ({
               </p>
             </div>
 
-            <div className="max-w-xs mx-auto p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-left text-xs space-y-2 font-mono">
-              <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+            <div className="max-w-xs mx-auto p-4 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 text-left text-xs space-y-2 font-mono">
+              <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
                 <span>Order ID:</span>
                 <span className="text-zinc-900 dark:text-white font-bold">{verifiedPayment?.orderId || 'Confirmed'}</span>
               </div>
-              <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+              <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
                 <span>Amount Paid:</span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-bold">₹{amount}</span>
               </div>
-              <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+              <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
                 <span>Payment Status:</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">SUCCESS ✓</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold">SUCCESS</span>
               </div>
-              <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+              <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
                 <span>Release Upload:</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">UNLOCKED 🔓</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold">UNLOCKED</span>
               </div>
             </div>
 
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center justify-center gap-1.5">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-500 dark:text-emerald-400" />
+            <p className="text-[11px] text-zinc-600 dark:text-zinc-400 flex items-center justify-center gap-1.5">
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600 dark:text-emerald-400" />
               <span>Redirecting you to the release upload console...</span>
             </p>
           </div>
         ) : (
           <div className="space-y-5">
             <div>
-              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Adventure Records • Razorpay Checkout</span>
+                <span>Adventure Records · Razorpay Checkout</span>
               </div>
               <h2 className="font-heading font-black text-xl sm:text-2xl text-zinc-900 dark:text-white tracking-tight">
                 PAYMENT DETAILS
@@ -161,26 +160,26 @@ const UpiPaymentModal = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-between">
+            <div className="p-4 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 flex items-center justify-between">
               <div>
                 <span className="text-zinc-600 dark:text-zinc-400 text-[10px] uppercase font-bold block">Amount to Pay</span>
-                <span className="font-heading font-black text-3xl text-emerald-600 dark:text-emerald-400">₹{amount}</span>
+                <span className="font-heading font-black text-3xl text-zinc-900 dark:text-white">₹{amount}</span>
                 <span className="text-[10px] text-zinc-600 dark:text-zinc-400 block mt-0.5">{title || 'Distribution Plan'}</span>
               </div>
               <div className="text-right">
                 <span className="text-zinc-500 dark:text-zinc-400 text-[10px] uppercase font-bold block">Order Ref</span>
-                <span className="font-mono text-xs text-sky-600 dark:text-sky-400 font-bold select-all">
+                <span className="font-mono text-xs text-zinc-900 dark:text-white font-bold select-all">
                   {`RZP_${targetId || 'READY'}`}
                 </span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 block mt-0.5 font-semibold">100% Royalty Retention</span>
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 space-y-4">
+            <div className="p-6 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 space-y-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-sky-400">
-                  <Zap className="w-4 h-4" />
-                  <span>Instant Verification & Instant Unlock</span>
+                <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white">
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Instant Verification &amp; Unlock</span>
                 </div>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400">
                   Pay securely using Cards, UPI (GPay/PhonePe/Paytm), Net Banking, or Wallets via Razorpay Standard Checkout.

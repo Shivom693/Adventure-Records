@@ -1,4 +1,5 @@
 import React, { useEffect, lazy, Suspense } from 'react';
+import { Loader2 } from 'lucide-react';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { CookieConsentProvider } from './context/CookieConsentContext';
@@ -53,8 +54,8 @@ const CopyrightGuide = lazy(() => import('./pages/CopyrightGuide'));
 
 // High Performance Lightweight Fallback Loader
 const PageLoader = () => (
-  <div className="pt-32 flex flex-col items-center justify-center min-h-[400px] text-zinc-100 font-outfit">
-    <div className="w-8 h-8 rounded-full border-2 border-t-[#585589] border-zinc-800 animate-spin" />
+  <div className="pt-32 flex flex-col items-center justify-center min-h-[400px] text-zinc-900 dark:text-zinc-100 font-outfit">
+    <Loader2 className="w-6 h-6 animate-spin text-zinc-900 dark:text-white" />
   </div>
 );
 
@@ -76,7 +77,7 @@ function App() {
     <CookieConsentProvider>
     <Router>
       <ScrollToTop />
-      <div className="flex flex-col min-h-screen relative bg-[#070709] font-outfit" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      <div className="flex flex-col min-h-screen relative bg-white dark:bg-[#0a0a0a] font-outfit" style={{ backgroundColor: 'var(--bg-primary)' }}>
         
         {/* Animated Waveform Background globally behind cards */}
         <Waveform />

@@ -35,8 +35,8 @@ const Waveform = () => {
       mouse.x += (mouse.targetX - mouse.x) * 0.05;
       mouse.y += (mouse.targetY - mouse.y) * 0.05;
 
-      // Draw faint dot grid (Notion / Linear style)
-      ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(5, 3, 21, 0.08)';
+      // Draw faint architectural dot grid
+      ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(10, 10, 10, 0.06)';
       const dotSpacing = 50;
       const startX = (mouse.x * 0.3) % dotSpacing;
       const startY = (mouse.y * 0.3) % dotSpacing;
@@ -50,7 +50,7 @@ const Waveform = () => {
 
       // Draw a single ultra-fine wave line running across center height
       ctx.beginPath();
-      ctx.strokeStyle = isDark ? 'rgba(88, 85, 137, 0.3)' : 'rgba(5, 3, 21, 0.25)';
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(10, 10, 10, 0.14)';
       ctx.lineWidth = 1.5;
 
       const centerY = canvas.height * 0.65 + mouse.y;

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Share2, Globe, Video, Radio, Music, ShieldCheck, Cookie, Settings } from 'lucide-react';
+import { ShieldCheck, Cookie, Settings } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { triggerCookieSettingsModal } from '../context/CookieConsentContext';
 
@@ -20,7 +20,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-white dark:bg-[#08080a] border-t border-black/15 dark:border-white/10 pt-20 pb-12 z-10 overflow-hidden font-outfit" style={{ backgroundColor: 'var(--bg-footer)' }}>
+    <footer className="relative bg-white dark:bg-[#08080a] border-t border-black/15 dark:border-white/15 pt-20 pb-12 z-10 overflow-hidden font-outfit" style={{ backgroundColor: 'var(--bg-footer)' }}>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -31,13 +31,13 @@ const Footer = () => {
           <div className="lg:col-span-1 space-y-4">
             <BrandLogo variant="footer" onClick={scrollToTop} />
             <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-              A modern music distribution platform helping independent artists and labels release, manage, and monetize their music globally.
+              Independent music distribution platform helping artists and labels release, manage, and monetize their music globally.
             </p>
           </div>
 
           {/* Column 2: Distribution */}
           <div className="space-y-4">
-            <h4 className="font-heading text-xs font-bold text-[#050315] dark:text-white tracking-widest uppercase">
+            <h4 className="font-heading text-xs font-bold text-[#0a0a0a] dark:text-white tracking-widest uppercase">
               Distribution
             </h4>
             <ul className="space-y-2.5 text-xs">
@@ -51,7 +51,7 @@ const Footer = () => {
 
           {/* Column 3: Resources & Guides */}
           <div className="space-y-4">
-            <h4 className="font-heading text-xs font-bold text-[#050315] dark:text-white tracking-widest uppercase">
+            <h4 className="font-heading text-xs font-bold text-[#0a0a0a] dark:text-white tracking-widest uppercase">
               Resources & Guides
             </h4>
             <ul className="space-y-2 text-xs">
@@ -67,7 +67,7 @@ const Footer = () => {
 
           {/* Column 4: Company */}
           <div className="space-y-4">
-            <h4 className="font-heading text-xs font-bold text-[#050315] dark:text-white tracking-widest uppercase">
+            <h4 className="font-heading text-xs font-bold text-[#0a0a0a] dark:text-white tracking-widest uppercase">
               Company
             </h4>
             <ul className="space-y-2.5 text-xs">
@@ -79,7 +79,7 @@ const Footer = () => {
 
           {/* Column 5: Legal */}
           <div className="space-y-4">
-            <h4 className="font-heading text-xs font-bold text-[#050315] dark:text-white tracking-widest uppercase">
+            <h4 className="font-heading text-xs font-bold text-[#0a0a0a] dark:text-white tracking-widest uppercase">
               Legal & Compliance
             </h4>
             <ul className="space-y-2.5 text-xs">
@@ -104,34 +104,34 @@ const Footer = () => {
         </div>
 
         {/* DPDP Act 2023 Compliance Section */}
-        <div className="mb-12 p-5 rounded-2xl bg-emerald-500/5 dark:bg-emerald-950/20 border border-emerald-500/20 dark:border-emerald-500/30 backdrop-blur-sm shadow-sm">
+        <div className="mb-12 p-5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-black/15 dark:border-white/15">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
             <div className="space-y-1.5 max-w-3xl">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> DPDP Act 2023 Compliant
+                <span className="text-[11px] font-bold tracking-wider uppercase text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> DPDP Act 2023 Compliant
                 </span>
-                <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">Digital Personal Data Protection Act, India</span>
+                <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">— Digital Personal Data Protection Act, India</span>
               </div>
-              <h3 className="text-sm font-bold text-[#050315] dark:text-white tracking-wide">
+              <h3 className="text-sm font-bold text-[#0a0a0a] dark:text-white tracking-wide">
                 Your Data Protection & Digital Rights Guaranteed
               </h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Adventure Records strictly complies with India's DPDP Act, 2023. You have full rights as a Data Principal to access, correct, erase your data, or revoke consent at any time. For privacy queries or Data Protection Officer contact: <a href="mailto:adventureof693@gmail.com" className="text-[#050315] dark:text-emerald-400 hover:underline font-bold">adventureof693@gmail.com</a>.
+                Adventure Records strictly complies with India's DPDP Act, 2023. You have full rights as a Data Principal to access, correct, erase your data, or revoke consent at any time. For privacy queries or Data Protection Officer contact: <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white hover:underline font-bold">adventureof693@gmail.com</a>.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button 
                 type="button"
                 onClick={triggerCookieSettingsModal}
-                className="px-4 py-2 text-xs font-semibold text-black dark:text-white bg-white dark:bg-white/10 hover:bg-black/5 dark:hover:bg-white/20 border border-black/20 dark:border-white/20 rounded-xl transition-all shadow-sm flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-semibold text-black dark:text-white bg-white dark:bg-white/10 hover:bg-black/5 dark:hover:bg-white/20 border border-black/20 dark:border-white/20 rounded-none transition-colors flex items-center gap-1.5"
               >
                 <Settings className="w-3.5 h-3.5" /> Cookie Settings
               </button>
               <Link 
                 to="/privacy-policy" 
                 onClick={scrollToTop} 
-                className="px-4 py-2 text-xs font-semibold text-white bg-black dark:bg-emerald-600 dark:hover:bg-emerald-500 hover:bg-black/80 border border-black dark:border-emerald-500 rounded-xl transition-all shadow-md flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-semibold text-white dark:text-black bg-black dark:bg-white hover:opacity-90 border border-black dark:border-white rounded-none transition-opacity flex items-center gap-1.5"
               >
                 <ShieldCheck className="w-3.5 h-3.5" /> Read Data Rights Policy
               </Link>
@@ -140,22 +140,22 @@ const Footer = () => {
         </div>
 
         {/* Bottom Strip: Copyright & Social Icons */}
-        <div className="border-t border-black/15 dark:border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-600 dark:text-zinc-400">
+        <div className="border-t border-black/15 dark:border-white/15 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-600 dark:text-zinc-400">
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-3 flex-wrap">
             <p>© 2026 Adventure Records. All rights reserved.</p>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/20 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-[10px] font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 text-emerald-700 dark:text-emerald-400 text-[10px] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               Live Sync Active
             </span>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <a 
               href="https://www.instagram.com/adventurerecods693/" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="p-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10 hover:border-black dark:hover:border-white/30 hover:bg-black/10 dark:hover:bg-white/10 text-black dark:text-zinc-300 dark:hover:text-white transition-all" 
+              className="p-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white/40 hover:bg-black/10 dark:hover:bg-white/10 text-black dark:text-zinc-300 dark:hover:text-white transition-colors" 
               title="Instagram" 
               aria-label="Instagram"
             >
@@ -167,7 +167,7 @@ const Footer = () => {
               href="https://www.youtube.com/@AdventureRecord693" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="p-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10 hover:border-black dark:hover:border-white/30 hover:bg-black/10 dark:hover:bg-white/10 text-[#050315] dark:text-zinc-300 dark:hover:text-white transition-all" 
+              className="p-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white/40 hover:bg-black/10 dark:hover:bg-white/10 text-[#0a0a0a] dark:text-zinc-300 dark:hover:text-white transition-colors" 
               title="YouTube" 
               aria-label="YouTube"
             >
@@ -179,7 +179,7 @@ const Footer = () => {
               href="https://x.com/51274Shivom" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="p-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10 hover:border-black dark:hover:border-white/30 hover:bg-black/10 dark:hover:bg-white/10 text-[#050315] dark:text-zinc-300 dark:hover:text-white transition-all" 
+              className="p-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white/40 hover:bg-black/10 dark:hover:bg-white/10 text-[#0a0a0a] dark:text-zinc-300 dark:hover:text-white transition-colors" 
               title="X (Twitter)" 
               aria-label="X (Twitter)"
             >
@@ -191,7 +191,7 @@ const Footer = () => {
               href="https://www.linkedin.com/in/shiv-om-tripathi-4219ba414/" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="p-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/10 hover:border-black dark:hover:border-white/30 hover:bg-black/10 dark:hover:bg-white/10 text-[#050315] dark:text-zinc-300 dark:hover:text-white transition-all" 
+              className="p-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white/40 hover:bg-black/10 dark:hover:bg-white/10 text-[#0a0a0a] dark:text-zinc-300 dark:hover:text-white transition-colors" 
               title="LinkedIn" 
               aria-label="LinkedIn"
             >

@@ -1,142 +1,69 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Music, Play, Radio, Share2, Video, Globe, Zap } from 'lucide-react';
+import { Globe } from 'lucide-react';
 
 const platformNodes = [
-  {
-    name: 'Spotify',
-    sub: 'Stream & Playlists',
-    icon: <Radio className="w-4 h-4 text-emerald-400" />,
-    color: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
-    glow: 'shadow-[0_0_20px_rgba(16,185,129,0.2)]',
-    pos: 'top-0 left-1/2 -translate-x-1/2 -translate-y-4 sm:-translate-y-6'
-  },
-  {
-    name: 'Apple Music',
-    sub: 'Lossless Audio',
-    icon: <Music className="w-4 h-4 text-pink-400" />,
-    color: 'border-pink-500/30 bg-pink-500/10 text-pink-300',
-    glow: 'shadow-[0_0_20px_rgba(236,72,153,0.2)]',
-    pos: 'top-[18%] right-[2%] sm:right-[5%]'
-  },
-  {
-    name: 'YouTube Music',
-    sub: 'Official Artist Channel',
-    icon: <Play className="w-4 h-4 text-red-400" />,
-    color: 'border-red-500/30 bg-red-500/10 text-red-300',
-    glow: 'shadow-[0_0_20px_rgba(239,68,68,0.2)]',
-    pos: 'bottom-[25%] right-[0%] sm:right-[2%]'
-  },
-  {
-    name: 'Amazon Music',
-    sub: 'HD Streaming',
-    icon: <Zap className="w-4 h-4 text-cyan-400" />,
-    color: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-300',
-    glow: 'shadow-[0_0_20px_rgba(6,182,212,0.2)]',
-    pos: 'bottom-0 left-1/2 -translate-x-1/2 translate-y-4 sm:translate-y-6'
-  },
-  {
-    name: 'Instagram',
-    sub: 'Audio Sync & Reels',
-    icon: <Share2 className="w-4 h-4 text-purple-400" />,
-    color: 'border-purple-500/30 bg-purple-500/10 text-purple-300',
-    glow: 'shadow-[0_0_20px_rgba(168,85,247,0.2)]',
-    pos: 'bottom-[25%] left-[0%] sm:left-[2%]'
-  },
-  {
-    name: 'TikTok',
-    sub: 'Sounds & Viral Charts',
-    icon: <Video className="w-4 h-4 text-[#DEDCFF]" />,
-    color: 'border-[#585589]/40 bg-[#585589]/15 text-[#DEDCFF]',
-    glow: 'shadow-[0_0_20px_rgba(88,85,137,0.2)]',
-    pos: 'top-[18%] left-[2%] sm:left-[5%]'
-  }
+  { name: 'Spotify', sub: 'Streams & Editorial Pitching', code: 'DSP-01' },
+  { name: 'Apple Music', sub: 'Lossless & Spatial Audio', code: 'DSP-02' },
+  { name: 'YouTube Music', sub: 'Content ID & Official Channel', code: 'DSP-03' },
+  { name: 'Amazon Music', sub: 'HD Streaming Catalog', code: 'DSP-04' },
+  { name: 'Instagram & Facebook', sub: 'Reels Audio & Stories Sync', code: 'SOC-05' },
+  { name: 'JioSaavn & Wynk', sub: 'India Regional Distribution', code: 'IND-06' }
 ];
 
 const EcosystemVisual = () => {
   return (
-    <div className="relative w-full max-w-lg aspect-square flex items-center justify-center p-4 sm:p-8 select-none">
-      
-      {/* Background Radial Glow */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-[#585589]/25 via-[#53527D]/15 to-[#DEDCFF]/10 rounded-full blur-[70px] pointer-events-none" />
-
-      {/* Orbit Rings */}
-      <div className="absolute w-[82%] h-[82%] rounded-full border border-[#585589]/25 animate-spin-slow" />
-      <div className="absolute w-[58%] h-[58%] rounded-full border border-dashed border-[#585589]/30" />
-
-      {/* SVG Connecting Pulse Beams */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <defs>
-          <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#585589" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#53527D" stopOpacity="0.3" />
-          </linearGradient>
-        </defs>
-        
-        {/* Connecting spokes from center to 6 surrounding nodes */}
-        <line x1="50%" y1="50%" x2="50%" y2="8%" stroke="url(#beamGrad)" strokeWidth="1.5" strokeDasharray="4 4" />
-        <line x1="50%" y1="50%" x2="88%" y2="28%" stroke="url(#beamGrad)" strokeWidth="1.5" strokeDasharray="4 4" />
-        <line x1="50%" y1="50%" x2="90%" y2="70%" stroke="url(#beamGrad)" strokeWidth="1.5" strokeDasharray="4 4" />
-        <line x1="50%" y1="50%" x2="50%" y2="92%" stroke="url(#beamGrad)" strokeWidth="1.5" strokeDasharray="4 4" />
-        <line x1="50%" y1="50%" x2="10%" y2="70%" stroke="url(#beamGrad)" strokeWidth="1.5" strokeDasharray="4 4" />
-        <line x1="50%" y1="50%" x2="12%" y2="28%" stroke="url(#beamGrad)" strokeWidth="1.5" strokeDasharray="4 4" />
-      </svg>
-
-      {/* CENTER NODE: Adventure Records */}
-      <motion.div 
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="relative z-20 flex flex-col items-center justify-center p-5 sm:p-6 rounded-3xl bg-[#0c0b1a]/90 backdrop-blur-2xl border-2 border-[#585589] shadow-[0_0_50px_rgba(88,85,137,0.5)] text-center group"
-      >
-        <span className="font-heading font-black text-xs sm:text-sm text-white tracking-wider uppercase">
-          Adventure Records
+    <div className="w-full max-w-lg border border-black/15 dark:border-white/15 bg-white dark:bg-[#111111] rounded-none select-none font-outfit">
+      {/* Header Bar */}
+      <div className="px-5 py-4 border-b border-black/15 dark:border-white/15 flex items-center justify-between bg-zinc-50 dark:bg-[#141414]">
+        <div>
+          <p className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 dark:text-zinc-400">
+            Adventure Records
+          </p>
+          <h3 className="font-heading font-bold text-sm text-[#0a0a0a] dark:text-white">
+            Direct Store Delivery Network
+          </h3>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          Active
         </span>
-        <span className="text-[9px] text-[#DEDCFF] font-semibold tracking-widest uppercase mt-0.5 px-2 py-0.5 rounded-full bg-[#585589]/30 border border-[#585589]/50">
-          Distribution Core
-        </span>
+      </div>
 
-        {/* Central Pulse Indicator */}
-        <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#DEDCFF] opacity-75" />
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#585589]" />
-        </span>
-      </motion.div>
-
-      {/* SATELLITE NODES: Spotify, Apple Music, YouTube Music, Amazon Music, Instagram, TikTok */}
-      {platformNodes.map((platform, idx) => (
-        <motion.div
-          key={platform.name}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4, delay: idx * 0.08 }}
-          className={`absolute z-10 flex items-center gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl backdrop-blur-xl border ${platform.color} ${platform.glow} ${platform.pos} hover:scale-105 transition-all duration-300 cursor-default`}
-        >
-          <div className="p-1.5 rounded-xl bg-white/5 border border-white/10 shrink-0">
-            {platform.icon}
+      {/* Store Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-px bg-black/10 dark:bg-white/10">
+        {platformNodes.map((platform) => (
+          <div
+            key={platform.name}
+            className="bg-white dark:bg-[#111111] p-4 flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+                {platform.code}
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            </div>
+            <div>
+              <p className="font-heading font-bold text-sm text-[#0a0a0a] dark:text-white">
+                {platform.name}
+              </p>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                {platform.sub}
+              </p>
+            </div>
           </div>
-          <div className="flex flex-col text-left">
-            <span className="font-heading font-bold text-xs text-white leading-tight">
-              {platform.name}
-            </span>
-            <span className="text-[9px] text-zinc-400 font-medium">
-              {platform.sub}
-            </span>
-          </div>
-        </motion.div>
-      ))}
+        ))}
+      </div>
 
-      {/* SATELLITE NODE 7: Other Digital Platforms (Floating Bottom Pill) */}
-      <motion.div 
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.6 }}
-        className="absolute bottom-[-18px] sm:bottom-[-24px] z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-[#0c0b1a]/90 backdrop-blur-xl border border-[#585589]/40 text-white text-xs font-semibold shadow-xl hover:border-[#585589] transition-all"
-      >
-        <Globe className="w-3.5 h-3.5 text-[#DEDCFF] animate-pulse" />
-        <span>+ Other Digital Platforms (150+ Stores)</span>
-      </motion.div>
-
+      {/* Footer Strip */}
+      <div className="px-5 py-3.5 border-t border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#141414] flex items-center justify-between text-xs text-zinc-700 dark:text-zinc-300 font-medium">
+        <span className="flex items-center gap-2">
+          <Globe className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
+          150+ Digital Stores Worldwide
+        </span>
+        <span className="font-mono text-[11px] font-bold text-[#0a0a0a] dark:text-white">
+          100% Royalties
+        </span>
+      </div>
     </div>
   );
 };

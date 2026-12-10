@@ -1,10 +1,11 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const FullPageSpinner = () => (
-  <div className="pt-32 flex flex-col items-center justify-center min-h-[70vh] text-zinc-100 font-outfit">
-    <div className="w-10 h-10 rounded-full border-[3px] border-t-[#585589] border-zinc-800 animate-spin" />
+  <div className="pt-32 flex flex-col items-center justify-center min-h-[70vh] text-zinc-900 dark:text-zinc-100 font-outfit">
+    <Loader2 className="w-7 h-7 animate-spin text-black dark:text-white" />
   </div>
 );
 

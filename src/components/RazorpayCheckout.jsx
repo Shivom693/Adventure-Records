@@ -5,7 +5,7 @@
  */
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { CreditCard, Loader2, AlertCircle, CheckCircle2, Zap } from 'lucide-react';
+import { CreditCard, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { API_URL } from '../config';
 import { auth } from '../firebase';
 
@@ -186,7 +186,7 @@ const RazorpayCheckout = ({
         ...(identity.customerName ? { name: identity.customerName } : {}),
         ...(identity.userEmail ? { email: identity.userEmail } : {})
       },
-      theme: { color: '#38bdf8' },
+      theme: { color: '#0a0a0a' },
       modal: {
         ondismiss: () => {
           setStatus('idle');
@@ -267,7 +267,7 @@ const RazorpayCheckout = ({
   // ── Render ───────────────────────────────────────────────────────────────
   if (status === 'success') {
     return (
-      <div className="flex items-center gap-2.5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-semibold">
+      <div className="flex items-center gap-2.5 p-4 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-sm font-semibold">
         <CheckCircle2 className="w-5 h-5 shrink-0" />
         <span>Payment verified! Release is now unlocked.</span>
       </div>
@@ -280,10 +280,10 @@ const RazorpayCheckout = ({
         type="button"
         onClick={handlePay}
         disabled={status === 'loading' || status === 'verifying'}
-        className="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl font-bold text-sm
-          bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500
-          text-white shadow-lg shadow-sky-500/20 transition-all
-          disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-none font-bold text-sm
+          bg-[#0a0a0a] hover:bg-neutral-800 text-white
+          dark:bg-white dark:hover:bg-neutral-200 dark:text-[#0a0a0a]
+          transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {status === 'loading' && <Loader2 className="w-4 h-4 animate-spin" />}
         {status === 'verifying' && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -295,13 +295,10 @@ const RazorpayCheckout = ({
           {status === 'verifying' && 'Verifying payment…'}
           {(status === 'idle' || status === 'error') && `Pay ₹${amountRupees} with Razorpay`}
         </span>
-        {(status === 'idle' || status === 'error') && (
-          <Zap className="w-3.5 h-3.5 opacity-70" />
-        )}
       </button>
 
       {errorMsg && (
-        <div className="flex items-start gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+        <div className="flex items-start gap-2 p-3 rounded-none bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>

@@ -580,8 +580,8 @@ const VinylScene = ({
 
   if (!isWebGlSupported) {
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-white text-[#050315] rounded-3xl border border-black/15 text-center space-y-4 shadow-2xl">
-        <div className="w-24 h-24 rounded-full border-4 border-black/20 bg-black flex items-center justify-center text-white font-bold text-xl animate-spin-slow shadow-2xl">
+      <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-white text-[#0a0a0a] rounded-none border border-black/15 text-center space-y-4">
+        <div className="w-24 h-24 rounded-full border-4 border-black/20 bg-black flex items-center justify-center text-white font-bold text-xl animate-spin-slow">
           AR
         </div>
         <p className="text-zinc-600 text-xs">

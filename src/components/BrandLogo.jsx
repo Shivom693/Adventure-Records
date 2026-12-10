@@ -11,8 +11,8 @@ const BrandLogo = ({ variant = 'navbar', showText = true, className = '', onClic
       className={`inline-flex items-center group shrink-0 select-none ${className}`}
     >
       <div className="flex flex-col text-left">
-        <span className={`font-heading font-black tracking-tight text-[#050315] dark:text-white transition-colors ${isAuth ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'}`}>
-          ADVENTURE <span className="text-[#050315] dark:text-white">RECORDS</span>
+        <span className={`font-heading font-black tracking-tight text-[#0a0a0a] dark:text-white transition-colors ${isAuth ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'}`}>
+          ADVENTURE <span className="text-[#0a0a0a] dark:text-white">RECORDS</span>
         </span>
         <span className={`font-semibold tracking-widest text-zinc-500 dark:text-zinc-400 uppercase -mt-1 ${isAuth ? 'text-[11px]' : 'text-[9px]'}`}>
           Music Distribution

@@ -7,6 +7,17 @@ export default {
   ],
   theme: {
     extend: {
+      borderRadius: {
+        none: '0px',
+        sm: 'var(--radius)',
+        DEFAULT: 'var(--radius)',
+        md: 'var(--radius)',
+        lg: 'var(--radius)',
+        xl: 'var(--radius)',
+        '2xl': 'var(--radius)',
+        '3xl': 'var(--radius)',
+        full: '9999px',
+      },
       colors: {
         background: 'var(--bg-primary)',
         foreground: 'var(--text-primary)',
@@ -33,17 +44,14 @@ export default {
         border: 'var(--border-default)',
         input: 'var(--border-input)',
         brand: {
-          dark: '#0c0b1a',
-          darker: '#080714',
-          card: '#13112a',
-          accent: '#585589',
-          purple: '#585589',
-          blue: '#a09dbd',
-          cyan: '#a09dbd',
-          pink: '#6e6ba0',
-          primary: '#585589',
-          secondary: '#DEDCFF',
-          text: '#050315',
+          dark: '#0a0a0a',
+          darker: '#000000',
+          card: '#141414',
+          accent: '#0a0a0a',
+          neutral: '#52525b',
+          primary: '#0a0a0a',
+          secondary: '#e5e5e5',
+          text: '#0a0a0a',
         }
       },
       fontFamily: {
@@ -51,15 +59,6 @@ export default {
         inter: ['Inter', 'sans-serif'],
         outfit: ['Outfit', 'sans-serif'],
       },
-      animation: {
-        'pulse-slow': 'pulse-slow 4s ease-in-out infinite',
-      },
-      keyframes: {
-        'pulse-slow': {
-          '0%, 100%': { opacity: 0.8 },
-          '50%': { opacity: 0.4 }
-        }
-      }
     },
   },
   plugins: [],
