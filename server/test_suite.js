@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import dotenv from 'dotenv';
@@ -10,6 +11,8 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.join(__dirname, '.env') });
 
 const TEST_PORT = 5099;
+const ISOLATED_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'ar-suite-'));
+process.env.ADVENTURE_DATA_DIR = ISOLATED_DATA_DIR;
 process.env.PORT = String(TEST_PORT);
 process.env.JWT_SECRET = 'test_jwt_secret_key_for_adventure_records_verification_suite_2026';
 process.env.ADMIN_EMAIL = 'adventureof693@gmail.com';
@@ -522,6 +525,7 @@ async function runTests() {
     assert(createdAttacker && createdAttacker.role === 'Artist', 'Signup ignores role="Admin" and assigns "Artist"');
   }
 
+  try { fs.rmSync(ISOLATED_DATA_DIR, { recursive: true, force: true }); } catch {}
   console.log('\n========================================================');
   console.log(`🎉 ALL ${passedTests}/${totalTests} TESTS PASSED SUCCESSFULLY!`);
   console.log('========================================================\n');
@@ -529,6 +533,7 @@ async function runTests() {
 }
 
 runTests().catch(err => {
+  try { fs.rmSync(ISOLATED_DATA_DIR, { recursive: true, force: true }); } catch {}
   console.error('\n❌ Test suite failed with error:', err);
   process.exit(1);
 });

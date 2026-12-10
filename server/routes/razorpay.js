@@ -1,6 +1,7 @@
 import express from 'express';
 import Razorpay from 'razorpay';
 import crypto from 'crypto';
+import { isEmailFlaggedFraud } from './payments.js';
 import { syncPaymentSuccess, syncOrderCreated } from '../services/firebaseSync.js';
 import { escHtml, getAdminEmail, sendEmail } from '../services/emailService.js';
 
@@ -35,6 +36,14 @@ router.post('/create-order', async (req, res) => {
       planName = ''
     } = req.body;
 
+    if (isEmailFlaggedFraud(userEmail)) {
+      return res.status(403).json({
+        success: false,
+        error: 'Account suspended. Flagged for fraudulent payment activity.',
+        message: 'Account suspended. Flagged for fraudulent payment activity.'
+      });
+    }
+
     // Validate amount >= 100 paise
     const numericAmount = Number(amount);
     if (!amount || isNaN(numericAmount) || numericAmount < 100) {
@@ -48,7 +57,7 @@ router.post('/create-order', async (req, res) => {
     const rzp = getRazorpayInstance();
     const orderOptions = {
       amount: Math.round(numericAmount),
-      currency,
+      currency: String(currency || 'INR').toUpperCase(),
       receipt: receipt || `rcpt_${Date.now()}`,
       notes: {
         userId: String(userId),
@@ -195,10 +204,15 @@ router.post('/verify-payment', async (req, res) => {
 
     console.log(`✅ [RAZORPAY SIGNATURE VERIFIED] Payment ${resolvedPaymentId} for order ${resolvedOrderId}`);
 
-    // If verified, verify consistency against stored order record if present
+    // Cross-check authoritative order details from local DB and Razorpay Orders API
     const internalOrderId = `AR_RZP_${resolvedOrderId}`;
     const verifiedAt = new Date().toISOString();
-    let rupees = amount ? Math.round(Number(amount)) / 100 : undefined;
+    let authoritativeAmountPaise = amount ? Math.round(Number(amount)) : undefined;
+    let resolvedTargetId = targetId;
+    let resolvedPaymentType = paymentType;
+    let resolvedUserId = userId;
+    let resolvedUserEmail = userEmail;
+    let resolvedTitle = releaseTitle;
 
     try {
       const { db } = await import('../db/dbFallback.js');
@@ -220,11 +234,47 @@ router.post('/verify-payment', async (req, res) => {
             verifiedAt: existingOrder.verifiedAt || verifiedAt
           });
         }
-        if (!rupees && existingOrder.amount) {
-          rupees = existingOrder.amount;
-        }
+        authoritativeAmountPaise = existingOrder.amountPaise || authoritativeAmountPaise || (existingOrder.amount ? Math.round(existingOrder.amount * 100) : undefined);
+        resolvedTargetId = existingOrder.targetId || resolvedTargetId;
+        resolvedPaymentType = existingOrder.paymentType || resolvedPaymentType;
+        resolvedUserId = existingOrder.userId || resolvedUserId;
+        resolvedUserEmail = existingOrder.userEmail || resolvedUserEmail;
+        resolvedTitle = existingOrder.releaseTitle || resolvedTitle;
       }
-    } catch (_) {}
+    } catch (_) {
+      // Proceed to Razorpay API cross-check below
+    }
+
+    // In live/test Razorpay orders (non-placeholder offline CI test), fetch authoritative order metadata from Razorpay
+    const keyId = process.env.RAZORPAY_KEY_ID || '';
+    const isCiMock = keyId.startsWith('rzp_test_ci_') || resolvedOrderId.startsWith('order_test_');
+    if (!isCiMock && keyId && keySecret) {
+      try {
+        const rzp = getRazorpayInstance();
+        const remoteOrder = await rzp.orders.fetch(resolvedOrderId);
+        if (remoteOrder?.amount) {
+          if (amount && Math.round(Number(amount)) !== Number(remoteOrder.amount)) {
+            return res.status(400).json({
+              success: false,
+              error: 'Verified amount mismatch with Razorpay order.',
+              message: 'Verified amount does not match original Razorpay order amount.'
+            });
+          }
+          authoritativeAmountPaise = Number(remoteOrder.amount);
+        }
+        if (remoteOrder?.notes) {
+          resolvedTargetId = remoteOrder.notes.targetId || resolvedTargetId;
+          resolvedPaymentType = remoteOrder.notes.paymentType || resolvedPaymentType;
+          resolvedUserId = remoteOrder.notes.userId || resolvedUserId;
+          resolvedUserEmail = remoteOrder.notes.userEmail || resolvedUserEmail;
+          resolvedTitle = remoteOrder.notes.releaseTitle || resolvedTitle;
+        }
+      } catch (fetchErr) {
+        console.warn('⚠️ [RAZORPAY ORDER FETCH NOTICE]:', fetchErr.message);
+      }
+    }
+
+    const rupees = authoritativeAmountPaise !== undefined ? Math.round(authoritativeAmountPaise) / 100 : undefined;
 
     try {
       await syncPaymentSuccess({
@@ -234,12 +284,12 @@ router.post('/verify-payment', async (req, res) => {
         amount: rupees,
         paymentMethod: 'RAZORPAY',
         verifiedBy: 'RAZORPAY_SIGNATURE',
-        targetId,
-        paymentType,
-        userId,
-        userEmail,
+        targetId: resolvedTargetId,
+        paymentType: resolvedPaymentType,
+        userId: resolvedUserId,
+        userEmail: resolvedUserEmail,
         customerName,
-        releaseTitle,
+        releaseTitle: resolvedTitle,
         verifiedAt
       });
     } catch (syncErr) {
@@ -248,9 +298,9 @@ router.post('/verify-payment', async (req, res) => {
 
     // Send verified billing notifications (non-blocking)
     const displayAmount = rupees ?? 0;
-    if (userEmail && userEmail !== 'customer@adventurerecords.com') {
+    if (resolvedUserEmail && resolvedUserEmail !== 'customer@adventurerecords.com') {
       sendEmail({
-        to: userEmail,
+        to: resolvedUserEmail,
         fromName: 'Adventure Records Billing',
         subject: `✅ Payment Verified — Adventure Records [${resolvedOrderId}]`,
         html: `
@@ -273,11 +323,11 @@ router.post('/verify-payment', async (req, res) => {
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #0d0d12; color: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid #27272a;">
           <h2 style="color: #38bdf8; margin-top: 0;">⚡ Razorpay Payment Verified</h2>
           <p style="color: #d4d4d8; font-size: 13px;">
-            Customer: ${escHtml(customerName || 'Artist')} (${escHtml(userEmail || 'N/A')})<br/>
+            Customer: ${escHtml(customerName || 'Artist')} (${escHtml(resolvedUserEmail || 'N/A')})<br/>
             Order ID: ${escHtml(resolvedOrderId)}<br/>
             Payment ID: ${escHtml(resolvedPaymentId)}<br/>
             Amount: ₹${displayAmount}<br/>
-            Target: ${escHtml(releaseTitle || targetId || paymentType)}
+            Target: ${escHtml(resolvedTitle || resolvedTargetId || resolvedPaymentType)}
           </p>
         </div>
       `

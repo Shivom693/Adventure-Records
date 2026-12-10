@@ -213,8 +213,8 @@ router.get('/releases/:id', authenticateToken, async (req, res) => {
       return res.status(404).json({ message: 'Release not found.' });
     }
 
-    // Verify ownership
-    if (req.user.role !== 'Admin' && release.userId !== (req.user._id || req.user.id)) {
+    // Verify ownership (compare stringified IDs to handle both Mongo ObjectId and string IDs)
+    if (req.user.role !== 'Admin' && String(release.userId) !== String(req.user._id || req.user.id)) {
       return res.status(403).json({ message: 'Forbidden. Access denied.' });
     }
 
@@ -304,10 +304,10 @@ router.put('/users/:id/royalties', authenticateToken, async (req, res) => {
     }
 
     const updates = {};
-    if (streams !== undefined) updates.streams = Number(streams);
-    if (listeners !== undefined) updates.listeners = Number(listeners);
-    if (balance !== undefined) updates.balance = Number(balance);
-    if (totalRoyalties !== undefined) updates.totalRoyalties = Number(totalRoyalties);
+    if (streams !== undefined && Number.isFinite(Number(streams))) updates.streams = Math.max(0, Number(streams));
+    if (listeners !== undefined && Number.isFinite(Number(listeners))) updates.listeners = Math.max(0, Number(listeners));
+    if (balance !== undefined && Number.isFinite(Number(balance))) updates.balance = Math.max(0, Number(balance));
+    if (totalRoyalties !== undefined && Number.isFinite(Number(totalRoyalties))) updates.totalRoyalties = Math.max(0, Number(totalRoyalties));
 
     const updatedUser = await db.users.findByIdAndUpdate(req.params.id, updates);
 
@@ -357,16 +357,16 @@ router.put('/admin/payouts/:userId/:payoutId', authenticateToken, async (req, re
     }
 
     const payouts = [...(user.payouts || [])];
-    const payoutIndex = req.params.payoutId; // We can match by index or date
+    const payoutIndex = Number(req.params.payoutId);
 
-    if (payouts[payoutIndex]) {
+    if (Number.isInteger(payoutIndex) && payoutIndex >= 0 && payoutIndex < payouts.length) {
       const oldStatus = payouts[payoutIndex].status;
       payouts[payoutIndex].status = status;
 
       // If cancelled, return funds back to balance
-      let newBalance = user.balance;
+      let newBalance = Number(user.balance || 0);
       if (status === 'Cancelled' && oldStatus === 'Pending') {
-        newBalance += payouts[payoutIndex].amount;
+        newBalance += Number(payouts[payoutIndex].amount || 0);
       }
 
       const updatedUser = await db.users.findByIdAndUpdate(req.params.userId, {

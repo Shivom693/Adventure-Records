@@ -1,5 +1,10 @@
 import dotenv from 'dotenv';
 dotenv.config();
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+const ISOLATED_PAY_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'ar-paytest-'));
+process.env.ADVENTURE_DATA_DIR = ISOLATED_PAY_DIR;
 process.env.SMTP_DRY_RUN = 'true';
 import crypto from 'crypto';
 import express from 'express';
@@ -334,6 +339,7 @@ const runTests = async () => {
       process.exitCode = 1;
     } finally {
       server.close(() => {
+        try { fs.rmSync(ISOLATED_PAY_DIR, { recursive: true, force: true }); } catch {}
         console.log('Test server closed.');
         process.exit(process.exitCode || 0);
       });

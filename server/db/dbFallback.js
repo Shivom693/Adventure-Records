@@ -11,15 +11,26 @@ import '../models/Payment.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-/** Resolve a writable directory (uses /tmp on serverless platforms like Vercel). */
+/** Resolve a writable directory (supports test isolation via ADVENTURE_DATA_DIR or /tmp on serverless platforms). */
 export const getWritableDir = (...segments) => {
-  const dir = process.env.VERCEL
-    ? path.join(os.tmpdir(), 'adventure-records', ...segments)
-    : path.join(__dirname, '..', ...segments);
+  const customRoot = process.env.ADVENTURE_DATA_DIR;
+  const dir = customRoot
+    ? path.join(customRoot, ...segments)
+    : process.env.VERCEL
+      ? path.join(os.tmpdir(), 'adventure-records', ...segments)
+      : path.join(__dirname, '..', ...segments);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
   return dir;
+};
+
+const sleepMsNonBusy = (ms) => {
+  try {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  } catch {
+    // Environment without SharedArrayBuffer falls back gracefully
+  }
 };
 
 const DATA_DIR = getWritableDir('data');
@@ -74,9 +85,8 @@ const readCollection = (collectionName) => {
         console.error(`Error reading local collection ${collectionName} after retries:`, err);
         return [];
       }
-      // Simple blocking sleep of 15ms to allow filesystem unlock
-      const start = Date.now();
-      while (Date.now() - start < 15) {}
+      // Yield briefly to allow concurrent file unlock without spinning CPU
+      sleepMsNonBusy(15);
     }
   }
   return [];
@@ -98,9 +108,8 @@ const writeCollection = (collectionName, data) => {
       if (retries === 0) {
         console.error(`Error writing local collection ${collectionName} after retries:`, err);
       }
-      // Simple blocking sleep of 15ms to allow filesystem unlock
-      const start = Date.now();
-      while (Date.now() - start < 15) {}
+      // Yield briefly to allow concurrent file unlock without spinning CPU
+      sleepMsNonBusy(15);
     }
   }
 };
@@ -163,6 +172,8 @@ const localDB = {
   }
 };
 
+const isObjectId = (id) => typeof id === 'string' && mongoose.Types.ObjectId.isValid(id);
+
 // Unified DB helper wrapping both Mongoose models and localDB
 export const db = {
   isMongo: () => isMongoConnected,
@@ -177,7 +188,10 @@ export const db = {
       return localDB.findOne('users', query);
     },
     findById: async (id) => {
-      if (isMongoConnected) return await mongoose.model('User').findById(id);
+      if (isMongoConnected) {
+        if (isObjectId(String(id))) return await mongoose.model('User').findById(id);
+        return await mongoose.model('User').findOne({ firebaseUid: String(id) });
+      }
       return localDB.findById('users', id);
     },
     create: async (data) => {
@@ -185,7 +199,10 @@ export const db = {
       return localDB.create('users', data);
     },
     findByIdAndUpdate: async (id, updates) => {
-      if (isMongoConnected) return await mongoose.model('User').findByIdAndUpdate(id, updates, { new: true });
+      if (isMongoConnected) {
+        if (isObjectId(String(id))) return await mongoose.model('User').findByIdAndUpdate(id, updates, { new: true });
+        return await mongoose.model('User').findOneAndUpdate({ firebaseUid: String(id) }, updates, { new: true });
+      }
       return localDB.findByIdAndUpdate('users', id, updates);
     }
   },
@@ -200,7 +217,10 @@ export const db = {
       return localDB.findOne('releases', query);
     },
     findById: async (id) => {
-      if (isMongoConnected) return await mongoose.model('Release').findById(id);
+      if (isMongoConnected) {
+        if (!isObjectId(String(id))) return null;
+        return await mongoose.model('Release').findById(id);
+      }
       return localDB.findById('releases', id);
     },
     create: async (data) => {
@@ -208,7 +228,10 @@ export const db = {
       return localDB.create('releases', data);
     },
     findByIdAndUpdate: async (id, updates) => {
-      if (isMongoConnected) return await mongoose.model('Release').findByIdAndUpdate(id, updates, { new: true });
+      if (isMongoConnected) {
+        if (!isObjectId(String(id))) return null;
+        return await mongoose.model('Release').findByIdAndUpdate(id, updates, { new: true });
+      }
       return localDB.findByIdAndUpdate('releases', id, updates);
     },
     deleteOne: async (query = {}) => {
@@ -227,7 +250,10 @@ export const db = {
       return localDB.findOne('tickets', query);
     },
     findById: async (id) => {
-      if (isMongoConnected) return await mongoose.model('Ticket').findById(id);
+      if (isMongoConnected) {
+        if (isObjectId(String(id))) return await mongoose.model('Ticket').findById(id);
+        return await mongoose.model('Ticket').findOne({ ticketId: String(id) });
+      }
       return localDB.findById('tickets', id);
     },
     create: async (data) => {
@@ -235,7 +261,10 @@ export const db = {
       return localDB.create('tickets', data);
     },
     findByIdAndUpdate: async (id, updates) => {
-      if (isMongoConnected) return await mongoose.model('Ticket').findByIdAndUpdate(id, updates, { new: true });
+      if (isMongoConnected) {
+        if (isObjectId(String(id))) return await mongoose.model('Ticket').findByIdAndUpdate(id, updates, { new: true });
+        return await mongoose.model('Ticket').findOneAndUpdate({ ticketId: String(id) }, updates, { new: true });
+      }
       return localDB.findByIdAndUpdate('tickets', id, updates);
     },
     deleteOne: async (query = {}) => {
@@ -254,7 +283,10 @@ export const db = {
       return localDB.findOne('payments', query);
     },
     findById: async (id) => {
-      if (isMongoConnected) return await mongoose.model('Payment').findById(id);
+      if (isMongoConnected) {
+        if (isObjectId(String(id))) return await mongoose.model('Payment').findById(id);
+        return await mongoose.model('Payment').findOne({ $or: [{ orderId: String(id) }, { paymentId: String(id) }] });
+      }
       return localDB.findById('payments', id);
     },
     create: async (data) => {
@@ -262,7 +294,10 @@ export const db = {
       return localDB.create('payments', data);
     },
     findByIdAndUpdate: async (id, updates) => {
-      if (isMongoConnected) return await mongoose.model('Payment').findByIdAndUpdate(id, updates, { new: true });
+      if (isMongoConnected) {
+        if (isObjectId(String(id))) return await mongoose.model('Payment').findByIdAndUpdate(id, updates, { new: true });
+        return await mongoose.model('Payment').findOneAndUpdate({ $or: [{ orderId: String(id) }, { paymentId: String(id) }] }, updates, { new: true });
+      }
       return localDB.findByIdAndUpdate('payments', id, updates);
     },
     deleteOne: async (query = {}) => {

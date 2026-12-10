@@ -88,7 +88,7 @@ app.use((req, res, next) => {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: https: blob:",
-    "connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://*.firebaseapp.com wss://*.firebaseio.com https://api.razorpay.com https://lumberjack.razorpay.com " + (process.env.ALLOWED_ORIGINS || 'http://localhost:5173 https://adventurerecords.web.app https://music-b2696.web.app'),
+    "connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://*.firebaseapp.com wss://*.firebaseio.com https://api.razorpay.com https://lumberjack.razorpay.com " + ((process.env.ALLOWED_ORIGINS || 'http://localhost:5173 https://adventurerecords.web.app https://music-b2696.web.app').split(',').map(o => o.trim()).filter(Boolean).join(' ')),
     "frame-src https://accounts.google.com https://*.firebaseapp.com https://api.razorpay.com https://checkout.razorpay.com",
     "object-src 'none'",
     "base-uri 'self'",
