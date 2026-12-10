@@ -25,7 +25,7 @@ const Dashboard = () => {
 
   // Payout Request Modal
   const [payoutAmount, setPayoutAmount] = useState('');
-  const [payoutMethod, setPayoutMethod] = useState('UPI / Bank Transfer');
+  const [payoutMethod, setPayoutMethod] = useState('UPI / GPay');
   const [accountDetails, setAccountDetails] = useState('');
   const [payoutModal, setPayoutModal] = useState(false);
   const [payoutSuccess, setPayoutSuccess] = useState('');
@@ -271,10 +271,15 @@ const Dashboard = () => {
   const safePayouts = Array.isArray(payouts) ? payouts : [];
   const safeTickets = Array.isArray(tickets) ? tickets : [];
 
+  const reservedPayoutsTotal = safePayouts
+    .filter((p) => ['Pending', 'Paid', 'approved'].includes(p.status))
+    .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+  const availableEarnings = Math.max(0, Number(safeRoyalties.totalEarnings || 0) - reservedPayoutsTotal);
+
   const totalReleasesCount = safeReleases.length;
   const totalTracksCount = safeReleases.reduce((sum, r) => sum + (Array.isArray(r.tracks) ? r.tracks.length : 1), 0);
   const totalStreamsDisplay = Number(safeRoyalties.totalStreams || 0).toLocaleString();
-  const totalEarningsDisplay = Number(safeRoyalties.totalEarnings || 0).toLocaleString();
+  const totalEarningsDisplay = availableEarnings.toLocaleString();
 
   return (
     <div className="relative pt-20 pb-16 min-h-screen bg-[#070709] text-zinc-100 font-outfit">
@@ -465,8 +470,8 @@ const Dashboard = () => {
                         className="w-16 h-16 rounded-xl object-cover shrink-0 border border-white/10 shadow-md"
                       />
                       <div className="space-y-1 flex-grow truncate">
-                        <h4 className="font-heading font-bold text-base text-white truncate">{rel.releaseTitle}</h4>
-                        <p className="text-zinc-400 text-xs">{rel.primaryArtist} • {rel.releaseType}</p>
+                        <h4 className="font-heading font-bold text-base text-white truncate">{rel.releaseTitle || rel.title || 'Untitled Release'}</h4>
+                        <p className="text-zinc-400 text-xs">{rel.primaryArtist || rel.artistName || 'Artist'} • {rel.releaseType || 'Single'}</p>
                         <div className="flex items-center flex-wrap gap-2 pt-1 text-[11px] text-zinc-500 font-mono">
                           <span>UPC: {rel.upc || 'Not assigned'}</span>
                           {(rel.audioDriveLink || rel.audioUrl || (rel.tracks && rel.tracks[0]?.audioUrl)) && (
@@ -830,13 +835,13 @@ const Dashboard = () => {
                   type="number"
                   required
                   min="100"
-                  max={royalties.totalEarnings || 0}
+                  max={availableEarnings}
                   value={payoutAmount}
                   onChange={(e) => setPayoutAmount(e.target.value)}
                   placeholder="e.g. 500"
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-white/40"
                 />
-                <span className="text-[10px] text-zinc-500 block text-right mt-1">Available: ₹{royalties.totalEarnings}</span>
+                <span className="text-[10px] text-zinc-500 block text-right mt-1">Available: ₹{availableEarnings.toLocaleString()}</span>
               </div>
 
               <div>
