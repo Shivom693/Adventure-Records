@@ -1,7 +1,8 @@
 import express from 'express';
 import { GoogleGenAI } from '@google/genai';
-import admin from 'firebase-admin';
+import jwt from 'jsonwebtoken';
 import { db } from '../db/dbFallback.js';
+import { getJwtSecret, verifyFirebaseIdToken } from './auth.js';
 
 const router = express.Router();
 
@@ -14,7 +15,7 @@ const RATE_LIMIT_MAX_QUERIES = 40; // Max 40 queries per 15 mins
  * Adventure Records Server-Side Knowledge Base Engine
  * Used for instant, deterministic answer resolution & fallback when Gemini API key is processing or unconfigured.
  */
-function getKnowledgeResponse(promptText, authUser, userReleases = [], userTickets = []) {
+function getKnowledgeResponse(promptText, authUser, userReleases = []) {
   const query = promptText.toLowerCase();
 
   // Pricing & Packages
@@ -114,20 +115,22 @@ router.post('/query', async (req, res) => {
 
   if (token) {
     try {
-      if (admin.apps.length > 0) {
-        const decodedToken = await admin.auth().verifyIdToken(token);
-        authUser = { uid: decodedToken.uid, email: decodedToken.email };
-      } else {
-        const base64Url = token.split('.')[1];
-        if (base64Url) {
-          const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-          const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
-          const decoded = JSON.parse(jsonPayload);
-          authUser = { uid: decoded.user_id || decoded.sub || decoded.uid || decoded.id, email: decoded.email };
-        }
+      const decodedFirebase = await verifyFirebaseIdToken(token);
+      authUser = {
+        uid: decodedFirebase.uid || decodedFirebase.user_id || decodedFirebase.sub,
+        email: decodedFirebase.email || ''
+      };
+    } catch {
+      // Fallback: verify backend-issued JWT strictly via HMAC secret
+      try {
+        const decodedJwt = jwt.verify(token, getJwtSecret());
+        authUser = {
+          uid: decodedJwt.id || decodedJwt._id || decodedJwt.uid,
+          email: decodedJwt.email || ''
+        };
+      } catch (err) {
+        console.log('Chatbot Auth Verification Note:', err.message);
       }
-    } catch (err) {
-      console.log('Chatbot Auth Verification Note:', err.message);
     }
   }
 
@@ -156,7 +159,7 @@ router.post('/query', async (req, res) => {
 
   // If Gemini API Key is missing or invalid, fallback gracefully to Server Knowledge Base Engine
   if (!geminiApiKey || geminiApiKey.trim() === '' || geminiApiKey.startsWith('your_')) {
-    const fallbackAnswer = getKnowledgeResponse(message.trim(), authUser, userReleases, userTickets);
+    const fallbackAnswer = getKnowledgeResponse(message.trim(), authUser, userReleases);
     return res.status(200).json({ reply: fallbackAnswer });
   }
 
@@ -244,7 +247,7 @@ If the user asks for their release status, check the authenticated user context.
   } catch (error) {
     console.error('Gemini API Error:', error.message || error);
     // Fallback to Knowledge Base Engine if Gemini API fails
-    const fallbackAnswer = getKnowledgeResponse(message.trim(), authUser, userReleases, userTickets);
+    const fallbackAnswer = getKnowledgeResponse(message.trim(), authUser, userReleases);
     return res.status(200).json({ reply: fallbackAnswer });
   }
 });

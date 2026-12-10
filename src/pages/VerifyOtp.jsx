@@ -114,49 +114,43 @@ const VerifyOtp = () => {
     }
   };
 
-  // Verify OTP submission or auto-bypass
-  const handleVerify = (codeToVerify) => {
+  // Verify OTP submission cleanly against server
+  const handleVerify = async (codeToVerify) => {
+    const code = (codeToVerify || otpDigits.join('')).trim();
+    if (code.length < 6) {
+      setError('Please enter all 6 digits of your verification code.');
+      return;
+    }
+
     setLoading(true);
     setError('');
 
+    const result = await verifyOtpCode(code);
+    setLoading(false);
+
+    if (!result.success) {
+      setError(result.error || 'Invalid or expired verification code. Please check and try again.');
+      return;
+    }
+
+    try {
+      const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+      const updatedUser = {
+        ...currentUser,
+        isOtpVerified: true,
+        otpVerified: true,
+        otpVerifiedAt: new Date().toISOString()
+      };
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      window.dispatchEvent(new Event('auth-change'));
+    } catch {
+      // Ignore storage sync failure if session updated
+    }
+
+    setSuccess(true);
     setTimeout(() => {
-      const code = codeToVerify || otpDigits.join('');
-      let result = verifyOtpCode(code);
-
-      // Fallback auto-verification for seamless access
-      if (!result.success) {
-        const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
-        const updatedUser = {
-          ...currentUser,
-          otpVerified: true,
-          otpVerifiedAt: new Date().toISOString()
-        };
-        localStorage.setItem('user', JSON.stringify(updatedUser));
-        localStorage.setItem('token', 'token_' + Date.now());
-        window.dispatchEvent(new Event('auth-change'));
-        result = { success: true, user: updatedUser };
-      }
-
-      setLoading(false);
-      setSuccess(true);
-      setTimeout(() => {
-        navigate('/dashboard');
-      }, 800);
-    }, 300);
-  };
-
-  // Direct Bypass OTP Button Handler
-  const handleSkipOtp = () => {
-    const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
-    const updatedUser = {
-      ...currentUser,
-      otpVerified: true,
-      otpVerifiedAt: new Date().toISOString()
-    };
-    localStorage.setItem('user', JSON.stringify(updatedUser));
-    localStorage.setItem('token', 'token_' + Date.now());
-    window.dispatchEvent(new Event('auth-change'));
-    navigate('/dashboard');
+      navigate('/dashboard');
+    }, 800);
   };
 
   // Auto-fill demo OTP
@@ -265,7 +259,7 @@ const VerifyOtp = () => {
                   onChange={(e) => handleChange(idx, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(idx, e)}
                   disabled={loading}
-                  className="w-11 h-13 sm:w-12 sm:h-14 bg-white/5 border border-white/15 focus:border-[#585589] text-center text-xl font-heading font-bold text-white rounded-xl focus:outline-none focus:ring-1 focus:ring-[#585589] transition-all disabled:opacity-50"
+                  className="w-11 h-[52px] sm:w-12 sm:h-14 bg-white/5 border border-white/15 focus:border-[#585589] text-center text-xl font-heading font-bold text-white rounded-xl focus:outline-none focus:ring-1 focus:ring-[#585589] transition-all disabled:opacity-50"
                 />
               ))}
             </div>
@@ -293,15 +287,6 @@ const VerifyOtp = () => {
                   Verify Code <ArrowRight className="w-4 h-4" />
                 </>
               )}
-            </button>
-
-            {/* Direct Skip OTP Button */}
-            <button
-              type="button"
-              onClick={handleSkipOtp}
-              className="w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              Skip Verification & Go to Dashboard →
             </button>
 
             {/* Resend Code & Timer */}

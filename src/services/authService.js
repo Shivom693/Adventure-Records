@@ -137,10 +137,10 @@ export const getAuthStatus = () => {
     const user = JSON.parse(userStr);
     return {
       isAuthenticated: true,
-      isOtpVerified: !!user.otpVerified,
+      isOtpVerified: Boolean(user.isOtpVerified || user.otpVerified),
       user: user
     };
-  } catch (e) {
+  } catch {
     return { isAuthenticated: false, isOtpVerified: false, user: null };
   }
 };

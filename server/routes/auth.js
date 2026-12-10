@@ -44,7 +44,7 @@ setInterval(() => {
 let firebaseCertCache = { certs: null, expiresAt: 0 };
 const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || 'music-b2696';
 
-async function verifyFirebaseIdToken(idToken) {
+export async function verifyFirebaseIdToken(idToken) {
   if (!idToken || typeof idToken !== 'string') {
     throw new Error('Missing Firebase ID token.');
   }
@@ -693,7 +693,10 @@ router.delete('/account', authenticateToken, async (req, res) => {
       return res.status(404).json({ message: 'User not found.' });
     }
 
-    if (user.password && password) {
+    if (user.password) {
+      if (!password) {
+        return res.status(400).json({ message: 'Password confirmation is required to delete your account.' });
+      }
       const isMatch = await bcrypt.compare(password, user.password);
       if (!isMatch) {
         return res.status(400).json({ message: 'Incorrect password confirmation.' });

@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 
 const FullPageSpinner = () => (
   <div className="pt-32 flex flex-col items-center justify-center min-h-[70vh] text-zinc-100 font-outfit">
-    <div className="w-10 h-10 rounded-full border-3 border-t-[#585589] border-zinc-800 animate-spin" />
+    <div className="w-10 h-10 rounded-full border-[3px] border-t-[#585589] border-zinc-800 animate-spin" />
   </div>
 );
 
@@ -12,13 +12,19 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
   const location = useLocation();
   const { user, authLoading, isAuthenticated } = useAuth();
 
-  // Read activeUser fallback from localStorage if AuthContext hasn't synced yet (e.g. backend admin JWT)
+  // Read fallback only if backed by a backend session token while AuthContext initializes
   let activeUser = user;
   if (!activeUser) {
     try {
       const raw = localStorage.getItem('user');
-      if (raw) activeUser = JSON.parse(raw);
-    } catch (e) {}
+      const token = localStorage.getItem('token');
+      const tokenSource = localStorage.getItem('tokenSource');
+      if (raw && token && tokenSource === 'backend' && !token.startsWith('token_')) {
+        activeUser = JSON.parse(raw);
+      }
+    } catch {
+      activeUser = null;
+    }
   }
 
   const isUserAuthenticated = isAuthenticated || Boolean(activeUser);

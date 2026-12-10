@@ -73,9 +73,9 @@ const AdminLogin = () => {
     const backendUrl = API_URL || 'https://adventure-records-backend.vercel.app';
 
     try {
-      // Send credentials to the backend
+      // Send credentials to dedicated Admin-only authentication endpoint
       const response = await fetchWithTimeout(
-        `${backendUrl}/api/auth/login`,
+        `${backendUrl}/api/auth/admin-login`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

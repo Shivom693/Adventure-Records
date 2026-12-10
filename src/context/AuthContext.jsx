@@ -151,7 +151,8 @@ export const AuthProvider = ({ children }) => {
           } catch (e) {}
 
           const token = localStorage.getItem('token');
-          if (storedUser && (storedUser.role === 'Admin' || storedUser.email?.toLowerCase().trim() === 'adventureof693@gmail.com' || (token && !token.startsWith('firebase-')))) {
+          const tokenSource = localStorage.getItem('tokenSource');
+          if (storedUser && token && tokenSource === 'backend' && !token.startsWith('firebase-') && !token.startsWith('token_')) {
             setUser(storedUser);
           } else {
             setUser(null);
