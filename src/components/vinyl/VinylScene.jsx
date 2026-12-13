@@ -272,7 +272,7 @@ const VinylScene = ({
     const primaryRingMaterial = new THREE.MeshBasicMaterial({
       color: currentRingColorRef.current,
       transparent: true,
-      opacity: 0.58,
+      opacity: 0.6,
       side: THREE.DoubleSide,
       depthWrite: false,
       polygonOffset: true,
@@ -296,7 +296,7 @@ const VinylScene = ({
     const primaryHalfWidth = 0.008; // ~1.2-1.5px stroke width
 
     // Subtle secondary micro-grooves across playable surface (optional surface texture realism)
-    const fineGrooveRatios = [0.375, 0.42, 0.525, 0.58, 0.635, 0.69, 0.745, 0.80, 0.935];
+    const fineGrooveRatios = [0.52, 0.57, 0.62, 0.67, 0.72, 0.77, 0.82, 0.93];
     const fineHalfWidth = 0.0045;
 
     const ringGroup = new THREE.Group();

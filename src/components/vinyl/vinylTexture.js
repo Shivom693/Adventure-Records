@@ -139,19 +139,21 @@ export function createVinylTextures() {
   ctx.font = '700 38px "Outfit", sans-serif';
   ctx.fillText('33 ⅓ RPM  •  HIGH FIDELITY STEREO', center, center + 330);
 
-  // Center Spindle Hole Metallic Ring
-  const holeRadius = size * 0.08;
+  // Center Spindle Hole Metallic Ring (aligned just outside 3D spindle hole cutout)
+  const holeRadius = size * 0.086;
   ctx.beginPath();
   ctx.arc(center, center, holeRadius + 16, 0, Math.PI * 2);
   ctx.lineWidth = 7;
   ctx.strokeStyle = '#ffffff';
   ctx.stroke();
 
-  // Center Hole Cutout
+  // Punch transparent center spindle hole
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
   ctx.beginPath();
   ctx.arc(center, center, holeRadius, 0, Math.PI * 2);
-  ctx.fillStyle = '#050505';
   ctx.fill();
+  ctx.restore();
 
   const labelTexture = new THREE.CanvasTexture(labelCanvas);
   labelTexture.anisotropy = 16;
@@ -186,8 +188,8 @@ export function createVinylTextures() {
   bCtx.fill();
 
   const bumpTexture = new THREE.CanvasTexture(bumpCanvas);
-  bumpTexture.wrapS = THREE.RepeatWrapping;
-  bumpTexture.wrapT = THREE.RepeatWrapping;
+  bumpTexture.wrapS = THREE.ClampToEdgeWrapping;
+  bumpTexture.wrapT = THREE.ClampToEdgeWrapping;
   bumpTexture.anisotropy = 16;
   bumpTexture.needsUpdate = true;
 
