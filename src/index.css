@@ -817,8 +817,14 @@ a.editorial-tag:hover {
 .light textarea,
 .light select {
   background-color: #fafafa !important;
-  border-color: rgba(0, 0, 0, 0.20) !important;
+  border-color: rgba(0, 0, 0, 0.24) !important;
   color: #0a0a0a !important;
+}
+.light input:not([type="checkbox"]):not([type="radio"]):focus,
+.light textarea:focus,
+.light select:focus {
+  border-color: #0a0a0a !important;
+  box-shadow: 0 0 0 1px #0a0a0a !important;
 }
 .light input::placeholder,
 .light textarea::placeholder {
@@ -905,8 +911,14 @@ a.editorial-tag:hover {
 .dark textarea,
 .dark select {
   background-color: #141414 !important;
-  border-color: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
   color: #ffffff !important;
+}
+.dark input:not([type="checkbox"]):not([type="radio"]):focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #ffffff !important;
 }
 .dark input::placeholder,
 .dark textarea::placeholder {

@@ -128,7 +128,7 @@ const Navbar = () => {
                 {user.role === 'Admin' && (
                   <Link
                     to="/admin"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-600 text-xs font-bold uppercase tracking-wider transition-colors"
+                    className="editorial-tag editorial-tag-danger"
                   >
                     <ShieldAlert className="w-3.5 h-3.5" />
                     Admin
@@ -137,24 +137,24 @@ const Navbar = () => {
 
                 <Link
                   to="/dashboard"
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-none border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-wider transition-colors hover:opacity-90"
+                  className="btn-primary text-xs uppercase tracking-wider"
                 >
                   <LayoutDashboard className="w-3.5 h-3.5" />
                   Dashboard
                 </Link>
 
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15">
-                  <div className="w-6 h-6 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-xs flex items-center justify-center uppercase">
+                <div className="editorial-tag">
+                  <div className="w-5 h-5 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-[10px] flex items-center justify-center uppercase">
                     {user.artistName ? user.artistName.charAt(0) : user.email.charAt(0)}
                   </div>
-                  <span className="text-xs font-semibold text-[#0a0a0a] dark:text-white max-w-[100px] truncate">
+                  <span className="max-w-[100px] truncate normal-case tracking-normal font-medium text-xs">
                     {user.artistName || 'Artist'}
                   </span>
                 </div>
 
                 <button
                   onClick={handleLogout}
-                  className="p-2 rounded-none border border-black/15 dark:border-white/15 hover:border-red-500/40 hover:bg-red-500/10 text-black dark:text-white hover:text-red-600 transition-colors cursor-pointer"
+                  className="editorial-icon-btn hover:border-red-500/40 hover:text-red-600"
                   title="Logout Account"
                   aria-label="Logout Account"
                 >
@@ -165,13 +165,13 @@ const Navbar = () => {
               <>
                 <Link
                   to="/login"
-                  className="font-outfit text-sm font-bold text-[#0a0a0a] dark:text-white hover:text-black/70 dark:hover:text-white/70 px-4 py-2 rounded-none hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                  className="btn-secondary font-outfit text-sm"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className="btn-primary font-outfit text-sm px-5 py-2.5 rounded-none"
+                  className="btn-primary font-outfit text-sm"
                 >
                   Get Started
                 </Link>
@@ -186,7 +186,7 @@ const Navbar = () => {
               <Link
                 to="/dashboard"
                 aria-label="User Dashboard"
-                className="p-2 rounded-none border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/5 text-[#0a0a0a] dark:text-white"
+                className="editorial-icon-btn"
               >
                 <LayoutDashboard className="w-4 h-4" />
               </Link>
@@ -195,7 +195,7 @@ const Navbar = () => {
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
               aria-label="Toggle Mobile Navigation Menu"
-              className="p-2.5 rounded-none border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors focus:outline-none"
+              className="editorial-icon-btn focus:outline-none"
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -245,7 +245,7 @@ const Navbar = () => {
                 <button
                   onClick={() => setIsOpen(false)}
                   aria-label="Close Navigation Menu"
-                  className="p-2 rounded-none border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                  className="editorial-icon-btn"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -266,15 +266,15 @@ const Navbar = () => {
                       <Link
                         to={link.path}
                         onClick={() => setIsOpen(false)}
-                        className={`flex items-center justify-between px-4 py-3.5 rounded-none font-outfit text-base font-semibold transition-colors duration-150 ${
+                        className={`flex items-center justify-between px-4 py-3.5 rounded-none font-outfit text-base font-semibold border-b border-black/10 dark:border-white/10 transition-colors duration-150 ${
                           active
-                            ? 'bg-black dark:bg-white text-white dark:text-black'
-                            : 'text-[#0a0a0a] dark:text-white hover:bg-black/5 dark:hover:bg-white/5'
+                            ? 'text-[#0a0a0a] dark:text-white border-l-2 border-l-black dark:border-l-white'
+                            : 'text-zinc-600 dark:text-zinc-400 hover:text-[#0a0a0a] dark:hover:text-white'
                         }`}
                       >
                         <span>{link.name}</span>
                         {active && (
-                          <span className="w-1.5 h-1.5 rounded-none bg-white dark:bg-black" />
+                          <span className="editorial-tag">Current</span>
                         )}
                       </Link>
                     </motion.div>
@@ -293,14 +293,14 @@ const Navbar = () => {
                       <Link
                         to="/admin"
                         onClick={() => setIsOpen(false)}
-                        className="flex items-center gap-3 px-4 py-3 rounded-none bg-red-500/10 border border-red-500/20 text-red-600 font-semibold w-full"
+                        className="btn-secondary w-full !border-red-500/40 !text-red-600 text-xs uppercase tracking-wider"
                       >
                         <ShieldAlert className="w-4 h-4" />
                         Admin Control Panel
                       </Link>
                     )}
 
-                    <div className="flex items-center gap-3 px-4 py-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
+                    <div className="flex items-center gap-3 px-4 py-2.5 border border-black/15 dark:border-white/15">
                       <div className="w-9 h-9 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold flex items-center justify-center uppercase text-sm">
                         {user.artistName ? user.artistName.charAt(0) : user.email.charAt(0)}
                       </div>
@@ -314,7 +314,7 @@ const Navbar = () => {
 
                     <button
                       onClick={() => { setIsOpen(false); handleLogout(); }}
-                      className="w-full flex items-center gap-3 px-4 py-3 rounded-none bg-red-500/10 border border-red-500/20 text-red-600 font-medium transition-colors hover:bg-red-500/20"
+                      className="btn-secondary w-full !border-red-500/40 !text-red-600 text-sm"
                     >
                       <LogOut className="w-4 h-4" />
                       Logout Account
@@ -325,14 +325,14 @@ const Navbar = () => {
                     <Link
                       to="/login"
                       onClick={() => setIsOpen(false)}
-                      className="block text-center px-4 py-3 rounded-none border border-black/20 dark:border-white/20 text-[#0a0a0a] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 font-semibold transition-colors text-sm"
+                      className="btn-secondary w-full text-sm"
                     >
                       Login
                     </Link>
                     <Link
                       to="/signup"
                       onClick={() => setIsOpen(false)}
-                      className="block text-center px-4 py-3 rounded-none bg-black dark:bg-white text-white dark:text-black font-bold transition-colors hover:opacity-90 text-sm"
+                      className="btn-primary w-full text-sm"
                     >
                       Get Started
                     </Link>

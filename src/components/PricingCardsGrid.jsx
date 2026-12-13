@@ -64,13 +64,11 @@ export const PRICING_PLANS = [
 const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
   return (
     <div className="space-y-8">
-      {/* Flat Monochrome Highlights Strip */}
-      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-        <span>100% Artist Royalties</span>
-        <span aria-hidden="true">/</span>
-        <span>Zero Annual Renewal Fees</span>
-        <span aria-hidden="true">/</span>
-        <span>Instant Razorpay UPI &amp; Card Unlock</span>
+      {/* Editorial Platform Guarantees Strip */}
+      <div className="platform-strip justify-start md:justify-center max-w-4xl mx-auto">
+        <span className="platform-strip-item">100% Artist Royalties</span>
+        <span className="platform-strip-item">Zero Annual Renewal Fees</span>
+        <span className="platform-strip-item">Instant Razorpay UPI &amp; Card Unlock</span>
       </div>
 
       {/* 3-Column Square Card Grid */}
@@ -80,32 +78,29 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
             key={plan.name}
             className={`minimal-card p-7 sm:p-8 flex flex-col justify-between relative ${
               plan.popular
-                ? 'border-2 border-black dark:border-white bg-zinc-50 dark:bg-[#171717]'
-                : 'border border-black/15 dark:border-white/15'
+                ? 'border-black dark:border-white'
+                : ''
             }`}
           >
-            {plan.popular && (
-              <span className="absolute -top-3 left-6 px-3 py-0.5 rounded-none bg-black text-white dark:bg-white dark:text-black font-bold text-[10px] uppercase tracking-widest">
-                Most Popular
-              </span>
-            )}
-
             <div className="space-y-6">
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <h3 className="font-heading font-black text-2xl text-[#0a0a0a] dark:text-white tracking-tight">
-                    {plan.name}
-                  </h3>
-                  <p className="text-zinc-600 dark:text-zinc-400 text-xs font-medium">{plan.subtitle}</p>
-                </div>
-
-                <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 pt-1">
-                  {plan.popular ? 'Best Value' : plan.badge}
+              <div className="flex items-center justify-between gap-2">
+                <span className="editorial-tag">
+                  {plan.popular ? 'Popular' : plan.badge}
+                </span>
+                <span className="editorial-eyebrow">
+                  One-Time
                 </span>
               </div>
 
+              <div className="space-y-1">
+                <h3 className="font-heading font-black text-2xl text-[#0a0a0a] dark:text-white tracking-tight">
+                  {plan.name}
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-400 text-xs font-medium">{plan.subtitle}</p>
+              </div>
+
               {/* Price Box */}
-              <div className="rounded-none p-4 sm:p-5 flex items-baseline justify-between gap-2 bg-zinc-100 dark:bg-white/5 border border-black/10 dark:border-white/10">
+              <div className="rounded-none p-4 sm:p-5 flex items-baseline justify-between gap-2 border border-black/15 dark:border-white/15">
                 <div>
                   <span className="font-heading font-black text-4xl sm:text-5xl tracking-tight text-[#0a0a0a] dark:text-white">
                     {plan.price}
@@ -114,9 +109,6 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
                     / {plan.period}
                   </span>
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-                  One-Time
-                </span>
               </div>
 
               <ul className="space-y-3 text-xs text-[#0a0a0a] dark:text-zinc-200">
@@ -132,7 +124,7 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
             <div className="pt-8">
               <Link
                 to={ctaTarget}
-                className={`block w-full py-3.5 rounded-none font-bold text-center text-xs tracking-wide transition-colors ${
+                className={`w-full text-xs tracking-wide ${
                   plan.popular ? 'btn-primary' : 'btn-secondary'
                 }`}
               >

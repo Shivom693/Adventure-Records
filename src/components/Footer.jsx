@@ -104,17 +104,17 @@ const Footer = () => {
         </div>
 
         {/* DPDP Act 2023 Compliance Section */}
-        <div className="mb-12 p-5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-black/15 dark:border-white/15">
+        <div className="mb-12 p-6 minimal-card">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-            <div className="space-y-1.5 max-w-3xl">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-bold tracking-wider uppercase text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> DPDP Act 2023 Compliant
+            <div className="space-y-2 max-w-3xl">
+              <div className="flex items-center gap-3 flex-wrap">
+                <span className="editorial-tag editorial-tag-success">
+                  <ShieldCheck className="w-3.5 h-3.5" /> DPDP Act 2023 Compliant
                 </span>
-                <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">— Digital Personal Data Protection Act, India</span>
+                <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">Digital Personal Data Protection Act, India</span>
               </div>
               <h3 className="text-sm font-bold text-[#0a0a0a] dark:text-white tracking-wide">
-                Your Data Protection & Digital Rights Guaranteed
+                Your Data Protection &amp; Digital Rights Guaranteed
               </h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 Adventure Records strictly complies with India's DPDP Act, 2023. You have full rights as a Data Principal to access, correct, erase your data, or revoke consent at any time. For privacy queries or Data Protection Officer contact: <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white hover:underline font-bold">adventureof693@gmail.com</a>.
@@ -124,14 +124,14 @@ const Footer = () => {
               <button 
                 type="button"
                 onClick={triggerCookieSettingsModal}
-                className="px-4 py-2 text-xs font-semibold text-black dark:text-white bg-white dark:bg-white/10 hover:bg-black/5 dark:hover:bg-white/20 border border-black/20 dark:border-white/20 rounded-none transition-colors flex items-center gap-1.5"
+                className="btn-secondary text-xs"
               >
                 <Settings className="w-3.5 h-3.5" /> Cookie Settings
               </button>
               <Link 
                 to="/privacy-policy" 
                 onClick={scrollToTop} 
-                className="px-4 py-2 text-xs font-semibold text-white dark:text-black bg-black dark:bg-white hover:opacity-90 border border-black dark:border-white rounded-none transition-opacity flex items-center gap-1.5"
+                className="btn-primary text-xs"
               >
                 <ShieldCheck className="w-3.5 h-3.5" /> Read Data Rights Policy
               </Link>
@@ -144,7 +144,7 @@ const Footer = () => {
 
           <div className="flex items-center gap-3 flex-wrap">
             <p>© 2026 Adventure Records. All rights reserved.</p>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 text-emerald-700 dark:text-emerald-400 text-[10px] font-medium">
+            <span className="editorial-tag editorial-tag-success">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               Live Sync Active
             </span>
@@ -155,7 +155,7 @@ const Footer = () => {
               href="https://www.instagram.com/adventurerecods693/" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="p-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white/40 hover:bg-black/10 dark:hover:bg-white/10 text-black dark:text-zinc-300 dark:hover:text-white transition-colors" 
+              className="editorial-icon-btn" 
               title="Instagram" 
               aria-label="Instagram"
             >
@@ -167,7 +167,7 @@ const Footer = () => {
               href="https://www.youtube.com/@AdventureRecord693" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="p-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white/40 hover:bg-black/10 dark:hover:bg-white/10 text-[#0a0a0a] dark:text-zinc-300 dark:hover:text-white transition-colors" 
+              className="editorial-icon-btn" 
               title="YouTube" 
               aria-label="YouTube"
             >
@@ -179,7 +179,7 @@ const Footer = () => {
               href="https://x.com/51274Shivom" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="p-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white/40 hover:bg-black/10 dark:hover:bg-white/10 text-[#0a0a0a] dark:text-zinc-300 dark:hover:text-white transition-colors" 
+              className="editorial-icon-btn" 
               title="X (Twitter)" 
               aria-label="X (Twitter)"
             >
@@ -191,7 +191,7 @@ const Footer = () => {
               href="https://www.linkedin.com/in/shiv-om-tripathi-4219ba414/" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="p-2 rounded-none bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white/40 hover:bg-black/10 dark:hover:bg-white/10 text-[#0a0a0a] dark:text-zinc-300 dark:hover:text-white transition-colors" 
+              className="editorial-icon-btn" 
               title="LinkedIn" 
               aria-label="LinkedIn"
             >

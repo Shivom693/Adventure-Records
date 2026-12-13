@@ -14,10 +14,10 @@ const ThemeToggle = ({ className = '' }) => {
   return (
     <button
       onClick={handleToggle}
-      className={`relative group p-2.5 rounded-none border transition-colors duration-200 focus:outline-none ${
+      className={`editorial-icon-btn relative group ${
         isDark
-          ? 'border-white/15 hover:border-white/40 hover:bg-white/10 text-zinc-400 hover:text-white'
-          : 'border-black/15 hover:border-black/40 hover:bg-black/5 text-zinc-700 hover:text-black'
+          ? 'text-zinc-300 hover:text-white'
+          : 'text-zinc-700 hover:text-black'
       } ${className}`}
       title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
       aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
