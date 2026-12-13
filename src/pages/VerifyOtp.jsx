@@ -199,7 +199,7 @@ const VerifyOtp = () => {
   return (
     <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
-      <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 shadow-sm relative space-y-7">
+      <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 relative space-y-7">
 
         {/* Brand Logo & Header */}
         <div className="text-center space-y-3">
@@ -217,7 +217,7 @@ const VerifyOtp = () => {
           <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             We&apos;ve sent a 6-digit verification code to
           </p>
-          <p className="text-sm font-semibold text-[#0a0a0a] dark:text-white bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 px-4 py-1.5 rounded-none w-fit mx-auto">
+          <p className="editorial-tag font-mono mx-auto">
             {maskedUserEmail}
           </p>
         </div>
@@ -273,7 +273,7 @@ const VerifyOtp = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3.5 rounded-none text-sm font-semibold flex items-center justify-center gap-2"
+              className="btn-primary w-full text-sm"
             >
               {loading ? (
                 <>

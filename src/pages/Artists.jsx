@@ -51,8 +51,8 @@ const Artists = () => {
       {/* Header (Left-aligned Editorial Split) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Independent Artists Roster
+          <p className="editorial-eyebrow">
+            01 / Independent Artists Roster
           </p>
           <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
             Built for Independent Artists
@@ -66,6 +66,7 @@ const Artists = () => {
       {/* Featured Artists Roster (Clean 2-Column Match) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="mb-8 text-left">
+          <p className="editorial-eyebrow mb-2">02 / Featured Roster</p>
           <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Releasing on Adventure Records</h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-xs mt-1">Independent artists reaching global streaming audiences.</p>
         </div>
@@ -113,8 +114,8 @@ const Artists = () => {
                       </p>
                     </div>
                     <span
-                      style={{ color: '#ffffff', backgroundColor: '#0a0a0a', borderColor: 'rgba(255, 255, 255, 0.25)' }}
-                      className="px-3 py-1 rounded-none border text-xs font-mono font-bold shrink-0"
+                      style={{ color: '#ffffff', backgroundColor: 'transparent', borderColor: 'rgba(255, 255, 255, 0.30)' }}
+                      className="editorial-tag shrink-0"
                     >
                       {artist.streams} Streams
                     </span>
@@ -148,6 +149,7 @@ const Artists = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-black/15 dark:border-white/15">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-2 text-left">
+            <p className="editorial-eyebrow">03 / Artist Toolkit</p>
             <h2 className="font-heading font-bold text-3xl text-[#0a0a0a] dark:text-white">Everything an Artist Needs</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm">Practical release tools tailored for solo acts and bands.</p>
           </div>
@@ -168,7 +170,7 @@ const Artists = () => {
 
       {/* CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="p-8 sm:p-12 rounded-none bg-zinc-50 dark:bg-[#141414] border-2 border-black dark:border-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="minimal-card p-8 sm:p-12 rounded-none bg-zinc-50 dark:bg-[#141414] border border-black dark:border-white flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 text-left max-w-xl">
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white">Ready to Release Your Music?</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm">
@@ -177,7 +179,7 @@ const Artists = () => {
           </div>
           <Link
             to="/signup"
-            className="btn-primary inline-flex items-center gap-2 px-8 py-4 rounded-none font-semibold text-sm shrink-0"
+            className="btn-primary text-sm shrink-0"
           >
             Get Started Now <ArrowRight className="w-4 h-4" />
           </Link>

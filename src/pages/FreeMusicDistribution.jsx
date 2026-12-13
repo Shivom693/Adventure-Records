@@ -85,8 +85,8 @@ const FreeMusicDistribution = () => {
 
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Educational Resource &amp; Guide
+          <p className="editorial-eyebrow">
+            01 / Educational Resource &amp; Guide
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             Free Music Distribution Guide for Independent Artists
@@ -97,7 +97,7 @@ const FreeMusicDistribution = () => {
         </div>
 
         {/* Honest Business Model Callout */}
-        <div className="minimal-card rounded-none p-6 sm:p-8 bg-zinc-50 dark:bg-[#141414] border-2 border-black dark:border-white space-y-3">
+        <div className="minimal-card rounded-none p-6 sm:p-8 bg-zinc-50 dark:bg-[#141414] border border-black dark:border-white space-y-3">
           <div className="flex items-center gap-2 font-bold text-base text-[#0a0a0a] dark:text-white">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <span>Honest Pricing &amp; Transparency at Adventure Records</span>
@@ -109,9 +109,12 @@ const FreeMusicDistribution = () => {
 
         {/* Section 1: What is Free Music Distribution */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            1. What Does &ldquo;Free Music Distribution&rdquo; Mean?
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">02 / Business Models</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              What Does &ldquo;Free Music Distribution&rdquo; Mean?
+            </h2>
+          </div>
           <div className="space-y-4 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
             <p>
               In today's digital music industry, independent musicians have multiple pathways to deliver their songs to platforms like Spotify, Apple Music, Amazon Music, Wynk, and JioSaavn. When searching for <em>free music distribution</em>, artists usually encounter two main business models:
@@ -135,9 +138,12 @@ const FreeMusicDistribution = () => {
 
         {/* Section 2: Technical Checklist for Releases */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            2. Technical Requirements for Music Release Submission
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">03 / Technical Specs</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              Technical Requirements for Music Release Submission
+            </h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
             <div className="space-y-2">
               <h3 className="font-bold text-[#0a0a0a] dark:text-white flex items-center gap-2">
@@ -176,23 +182,26 @@ const FreeMusicDistribution = () => {
 
         {/* Section 3: Adventure Records Pricing Table */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            3. Adventure Records Distribution Pricing
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">04 / Distribution Pricing</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              Adventure Records Distribution Pricing
+            </h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 space-y-3">
               <h3 className="font-bold text-[#0a0a0a] dark:text-white text-base">SINGLE</h3>
               <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹100</p>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">One-time payment • 1 Track</p>
-              <Link to="/single-distribution" className="btn-secondary block py-2.5 rounded-none text-xs font-semibold">
+              <Link to="/single-distribution" className="btn-secondary w-full text-xs">
                 Single Details &rarr;
               </Link>
             </div>
-            <div className="p-6 rounded-none bg-zinc-100 dark:bg-[#1c1c1c] border-2 border-black dark:border-white space-y-3">
+            <div className="p-6 rounded-none bg-zinc-100 dark:bg-[#1c1c1c] border border-black dark:border-white space-y-3">
               <h3 className="font-bold text-[#0a0a0a] dark:text-white text-base">EP</h3>
               <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹500</p>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">One-time payment • 2–6 Tracks</p>
-              <Link to="/ep-distribution" className="btn-primary block py-2.5 rounded-none text-xs font-semibold">
+              <Link to="/ep-distribution" className="btn-primary w-full text-xs">
                 EP Details &rarr;
               </Link>
             </div>
@@ -200,7 +209,7 @@ const FreeMusicDistribution = () => {
               <h3 className="font-bold text-[#0a0a0a] dark:text-white text-base">ALBUM</h3>
               <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹1,000</p>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">One-time payment • 7+ Tracks</p>
-              <Link to="/album-distribution" className="btn-secondary block py-2.5 rounded-none text-xs font-semibold">
+              <Link to="/album-distribution" className="btn-secondary w-full text-xs">
                 Album Details &rarr;
               </Link>
             </div>
@@ -209,7 +218,10 @@ const FreeMusicDistribution = () => {
 
         {/* Section 4: Internal Links */}
         <div className="minimal-card rounded-none p-8 space-y-4">
-          <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Explore Detailed Guides &amp; Resources</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">05 / Related Guides</p>
+            <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Explore Detailed Guides &amp; Resources</h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-medium">
             <Link to="/music-distribution" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <span>Music Distribution</span> <ArrowRight className="w-3.5 h-3.5" />
@@ -228,9 +240,12 @@ const FreeMusicDistribution = () => {
 
         {/* FAQ Accordion */}
         <div className="space-y-4 pt-4 border-t border-black/15 dark:border-white/15">
-          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white text-left">
-            Frequently Asked Questions
-          </h2>
+          <div className="space-y-2 text-left">
+            <p className="editorial-eyebrow">06 / FAQ</p>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">
+              Frequently Asked Questions
+            </h2>
+          </div>
           <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             {faqs.map((faq, idx) => (
               <div key={idx}>

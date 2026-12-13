@@ -74,8 +74,8 @@ const CopyrightGuide = () => {
 
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Legal &amp; Rights Protection
+          <p className="editorial-eyebrow">
+            01 / Legal &amp; Rights Protection
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             Music Copyright for Independent Artists
@@ -87,21 +87,30 @@ const CopyrightGuide = () => {
 
         {/* Two Copyright Types */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            The Two Essential Music Copyrights
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">02 / Ownership Rights</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              The Two Essential Music Copyrights
+            </h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 space-y-3">
-              <div className="flex items-center gap-2 text-[#0a0a0a] dark:text-white font-bold text-base">
-                <Lock className="w-4 h-4" /> <span>1. Sound Recording Copyright (P)</span>
+              <div className="flex items-center justify-between gap-2 text-[#0a0a0a] dark:text-white font-bold text-base">
+                <div className="flex items-center gap-2">
+                  <Lock className="w-4 h-4" /> <span>Sound Recording Copyright (P)</span>
+                </div>
+                <span className="editorial-step-num text-xl">01</span>
               </div>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
                 Also known as the <strong>Master Right</strong>. This protects the specific audio recording performance (the actual WAV/MP3 file audio). Independent artists retain 100% of master rights when distributing through Adventure Records.
               </p>
             </div>
             <div className="p-6 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 space-y-3">
-              <div className="flex items-center gap-2 text-[#0a0a0a] dark:text-white font-bold text-base">
-                <FileText className="w-4 h-4" /> <span>2. Composition Copyright (C)</span>
+              <div className="flex items-center justify-between gap-2 text-[#0a0a0a] dark:text-white font-bold text-base">
+                <div className="flex items-center gap-2">
+                  <FileText className="w-4 h-4" /> <span>Composition Copyright (C)</span>
+                </div>
+                <span className="editorial-step-num text-xl">02</span>
               </div>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
                 Also known as <strong>Publishing Right</strong>. This protects the underlying melody, chord progression, and lyrics composed by songwriters and lyricists.
@@ -112,9 +121,12 @@ const CopyrightGuide = () => {
 
         {/* 3. Cover Artwork & Image Copyright Guidelines */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            Cover Artwork &amp; Image Copyright Rules
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">03 / Artwork Guidelines</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              Cover Artwork &amp; Image Copyright Rules
+            </h2>
+          </div>
           <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
             All cover artwork submitted with your single, EP, or album must strictly comply with international image copyright laws and digital streaming store guidelines:
           </p>
@@ -145,7 +157,7 @@ const CopyrightGuide = () => {
         </div>
 
         {/* Rights Retention Guarantee */}
-        <div className="minimal-card rounded-none p-8 border-2 border-black dark:border-white bg-zinc-50 dark:bg-[#141414] space-y-3">
+        <div className="minimal-card rounded-none p-8 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414] space-y-3">
           <div className="flex items-center gap-3 font-bold text-lg text-[#0a0a0a] dark:text-white">
             <ShieldCheck className="w-5 h-5" />
             <span>Adventure Records Non-Exclusive Guarantee</span>
@@ -157,7 +169,10 @@ const CopyrightGuide = () => {
 
         {/* Links */}
         <div className="minimal-card rounded-none p-8 space-y-4">
-          <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Explore Additional Guides</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">04 / Additional Guides</p>
+            <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Explore Additional Guides</h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium">
             <Link to="/isrc" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
@@ -185,7 +200,10 @@ const CopyrightGuide = () => {
 
         {/* FAQs */}
         <div className="space-y-4 pt-4 border-t border-black/15 dark:border-white/15">
-          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">05 / FAQ</p>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          </div>
           <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             {faqs.map((faq, idx) => (
               <div key={idx}>

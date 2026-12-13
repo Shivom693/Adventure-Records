@@ -107,7 +107,7 @@ const ForgotPassword = () => {
   return (
     <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
-      <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 shadow-sm space-y-8 relative">
+      <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 space-y-8 relative">
 
         {/* Brand Logo & Heading */}
         <div className="text-center space-y-3">
@@ -163,7 +163,7 @@ const ForgotPassword = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3.5 rounded-none text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+              className="btn-primary w-full text-sm cursor-pointer"
             >
               {loading ? (
                 <>
@@ -201,7 +201,7 @@ const ForgotPassword = () => {
             </div>
 
             <div className="space-y-3 pt-2">
-              <Link to="/login" className="btn-primary w-full py-3.5 rounded-none text-xs font-semibold inline-block text-center">
+              <Link to="/login" className="btn-primary w-full text-xs">
                 Return to Login
               </Link>
               <button
@@ -251,7 +251,7 @@ const ForgotPassword = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3.5 rounded-none text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer mt-2"
+              className="btn-primary w-full text-sm cursor-pointer mt-2"
             >
               {loading ? (
                 <>
@@ -274,8 +274,8 @@ const ForgotPassword = () => {
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-sm mx-auto">
               Your new password has been updated in Firebase Authentication. You can now log into your Adventure Records account.
             </p>
-            <div className="pt-2">
-              <Link to="/login" className="btn-primary px-8 py-3.5 rounded-none text-xs font-bold uppercase tracking-wider inline-block">
+            <div className="pt-2 flex justify-center">
+              <Link to="/login" className="btn-primary text-xs uppercase tracking-wider">
                 Sign In Now &rarr;
               </Link>
             </div>

@@ -130,8 +130,8 @@ const Contact = () => {
       {/* Header (Left-aligned Editorial) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Helpdesk &amp; Support
+          <p className="editorial-eyebrow">
+            01 / Helpdesk &amp; Support
           </p>
           <h1 className="font-heading font-extrabold text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
             Contact Our Distribution Team
@@ -149,7 +149,10 @@ const Contact = () => {
           {/* Contact details */}
           <div className="lg:col-span-5 space-y-8">
             <div className="minimal-card rounded-none p-8 border-black/15 dark:border-white/15 space-y-6">
-              <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Support Channels</h3>
+              <div className="space-y-2">
+                <p className="editorial-eyebrow">02 / Direct Channels</p>
+                <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Support Channels</h3>
+              </div>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
                 Our operations team operates 9 AM to 6 PM (IST), Monday through Saturday. Support tickets receive automated email tracking and are answered within 12 hours.
               </p>
@@ -210,6 +213,7 @@ const Contact = () => {
           {/* Contact form */}
           <div className="lg:col-span-7">
             <div className="minimal-card rounded-none p-8 sm:p-10 border-black/15 dark:border-white/15 relative">
+              <p className="editorial-eyebrow mb-2">03 / Support Form</p>
               <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white mb-2">Open Support Ticket</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs mb-6">Submit your inquiry with optional documents or payment receipts for fast resolution.</p>
 
@@ -225,9 +229,8 @@ const Contact = () => {
                   <CheckCircle2 className="w-12 h-12 text-emerald-600 dark:text-emerald-400 mx-auto" />
                   <h4 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Ticket Logged Successfully</h4>
 
-                  <div className="inline-block px-4 py-2 bg-white dark:bg-black/60 border border-emerald-500/40 rounded-none my-2">
-                    <span className="text-[11px] text-zinc-500 dark:text-zinc-400 uppercase tracking-wider block">Your Ticket ID</span>
-                    <span className="font-mono text-base font-bold text-[#0a0a0a] dark:text-white">{status.ticketId}</span>
+                  <div className="editorial-tag editorial-tag-success font-mono my-2">
+                    <span>Ticket ID: {status.ticketId}</span>
                   </div>
 
                   {status.emailDelivery?.customerSent ? (
@@ -243,7 +246,7 @@ const Contact = () => {
 
                   <button
                     onClick={() => setStatus({ submitted: false, error: null, ticketId: null, emailDelivery: null })}
-                    className="btn-secondary px-6 py-2.5 rounded-none text-xs font-semibold mt-4"
+                    className="btn-secondary text-xs mt-4"
                   >
                     Open Another Support Ticket
                   </button>
@@ -408,8 +411,9 @@ const Contact = () => {
                             <button
                               type="button"
                               onClick={() => handleRemoveFile(idx)}
-                              className="p-1 rounded-none hover:bg-black/10 dark:hover:bg-white/10 text-zinc-500 hover:text-black dark:hover:text-white transition-colors ml-2"
+                              className="editorial-icon-btn shrink-0 ml-2"
                               title="Remove file"
+                              aria-label="Remove file"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
@@ -423,7 +427,7 @@ const Contact = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="btn-primary w-full py-3.5 rounded-none font-semibold text-sm flex items-center justify-center gap-2 transition-opacity disabled:opacity-50 mt-2"
+                    className="btn-primary w-full text-sm transition-opacity disabled:opacity-50 mt-2"
                   >
                     {loading ? (
                       <>

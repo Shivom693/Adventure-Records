@@ -43,7 +43,7 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 font-outfit">
-          <div className="max-w-md w-full p-8 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-black/15 dark:border-white/15 text-center space-y-6 shadow-sm">
+          <div className="minimal-card max-w-md w-full p-8 text-center space-y-6">
             <div className="w-14 h-14 rounded-none bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
               <AlertTriangle className="w-7 h-7" />
             </div>
@@ -62,11 +62,11 @@ class ErrorBoundary extends React.Component {
               )}
             </div>
 
-            <div className="flex gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="flex-1 py-2.5 px-4 rounded-none bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-black dark:text-white text-xs font-semibold flex items-center justify-center gap-2 border border-black/15 dark:border-white/15 transition-colors"
+                className="btn-secondary flex-1 text-xs"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Reload Page</span>
@@ -74,7 +74,7 @@ class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleGoHome}
-                className="flex-1 py-2.5 px-4 rounded-none bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                className="btn-primary flex-1 text-xs"
               >
                 <Home className="w-3.5 h-3.5" />
                 <span>Return Home</span>

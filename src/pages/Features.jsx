@@ -61,8 +61,8 @@ const Features = () => {
       {/* ── Hero Header (Left Aligned) ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Platform Capabilities
+          <p className="editorial-eyebrow">
+            01 / Platform Capabilities
           </p>
           <h1 className="font-heading font-extrabold text-4xl sm:text-6xl tracking-tight text-[#0a0a0a] dark:text-white">
             Distribution Infrastructure for Independent Creators
@@ -84,15 +84,13 @@ const Features = () => {
               }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center justify-between mb-6">
+                  <span className="editorial-step-num">{feat.code}</span>
                   {feat.icon ? (
-                    <div className="p-2.5 rounded-none border border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-white/5">
-                      {feat.icon}
-                    </div>
+                    feat.icon
                   ) : (
-                    <span className="font-mono text-xs font-bold text-zinc-500 dark:text-zinc-400">AUDIO ENGINE</span>
+                    <span className="editorial-tag">Audio Engine</span>
                   )}
-                  <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">{feat.code}</span>
                 </div>
 
                 <h3 className="font-heading font-bold text-xl mb-3 text-[#0a0a0a] dark:text-white">
@@ -123,6 +121,9 @@ const Features = () => {
 
           {/* Left — Copy */}
           <div className="space-y-6 text-left">
+            <p className="editorial-eyebrow !text-zinc-400">
+              02 / Store Ingestion
+            </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white">
               Direct Store Delivery
             </h2>
@@ -141,9 +142,7 @@ const Features = () => {
                   key={idx}
                   className="flex items-center gap-3 text-sm text-zinc-200"
                 >
-                  <div className="flex-shrink-0 w-5 h-5 rounded-none flex items-center justify-center bg-white/10 border border-white/25">
-                    <Check className="w-3 h-3 text-white" />
-                  </div>
+                  <Check className="w-4 h-4 text-white shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -152,7 +151,7 @@ const Features = () => {
             <div className="pt-2">
               <Link
                 to="/upload"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-colors"
+                className="btn-primary text-xs uppercase tracking-wider"
               >
                 Upload a Release <ArrowRight className="w-4 h-4" />
               </Link>
@@ -165,7 +164,7 @@ const Features = () => {
               <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-zinc-400">
                 Delivery Queue Status
               </h4>
-              <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-400">
+              <span className="editorial-tag editorial-tag-success">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 Operational
               </span>
@@ -174,11 +173,11 @@ const Features = () => {
             <div className="space-y-5">
               {pipeline.map((item, idx) => (
                 <div key={idx} className="space-y-2">
-                  <div className="flex justify-between items-center">
+                  <div className="flex justify-between items-center gap-2">
                     <span className="text-xs font-medium text-zinc-200">
                       {item.name}
                     </span>
-                    <span className="text-[10px] font-mono font-semibold text-zinc-300 border border-white/15 px-2 py-0.5 rounded-none">
+                    <span className="editorial-tag">
                       {item.status}
                     </span>
                   </div>

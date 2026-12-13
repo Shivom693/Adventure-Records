@@ -280,10 +280,7 @@ const RazorpayCheckout = ({
         type="button"
         onClick={handlePay}
         disabled={status === 'loading' || status === 'verifying'}
-        className="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-none font-bold text-sm
-          bg-[#0a0a0a] hover:bg-neutral-800 text-white
-          dark:bg-white dark:hover:bg-neutral-200 dark:text-[#0a0a0a]
-          transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="btn-primary w-full text-sm"
       >
         {status === 'loading' && <Loader2 className="w-4 h-4 animate-spin" />}
         {status === 'verifying' && <Loader2 className="w-4 h-4 animate-spin" />}

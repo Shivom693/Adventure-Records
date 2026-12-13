@@ -16,14 +16,14 @@ const EcosystemVisual = () => {
       {/* Header Bar */}
       <div className="px-5 py-4 border-b border-black/15 dark:border-white/15 flex items-center justify-between bg-zinc-50 dark:bg-[#141414]">
         <div>
-          <p className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 dark:text-zinc-400">
+          <p className="editorial-eyebrow !text-[11px]">
             Adventure Records
           </p>
-          <h3 className="font-heading font-bold text-sm text-[#0a0a0a] dark:text-white">
+          <h3 className="font-heading font-bold text-sm text-[#0a0a0a] dark:text-white mt-0.5">
             Direct Store Delivery Network
           </h3>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        <span className="editorial-tag editorial-tag-success">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           Active
         </span>

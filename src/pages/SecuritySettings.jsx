@@ -210,7 +210,7 @@ const SecuritySettings = () => {
         
         {/* Page Header */}
         <div className="space-y-3 border-b border-black/10 dark:border-white/10 pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Security Control Panel</p>
+          <p className="editorial-eyebrow">01 / Security Control Panel</p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             Security & Data Protection
           </h1>
@@ -225,8 +225,8 @@ const SecuritySettings = () => {
             <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" /> Account Security Audit
             </h2>
-            <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded-none text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-              <Cpu className="w-4 h-4" /> Security Health Score: {securityScore}%
+            <div className="editorial-tag editorial-tag-success">
+              <Cpu className="w-3.5 h-3.5" strokeWidth={1.75} /> Security Health Score: {securityScore}%
             </div>
           </div>
 
@@ -261,7 +261,8 @@ const SecuritySettings = () => {
         {/* Two-Factor Authentication Panel */}
         <div className="minimal-card rounded-none p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-4">
-            <div>
+            <div className="space-y-1">
+              <p className="editorial-eyebrow">02 / Multi-Factor</p>
               <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white flex items-center gap-2">
                 <Smartphone className="w-5 h-5 text-[#0a0a0a] dark:text-zinc-300" /> Two-Factor Email OTP Protection
               </h2>
@@ -273,11 +274,11 @@ const SecuritySettings = () => {
             <button
               onClick={handleToggle2FA}
               disabled={toggling2FA}
-              className={`px-5 py-2.5 rounded-none text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
-                twoFactorEnabled 
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/25' 
-                  : 'bg-[#0a0a0a] text-white dark:bg-white dark:text-[#0a0a0a] border border-black dark:border-white hover:opacity-90'
-              }`}
+              className={
+                twoFactorEnabled
+                  ? 'btn-secondary text-xs text-emerald-700 dark:text-emerald-400 border-emerald-500/40 cursor-pointer shrink-0'
+                  : 'btn-primary text-xs cursor-pointer shrink-0'
+              }
             >
               {toggling2FA ? (
                 <RefreshCw className="w-4 h-4 animate-spin" />
@@ -298,9 +299,12 @@ const SecuritySettings = () => {
 
         {/* Password Management Panel */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white flex items-center gap-2 border-b border-black/10 dark:border-white/10 pb-4">
-            <Key className="w-5 h-5 text-[#0a0a0a] dark:text-white" /> Password Security
-          </h2>
+          <div className="space-y-1 border-b border-black/10 dark:border-white/10 pb-4">
+            <p className="editorial-eyebrow">03 / Credentials</p>
+            <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white flex items-center gap-2">
+              <Key className="w-5 h-5 text-[#0a0a0a] dark:text-white" /> Password Security
+            </h2>
+          </div>
 
           <form onSubmit={handleChangePassword} className="space-y-4 max-w-lg">
             <div>
@@ -378,7 +382,7 @@ const SecuritySettings = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary px-6 py-3 rounded-none text-xs font-semibold flex items-center gap-2 cursor-pointer"
+              className="btn-primary text-xs cursor-pointer"
             >
               {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
               {loading ? 'Updating Password...' : 'Update Password'}
@@ -389,7 +393,8 @@ const SecuritySettings = () => {
         {/* Active Sessions Monitor */}
         <div className="minimal-card rounded-none p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-4">
-            <div>
+            <div className="space-y-1">
+              <p className="editorial-eyebrow">04 / Devices</p>
               <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white flex items-center gap-2">
                 <Monitor className="w-5 h-5 text-[#0a0a0a] dark:text-zinc-300" /> Active Devices & Sessions
               </h2>
@@ -401,7 +406,7 @@ const SecuritySettings = () => {
             <button
               onClick={handleRevokeOtherSessions}
               disabled={loadingSessions}
-              className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-zinc-200 transition-all cursor-pointer flex items-center gap-2"
+              className="btn-secondary text-xs cursor-pointer shrink-0"
             >
               {loadingSessions ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <LogOut className="w-3.5 h-3.5" />}
               Revoke Other Sessions
@@ -435,11 +440,11 @@ const SecuritySettings = () => {
                     </div>
                   </div>
                   {idx === 0 ? (
-                    <span className="px-2.5 py-1 rounded-none bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/30">
+                    <span className="editorial-tag editorial-tag-success">
                       CURRENT
                     </span>
                   ) : (
-                    <span className="px-2.5 py-1 rounded-none bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-400 text-[10px] font-bold">
+                    <span className="editorial-tag">
                       AUTHENTICATED
                     </span>
                   )}
@@ -452,7 +457,8 @@ const SecuritySettings = () => {
         {/* DPDP Act 2023 Data Principal Controls */}
         <div className="minimal-card rounded-none p-8 border-black/15 dark:border-white/15 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-4">
-            <div>
+            <div className="space-y-1">
+              <p className="editorial-eyebrow">05 / Statutory Compliance</p>
               <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5" /> DPDP Act 2023 (India) Privacy & Consent Controls
               </h2>
@@ -460,7 +466,7 @@ const SecuritySettings = () => {
                 Manage your statutory Data Principal rights, consent withdrawal, and processing summary requests under India's Digital Personal Data Protection Act, 2023.
               </p>
             </div>
-            <span className="px-3 py-1 rounded-none bg-zinc-100 dark:bg-white/5 border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-zinc-200 text-[10px] font-extrabold uppercase tracking-wider shrink-0">
+            <span className="editorial-tag shrink-0">
               DPDP Act Compliant
             </span>
           </div>
@@ -469,7 +475,7 @@ const SecuritySettings = () => {
             <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-black/10 dark:border-white/10 space-y-2">
               <h3 className="font-semibold text-[#0a0a0a] dark:text-white">Data Processing Consent</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-[11px]">Active for distribution, ingestion & royalty accounting.</p>
-              <span className="inline-block text-[10px] text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-none">
+              <span className="editorial-tag editorial-tag-success">
                 Consent Granted (Sec 5)
               </span>
             </div>
@@ -477,7 +483,7 @@ const SecuritySettings = () => {
             <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-black/10 dark:border-white/10 space-y-2">
               <h3 className="font-semibold text-[#0a0a0a] dark:text-white">Data Protection Officer (DPO)</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-[11px]">Grievance Officer Email: <code className="text-[#0a0a0a] dark:text-zinc-200 font-semibold">adventureof693@gmail.com</code></p>
-              <span className="inline-block text-[10px] text-zinc-700 dark:text-zinc-300 font-bold bg-zinc-100 dark:bg-white/5 border border-black/15 dark:border-white/15 px-2.5 py-0.5 rounded-none">
+              <span className="editorial-tag">
                 72h Grievance SLA (Sec 13)
               </span>
             </div>
@@ -486,21 +492,24 @@ const SecuritySettings = () => {
 
         {/* Danger Zone & Account Deletion */}
         <div className="minimal-card rounded-none p-8 border-red-500/30 space-y-6">
-          <h2 className="font-heading font-bold text-lg text-red-600 dark:text-red-400 flex items-center gap-2 border-b border-red-500/20 pb-4">
-            <Trash2 className="w-5 h-5" /> Account Actions & Erasure (DPDP Sec 12)
-          </h2>
+          <div className="space-y-1 border-b border-red-500/20 pb-4">
+            <p className="editorial-eyebrow">06 / Account Erasure</p>
+            <h2 className="font-heading font-bold text-lg text-red-600 dark:text-red-400 flex items-center gap-2">
+              <Trash2 className="w-5 h-5" /> Account Actions & Erasure (DPDP Sec 12)
+            </h2>
+          </div>
 
           <div className="flex flex-wrap gap-4 pt-2">
             <button
               onClick={handleLogout}
-              className="px-6 py-3 rounded-none border border-black/15 dark:border-white/15 bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-[#0a0a0a] dark:text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
+              className="btn-secondary text-xs cursor-pointer"
             >
               <LogOut className="w-4 h-4" /> Sign Out of All Devices
             </button>
 
             <button
               onClick={() => setShowDeleteModal(true)}
-              className="px-6 py-3 rounded-none border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-5 rounded-none border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               <Trash2 className="w-4 h-4" /> Request Data Erasure & Account Deletion
             </button>
@@ -547,14 +556,14 @@ const SecuritySettings = () => {
                 <button
                   type="button"
                   onClick={() => setShowDeleteModal(false)}
-                  className="px-4 py-2.5 rounded-none border border-black/15 dark:border-white/15 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#0a0a0a] dark:hover:text-white font-semibold"
+                  className="btn-secondary text-xs cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={deleteLoading}
-                  className="px-5 py-2.5 rounded-none bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center gap-2"
+                  className="min-h-[44px] px-5 rounded-none bg-red-600 hover:bg-red-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   {deleteLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                   Confirm Account Deletion

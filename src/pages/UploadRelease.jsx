@@ -245,7 +245,7 @@ const UploadRelease = () => {
         
         {/* Page Header */}
         <div className="space-y-3 border-b border-black/10 dark:border-white/10 pb-8 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Artist Distribution Portal</p>
+          <p className="editorial-eyebrow">01 / Artist Distribution Portal</p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             Create New Release
           </h1>
@@ -271,7 +271,7 @@ const UploadRelease = () => {
               <button
                 type="button"
                 onClick={() => setIsPaymentModalOpen(true)}
-                className="btn-primary px-6 py-3.5 rounded-none text-xs font-bold uppercase tracking-wider flex items-center gap-2 shrink-0 cursor-pointer"
+                className="btn-primary text-xs uppercase tracking-wider shrink-0 cursor-pointer"
               >
                 <span>Pay ₹{currentPrice} with Razorpay</span>
               </button>
@@ -306,13 +306,13 @@ const UploadRelease = () => {
             <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
               Your release "<span className="text-[#0a0a0a] dark:text-white font-semibold">{formData.title}</span>" has been stored in Cloud Firestore and submitted to the curation queue.
             </p>
-            <div className="flex justify-center gap-4 pt-2">
-              <Link to="/dashboard" className="btn-primary px-6 py-3 rounded-none text-xs font-semibold">
+            <div className="flex flex-wrap justify-center gap-4 pt-2">
+              <Link to="/dashboard" className="btn-primary text-xs">
                 Go to Dashboard
               </Link>
               <button 
                 onClick={() => { setSuccess(false); }}
-                className="btn-secondary px-6 py-3 rounded-none text-xs font-semibold"
+                className="btn-secondary text-xs cursor-pointer"
               >
                 Create Another Release
               </button>
@@ -323,9 +323,12 @@ const UploadRelease = () => {
             
             {/* Section 1: Basic Release Metadata */}
             <div className="minimal-card rounded-none p-8 space-y-6">
-              <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-                1. Release Metadata
-              </h3>
+              <div className="flex items-center gap-3 border-b border-black/10 dark:border-white/10 pb-3">
+                <span className="editorial-step-num text-xl">01</span>
+                <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">
+                  Release Metadata
+                </h3>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
@@ -425,9 +428,12 @@ const UploadRelease = () => {
 
             {/* Section 2: Rights & Identifiers */}
             <div className="minimal-card rounded-none p-8 space-y-6">
-              <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-                2. Copyright & Identifiers
-              </h3>
+              <div className="flex items-center gap-3 border-b border-black/10 dark:border-white/10 pb-3">
+                <span className="editorial-step-num text-xl">02</span>
+                <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">
+                  Copyright &amp; Identifiers
+                </h3>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
@@ -488,8 +494,8 @@ const UploadRelease = () => {
                     <Music className="w-4 h-4 text-[#0a0a0a] dark:text-white" /> Audio File *
                   </h3>
                   {!paymentVerified && (
-                    <span className="px-2.5 py-0.5 rounded-none bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-[10px] font-bold uppercase flex items-center gap-1">
-                      <Lock className="w-3 h-3" /> Locked
+                    <span className="editorial-tag editorial-tag-danger">
+                      <Lock className="w-3 h-3" strokeWidth={1.75} /> Locked
                     </span>
                   )}
                 </div>
@@ -499,7 +505,7 @@ const UploadRelease = () => {
                   <button
                     type="button"
                     onClick={() => setIsPaymentModalOpen(true)}
-                    className="w-full border-2 border-dashed border-red-500/30 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
+                    className="w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
                   >
                     <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
                     <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Click to Pay ₹{currentPrice} & Unlock</span>
@@ -554,8 +560,8 @@ const UploadRelease = () => {
                     <Image className="w-4 h-4 text-[#0a0a0a] dark:text-white" /> Cover Artwork *
                   </h3>
                   {!paymentVerified && (
-                    <span className="px-2.5 py-0.5 rounded-none bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-[10px] font-bold uppercase flex items-center gap-1">
-                      <Lock className="w-3 h-3" /> Locked
+                    <span className="editorial-tag editorial-tag-danger">
+                      <Lock className="w-3 h-3" strokeWidth={1.75} /> Locked
                     </span>
                   )}
                 </div>
@@ -565,7 +571,7 @@ const UploadRelease = () => {
                   <button
                     type="button"
                     onClick={() => setIsPaymentModalOpen(true)}
-                    className="w-full border-2 border-dashed border-red-500/30 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
+                    className="w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
                   >
                     <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
                     <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Click to Pay ₹{currentPrice} & Unlock</span>
@@ -636,7 +642,7 @@ const UploadRelease = () => {
               <button
                 type="submit"
                 disabled={uploading}
-                className="btn-primary px-10 py-4 rounded-none text-base font-semibold flex items-center gap-2 disabled:opacity-50"
+                className="btn-primary text-sm disabled:opacity-50"
               >
                 {uploading ? (
                   <>

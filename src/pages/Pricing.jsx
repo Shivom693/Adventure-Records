@@ -42,8 +42,8 @@ const Pricing = () => {
 
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 text-left sm:text-center space-y-3">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-          One-Time Payment Per Release
+        <p className="editorial-eyebrow">
+          01 / One-Time Payment Per Release
         </p>
         <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
           Distribution Pricing
@@ -65,12 +65,15 @@ const Pricing = () => {
 
       {/* Simple Pricing Breakdown Table */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="minimal-card p-8 sm:p-10 bg-white dark:bg-[#141414] border-2 border-black dark:border-white space-y-6">
+        <div className="minimal-card p-8 sm:p-10 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/15 dark:border-white/15 pb-4">
-            <h2 className="text-[#0a0a0a] dark:text-white font-extrabold text-lg sm:text-xl">
-              Simple Pricing. No Confusion.
-            </h2>
-            <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">
+            <div className="space-y-1">
+              <p className="editorial-eyebrow">02 / Pricing Summary</p>
+              <h2 className="text-[#0a0a0a] dark:text-white font-extrabold text-lg sm:text-xl">
+                Simple Pricing. No Confusion.
+              </h2>
+            </div>
+            <span className="editorial-tag">
               0% Royalty Commission
             </span>
           </div>
@@ -80,9 +83,10 @@ const Pricing = () => {
               <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹100</p>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 font-bold">Single Release</p>
             </div>
-            <div className="p-5 bg-zinc-100 dark:bg-[#1c1c1c] space-y-1">
+            <div className="p-5 bg-zinc-100 dark:bg-[#1c1c1c] space-y-2">
+              <span className="editorial-tag">Popular</span>
               <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹500</p>
-              <p className="text-xs text-[#0a0a0a] dark:text-white font-bold">EP Release · Popular</p>
+              <p className="text-xs text-[#0a0a0a] dark:text-white font-bold">EP Release</p>
             </div>
             <div className="p-5 bg-white dark:bg-[#141414] space-y-1">
               <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹1,000</p>
@@ -100,6 +104,7 @@ const Pricing = () => {
       <section className="border-t border-black/15 dark:border-white/15 py-20 bg-zinc-50 dark:bg-[#111111]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-left space-y-2">
+            <p className="editorial-eyebrow">03 / Questions</p>
             <h2 className="font-heading font-bold text-3xl text-[#0a0a0a] dark:text-white">
               Pricing FAQs
             </h2>

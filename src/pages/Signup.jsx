@@ -120,7 +120,7 @@ const Signup = () => {
   return (
     <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
-      <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 shadow-sm space-y-8 relative">
+      <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 space-y-8 relative">
 
         {/* Brand Logo & Header */}
         <div className="text-center space-y-4">
@@ -149,7 +149,7 @@ const Signup = () => {
             type="button"
             onClick={handleGoogleSignup}
             disabled={loading}
-            className="btn-secondary w-full py-3.5 rounded-none text-xs font-semibold flex items-center justify-center gap-3 cursor-pointer"
+            className="btn-secondary w-full text-xs cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-6.887 4.114-4.68 0-8.46-3.87-8.46-8.514 0-4.644 3.78-8.514 8.46-8.514 2.428 0 4.103.951 5.03 1.802l3.076-3.076C18.285.926 15.547 0 12.24 0 5.58 0 0 5.485 0 12.285S5.58 24.57 12.24 24.57c6.643 0 11.237-4.671 11.237-11.43 0-.759-.09-1.346-.225-1.855H12.24z" />
@@ -258,7 +258,7 @@ const Signup = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3.5 rounded-none text-sm font-semibold flex items-center justify-center gap-2"
+              className="btn-primary w-full text-sm"
             >
               {loading ? (
                 <>

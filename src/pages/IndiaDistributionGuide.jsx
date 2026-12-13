@@ -74,8 +74,8 @@ const IndiaDistributionGuide = () => {
 
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Adventure Records India
+          <p className="editorial-eyebrow">
+            01 / Adventure Records India
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             Music Distribution in India
@@ -112,9 +112,12 @@ const IndiaDistributionGuide = () => {
 
         {/* INR Pricing Detail */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            Simple INR Pricing for Indian Artists
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">02 / INR Pricing</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              Simple INR Pricing for Indian Artists
+            </h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-black/15 dark:bg-white/15 border border-black/15 dark:border-white/15">
             <div className="p-6 bg-white dark:bg-[#141414] space-y-2">
               <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Single Track</p>
@@ -136,7 +139,10 @@ const IndiaDistributionGuide = () => {
 
         {/* Internal Link Section */}
         <div className="minimal-card rounded-none p-8 space-y-4">
-          <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Related Resources</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">03 / Related Resources</p>
+            <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Related Resources</h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-medium">
             <Link to="/pricing" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <span>UPI Payment Pricing</span> <ArrowRight className="w-3.5 h-3.5" />
@@ -155,7 +161,10 @@ const IndiaDistributionGuide = () => {
 
         {/* FAQs */}
         <div className="space-y-4 pt-4 border-t border-black/15 dark:border-white/15">
-          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">04 / FAQ</p>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          </div>
           <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             {faqs.map((faq, idx) => (
               <div key={idx}>

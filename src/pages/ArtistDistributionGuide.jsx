@@ -74,8 +74,8 @@ const ArtistDistributionGuide = () => {
 
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Artist Guide
+          <p className="editorial-eyebrow">
+            01 / Artist Guide
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             Music Distribution for Independent Artists
@@ -112,9 +112,12 @@ const ArtistDistributionGuide = () => {
 
         {/* Content Section */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            Essential Steps for Artists Before Releasing Music
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">02 / Pre-Release Checklist</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              Essential Steps for Artists Before Releasing Music
+            </h2>
+          </div>
           <div className="space-y-4 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
             <p>
               Releasing music independently is more than just exporting an MP3. To maximize playlist consideration and listener engagement, independent artists should follow industry best practices:
@@ -150,7 +153,10 @@ const ArtistDistributionGuide = () => {
 
         {/* Internal Link Section */}
         <div className="minimal-card rounded-none p-8 space-y-4">
-          <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Explore Distribution Options</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">03 / Release Options</p>
+            <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Explore Distribution Options</h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium">
             <Link to="/single-distribution" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
@@ -178,7 +184,10 @@ const ArtistDistributionGuide = () => {
 
         {/* FAQs */}
         <div className="space-y-4 pt-4 border-t border-black/15 dark:border-white/15">
-          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">04 / FAQ</p>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          </div>
           <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             {faqs.map((faq, idx) => (
               <div key={idx}>

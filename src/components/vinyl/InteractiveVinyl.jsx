@@ -31,32 +31,32 @@ const InteractiveVinyl = () => {
     <div className="vinyl-container relative w-full max-w-xl mx-auto flex flex-col items-center select-none font-outfit">
 
       {/* PLAYER CONTAINER WITH WHITE BACKGROUND (LOCKED TO WHITE IN BOTH LIGHT AND DARK MODE) */}
-      <div className="vinyl-player-card relative w-full rounded-none bg-white text-[#0a0a0a] border border-black/20 shadow-sm overflow-hidden flex flex-col group">
+      <div className="vinyl-player-card relative w-full rounded-none bg-white text-[#0a0a0a] border border-black/20 overflow-hidden flex flex-col group">
         
         {/* TOP CONTROL BAR */}
-        <div className="p-3 sm:p-4 pb-0 z-20 flex items-center justify-between pointer-events-auto gap-2">
-          {/* Badge: Interactive 3D Vinyl */}
-          <div className="vinyl-badge-dark flex items-center px-3.5 py-1.5 rounded-none bg-[#0a0a0a] border border-black/20 text-white text-xs font-semibold">
-            <span className="text-white">Interactive 3D Vinyl</span>
-          </div>
+        <div className="p-3 sm:p-4 pb-0 z-20 flex flex-wrap items-center justify-between pointer-events-auto gap-2">
+          {/* Tag: Interactive 3D Vinyl */}
+          <span className="editorial-tag">
+            Interactive 3D Vinyl
+          </span>
 
           <div className="flex items-center gap-2">
-            {/* Active Theme Badge */}
-            <div className="vinyl-badge-dark hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-none bg-[#0a0a0a] border border-black/20 text-white text-xs font-semibold">
+            {/* Active Theme Tag */}
+            <span className="editorial-tag hidden sm:inline-flex">
               <span
-                className="w-2.5 h-2.5 rounded-none border border-white/40 transition-colors duration-300"
+                className="w-2.5 h-2.5 rounded-none border border-black/30 transition-colors duration-300"
                 style={{ backgroundColor: activeColor.hex }}
               />
-              <span className="text-zinc-200">{activeColor.name}</span>
-            </div>
+              <span>{activeColor.name}</span>
+            </span>
 
             {/* Button: Pause/Resume Spin */}
             <button
               type="button"
               onClick={() => setIsPaused(prev => !prev)}
-              className="vinyl-badge-dark flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-[#0a0a0a] hover:bg-black border border-black/20 text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="editorial-btn-solid flex items-center gap-2 rounded-none text-xs font-semibold transition-colors cursor-pointer"
             >
-              {isPaused ? <Play className="w-3.5 h-3.5 text-white" /> : <Pause className="w-3.5 h-3.5 text-white" />}
+              {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
               <span>{isPaused ? 'Resume Spin' : 'Pause Spin'}</span>
             </button>
           </div>
@@ -70,22 +70,22 @@ const InteractiveVinyl = () => {
 
         {/* BOTTOM CONTROL BAR */}
         <div className="p-3 sm:p-4 pt-0 z-20">
-          <div className="vinyl-badge-dark w-full flex flex-wrap items-center justify-between gap-2 text-[11px] text-white px-4 py-2.5 rounded-none bg-[#0a0a0a] border border-black/20">
-            <span className="flex items-center gap-2 text-white font-medium">
-              <Palette className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
-              <span className="text-white font-semibold">Tap vinyl to change color</span>
+          <div className="w-full flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#0a0a0a] px-4 py-2.5 rounded-none border border-black/20 bg-white">
+            <span className="flex items-center gap-2 text-[#0a0a0a] font-medium">
+              <Palette className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
+              <span className="font-semibold">Tap vinyl to change color</span>
               <span
-                className="inline-block w-2.5 h-2.5 rounded-none border border-white/40 ml-0.5 transition-colors duration-300"
+                className="inline-block w-2.5 h-2.5 rounded-none border border-black/30 ml-0.5 transition-colors duration-300"
                 style={{ backgroundColor: activeColor.hex }}
               />
-              <span className="text-zinc-300 font-normal">({activeColor.name})</span>
+              <span className="text-zinc-600 font-normal">({activeColor.name})</span>
             </span>
-            <span className="flex items-center gap-3 text-white/90 font-medium">
+            <span className="flex items-center gap-3 text-zinc-700 font-medium">
               <span className="flex items-center gap-1.5">
-                <MousePointer className="w-3.5 h-3.5 text-white shrink-0" /> Drag to Rotate
+                <MousePointer className="w-3.5 h-3.5 shrink-0" /> Drag to Rotate
               </span>
               <span className="hidden sm:flex items-center gap-1.5">
-                <Keyboard className="w-3.5 h-3.5 text-white shrink-0" /> Space to Pause
+                <Keyboard className="w-3.5 h-3.5 shrink-0" /> Space to Pause
               </span>
             </span>
           </div>

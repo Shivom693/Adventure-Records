@@ -74,8 +74,8 @@ const UpcGuide = () => {
 
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Technical Guide
+          <p className="editorial-eyebrow">
+            01 / Technical Guide
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             What is a UPC Barcode?
@@ -87,9 +87,12 @@ const UpcGuide = () => {
 
         {/* Comparison Table */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            ISRC vs. UPC: Key Differences
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">02 / ISRC vs. UPC</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              ISRC vs. UPC: Key Differences
+            </h2>
+          </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 border-collapse">
               <thead>
@@ -127,7 +130,10 @@ const UpcGuide = () => {
 
         {/* Links */}
         <div className="minimal-card rounded-none p-8 space-y-4">
-          <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Related Technical Guides</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">03 / Related Technical Guides</p>
+            <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Related Technical Guides</h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium">
             <Link to="/isrc" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
@@ -155,7 +161,10 @@ const UpcGuide = () => {
 
         {/* FAQs */}
         <div className="space-y-4 pt-4 border-t border-black/15 dark:border-white/15">
-          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">04 / FAQ</p>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          </div>
           <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             {faqs.map((faq, idx) => (
               <div key={idx}>

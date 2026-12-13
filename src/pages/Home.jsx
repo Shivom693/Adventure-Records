@@ -168,8 +168,8 @@ const Home = () => {
 
           {/* Left Content */}
           <div className="lg:col-span-7 space-y-7 text-left z-10">
-            <p className="text-xs uppercase tracking-[0.2em] font-bold text-zinc-600 dark:text-zinc-400">
-              Adventure Records / Music Distribution
+            <p className="editorial-eyebrow">
+              01 / Adventure Records — Music Distribution
             </p>
 
             <h1 className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[1.02] text-[#0a0a0a] dark:text-white">
@@ -183,13 +183,13 @@ const Home = () => {
             <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
               <Link
                 to="/signup"
-                className="btn-primary px-8 py-4 rounded-none text-sm sm:text-base font-semibold flex items-center gap-2"
+                className="btn-primary text-sm sm:text-base"
               >
                 Start Distributing <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/distribution"
-                className="btn-secondary px-8 py-4 rounded-none text-sm sm:text-base font-semibold"
+                className="btn-secondary text-sm sm:text-base"
               >
                 Explore Distribution
               </Link>
@@ -206,17 +206,16 @@ const Home = () => {
 
       {/* 2. TRUST BAR */}
       <section className="border-y border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-          <p className="text-xs uppercase tracking-[0.2em] font-bold text-zinc-600 dark:text-zinc-400 flex items-center gap-2.5 shrink-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-            Built for independent artists &amp; labels
-          </p>
-          <div className="flex flex-wrap items-center gap-2.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <p className="editorial-eyebrow flex items-center gap-2.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+              02 / Built for independent artists &amp; labels
+            </p>
+          </div>
+          <div className="platform-strip">
             {trustPlatforms.map((plat, idx) => (
-              <span
-                key={idx}
-                className="px-3.5 py-2 rounded-none bg-white dark:bg-[#171717] border border-black/15 dark:border-white/15 text-xs text-[#0a0a0a] dark:text-white font-semibold"
-              >
+              <span key={idx} className="platform-strip-item">
                 {plat}
               </span>
             ))}
@@ -228,8 +227,8 @@ const Home = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-3 text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-              01 / Platform Architecture
+            <p className="editorial-eyebrow">
+              03 / Platform Architecture
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
               Everything you need to release music.
@@ -268,23 +267,23 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black/15 dark:border-white/15 pb-8">
             <div className="space-y-2 text-left">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-                02 / Workflow
+              <p className="editorial-eyebrow">
+                04 / Workflow
               </p>
               <h2 className="font-heading font-bold text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white">
                 From upload to worldwide release.
               </h2>
             </div>
-            <Link to="/upload" className="btn-secondary px-6 py-3 rounded-none text-xs font-semibold w-fit">
+            <Link to="/upload" className="btn-secondary text-xs w-fit">
               Submit a Release
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((st, idx) => (
-              <div key={idx} className="space-y-3 border-l-2 border-black/20 dark:border-white/20 pl-5">
-                <span className="font-mono font-bold text-xs text-zinc-500 dark:text-zinc-400 block">
-                  STEP {st.step}
+              <div key={idx} className="space-y-3 border-l border-black/20 dark:border-white/20 pl-5">
+                <span className="editorial-step-num">
+                  {st.step}
                 </span>
                 <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">
                   {st.title}
@@ -305,12 +304,12 @@ const Home = () => {
           {/* Left Technical Panel */}
           <div className="lg:col-span-6 rounded-none bg-zinc-50 dark:bg-[#141414] border border-black/15 dark:border-white/15 p-8 sm:p-10 flex flex-col justify-center min-h-[340px]">
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span className="text-xs font-bold text-[#0a0a0a] dark:text-white uppercase tracking-wider">Audio Processing Pipeline</span>
                 </div>
-                <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">24-BIT WAV</span>
+                <span className="editorial-tag font-mono">24-BIT WAV</span>
               </div>
               <div className="h-24 flex items-center justify-between gap-1.5 border-y border-black/15 dark:border-white/15 py-4">
                 {[40, 70, 30, 85, 50, 95, 60, 45, 80, 100, 75, 55, 90, 65, 35, 80].map((h, i) => (
@@ -329,8 +328,8 @@ const Home = () => {
 
           {/* Right Content */}
           <div className="lg:col-span-6 space-y-6 text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-              03 / Infrastructure
+            <p className="editorial-eyebrow">
+              05 / Infrastructure
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
               Built around your music.
@@ -356,7 +355,7 @@ const Home = () => {
             </ul>
 
             <div className="pt-2">
-              <Link to="/distribution" className="btn-secondary px-8 py-3.5 rounded-none text-sm font-semibold inline-flex items-center gap-2">
+              <Link to="/distribution" className="btn-secondary text-sm">
                 Learn More <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -369,8 +368,8 @@ const Home = () => {
       <section className="border-t border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="max-w-3xl text-left space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-              04 / Artist Ownership
+            <p className="editorial-eyebrow">
+              06 / Artist Ownership
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white">
               Your catalog. Your identity. Your career.
@@ -410,8 +409,8 @@ const Home = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-              Simple Pricing · 100% Royalties
+            <p className="editorial-eyebrow">
+              07 / Simple Pricing — 100% Royalties
             </p>
             <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
               Simple distribution. Clear pricing.
@@ -429,8 +428,8 @@ const Home = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] p-8 sm:p-12">
           <div className="lg:col-span-6 space-y-3 text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-              Global Network
+            <p className="editorial-eyebrow">
+              08 / Global Network
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
               One release. A world of listeners.
@@ -442,7 +441,7 @@ const Home = () => {
 
           <div className="lg:col-span-6 flex flex-wrap gap-2.5">
             {['Streaming', 'Social Platforms', 'Download Stores', 'Content ID Fingerprinting', 'Digital Outlets', 'India DSPs'].map((cat, idx) => (
-              <span key={idx} className="px-4 py-2.5 rounded-none bg-white dark:bg-[#171717] border border-black/15 dark:border-white/15 text-xs font-semibold text-[#0a0a0a] dark:text-zinc-200">
+              <span key={idx} className="editorial-tag">
                 {cat}
               </span>
             ))}
@@ -455,14 +454,14 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 text-left">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-                Metadata Infrastructure
+              <p className="editorial-eyebrow">
+                09 / Metadata Infrastructure
               </p>
               <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
                 Professional metadata, handled properly.
               </h2>
             </div>
-            <Link to="/upc-isrc-rules" className="btn-secondary px-6 py-3 rounded-none text-xs font-semibold inline-flex items-center gap-2 w-fit">
+            <Link to="/upc-isrc-rules" className="btn-secondary text-xs w-fit">
               Learn About ISRC &amp; UPC <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -494,8 +493,8 @@ const Home = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-black/15 dark:border-white/15">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-3 text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-              Creator Feedback
+            <p className="editorial-eyebrow">
+              10 / Creator Feedback
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
               Made for independent music.
@@ -536,14 +535,14 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="text-left">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-                Knowledge Hub
+              <p className="editorial-eyebrow">
+                11 / Knowledge Hub
               </p>
               <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white mt-2">
                 Resources for independent artists.
               </h2>
             </div>
-            <Link to="/resources" className="btn-secondary px-6 py-3 rounded-none text-xs font-semibold w-fit">
+            <Link to="/resources" className="btn-secondary text-xs w-fit">
               View All Resources
             </Link>
           </div>
@@ -571,7 +570,7 @@ const Home = () => {
       {/* 13. FAQ SECTION */}
       <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="mb-12 space-y-2 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">FAQ</p>
+          <p className="editorial-eyebrow">12 / FAQ</p>
           <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
             Frequently Asked Questions
           </h2>
@@ -599,7 +598,7 @@ const Home = () => {
 
       {/* 14. FINAL CTA */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-28">
-        <div className="minimal-card p-10 sm:p-14 border-2 border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div className="minimal-card p-10 sm:p-14 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl text-left">
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
               Ready to release your next record?
@@ -609,10 +608,10 @@ const Home = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <Link to="/signup" className="btn-primary px-8 py-4 rounded-none text-sm font-semibold">
+            <Link to="/signup" className="btn-primary text-sm">
               Start Distributing
             </Link>
-            <Link to="/contact" className="btn-secondary px-8 py-4 rounded-none text-sm font-semibold">
+            <Link to="/contact" className="btn-secondary text-sm">
               Talk to Us
             </Link>
           </div>

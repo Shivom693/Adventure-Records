@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, HelpCircle, ArrowRight } from 'lucide-react';
+import { HelpCircle, ArrowRight } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const resourcesList = [
@@ -73,9 +73,9 @@ const Resources = () => {
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            <BookOpen className="w-3.5 h-3.5" /> Knowledge Center &amp; Guides
-          </div>
+          <p className="editorial-eyebrow">
+            01 / Knowledge Center &amp; Guides
+          </p>
           <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
             Creator Resources &amp; Guides
           </h1>
@@ -87,6 +87,9 @@ const Resources = () => {
 
       {/* Resources Cards Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="mb-8 text-left">
+          <p className="editorial-eyebrow">02 / Resource Library</p>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-black/15 dark:bg-white/15 border border-black/15 dark:border-white/15">
           {resourcesList.map((res, idx) => (
             <div
@@ -94,7 +97,7 @@ const Resources = () => {
               className="p-6 flex flex-col justify-between space-y-4 bg-white dark:bg-[#111111]"
             >
               <div className="space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                <span className="editorial-tag w-fit">
                   {res.badge}
                 </span>
                 <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">{res.title}</h3>
@@ -116,7 +119,7 @@ const Resources = () => {
 
       {/* Help Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div className="minimal-card rounded-none p-8 sm:p-10 border-2 border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="minimal-card rounded-none p-8 sm:p-10 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-4 text-left max-w-xl">
             <HelpCircle className="w-7 h-7 text-[#0a0a0a] dark:text-white shrink-0 mt-1" />
             <div className="space-y-1">
@@ -128,7 +131,7 @@ const Resources = () => {
           </div>
           <Link
             to="/contact"
-            className="btn-primary inline-flex items-center gap-2 px-8 py-3.5 rounded-none font-semibold text-sm shrink-0"
+            className="btn-primary text-sm shrink-0"
           >
             Contact Support Team
           </Link>

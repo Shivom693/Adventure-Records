@@ -136,7 +136,7 @@ const AdminLogin = () => {
     <div className="relative pt-20 flex items-center justify-center min-h-[calc(100vh-80px)] overflow-hidden bg-white dark:bg-[#0a0a0a]">
 
       <div className="w-full max-w-md px-4 py-8 z-10">
-        <div className="minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/20 shadow-sm relative">
+        <div className="minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/20 relative">
 
           <div className="text-center mb-8">
             <img
@@ -144,12 +144,10 @@ const AdminLogin = () => {
               alt="Adventure Records Logo"
               className="h-14 w-auto object-contain mx-auto mb-4"
             />
-            <div className="w-10 h-10 rounded-none bg-zinc-100 dark:bg-white/5 border border-black/15 dark:border-white/15 flex items-center justify-center mx-auto text-[#0a0a0a] dark:text-white mb-2">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
+            <ShieldCheck className="w-5 h-5 mx-auto text-[#0a0a0a] dark:text-white mb-2" />
             <h2 className="font-heading font-extrabold text-xl text-[#0a0a0a] dark:text-white">Owner Portal</h2>
-            <p className="text-zinc-500 dark:text-zinc-400 text-[10px] mt-1 tracking-widest uppercase font-bold">
-              Secure Admin Gate
+            <p className="editorial-eyebrow justify-center mt-1">
+              01 / Secure Admin Gate
             </p>
           </div>
 
@@ -184,7 +182,7 @@ const AdminLogin = () => {
                 Admin ID / Email
               </label>
               <div className="relative">
-                <Mail className="absolute left-4 top-3.5 w-4 h-4 text-zinc-500" />
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                 <input
                   type="email"
                   required
@@ -202,7 +200,7 @@ const AdminLogin = () => {
                 Security Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-4 top-3.5 w-4 h-4 text-zinc-500" />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                 <input
                   type={showPassword ? "text" : "password"}
                   required
@@ -214,7 +212,7 @@ const AdminLogin = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-3.5 text-zinc-500 hover:text-black dark:hover:text-white transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-black dark:hover:text-white transition-colors"
                   title={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -231,8 +229,9 @@ const AdminLogin = () => {
                 <button
                   type="button"
                   onClick={generateCaptcha}
-                  className="p-1 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                  className="editorial-icon-btn"
                   title="Reload CAPTCHA"
+                  aria-label="Reload CAPTCHA"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                 </button>
@@ -261,7 +260,7 @@ const AdminLogin = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-4 rounded-none font-bold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="btn-primary w-full text-sm tracking-wide cursor-pointer disabled:opacity-60"
             >
               {loading ? (
                 <>

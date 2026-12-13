@@ -74,8 +74,8 @@ const IsrcGuide = () => {
 
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Technical Guide
+          <p className="editorial-eyebrow">
+            01 / Technical Guide
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             What is an ISRC Code?
@@ -87,9 +87,12 @@ const IsrcGuide = () => {
 
         {/* Breakdown Card */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            Understanding ISRC Structure (12 Characters)
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">02 / Structure Breakdown</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              Understanding ISRC Structure (12 Characters)
+            </h2>
+          </div>
           <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
             An ISRC code uniquely identifies a specific audio recording (e.g., <code className="bg-zinc-100 dark:bg-white/10 border border-black/15 dark:border-white/15 px-2 py-1 rounded-none text-[#0a0a0a] dark:text-white font-mono text-xs">US-S1Z-24-00001</code>). It acts as a serial number for your recording.
           </p>
@@ -115,9 +118,12 @@ const IsrcGuide = () => {
 
         {/* Why ISRCs Matter */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            Why ISRC Codes Are Essential for Artists
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">03 / Why ISRC Matters</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              Why ISRC Codes Are Essential for Artists
+            </h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
             <div className="space-y-2">
               <h3 className="font-bold text-[#0a0a0a] dark:text-white flex items-center gap-2">
@@ -140,7 +146,10 @@ const IsrcGuide = () => {
 
         {/* Links */}
         <div className="minimal-card rounded-none p-8 space-y-4">
-          <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Related Technical Guides</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">04 / Related Technical Guides</p>
+            <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Related Technical Guides</h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium">
             <Link to="/upc" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
@@ -168,7 +177,10 @@ const IsrcGuide = () => {
 
         {/* FAQs */}
         <div className="space-y-4 pt-4 border-t border-black/15 dark:border-white/15">
-          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">05 / FAQ</p>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          </div>
           <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             {faqs.map((faq, idx) => (
               <div key={idx}>

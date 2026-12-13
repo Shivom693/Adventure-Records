@@ -90,14 +90,14 @@ const UpiPaymentModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 overflow-y-auto">
-      <div className="relative w-full max-w-lg bg-white dark:bg-[#111111] border border-black/20 dark:border-white/20 rounded-none p-6 sm:p-8 shadow-sm space-y-6 my-8 font-outfit text-zinc-900 dark:text-white">
+      <div className="relative w-full max-w-lg bg-white dark:bg-[#111111] border border-black/20 dark:border-white/20 rounded-none p-6 sm:p-8 space-y-6 my-8 font-outfit text-zinc-900 dark:text-white">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+          className="editorial-icon-btn absolute top-5 right-5"
           aria-label="Close modal"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         {paymentSuccess ? (
@@ -107,7 +107,7 @@ const UpiPaymentModal = ({
             </div>
 
             <div className="space-y-2">
-              <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+              <span className="editorial-tag editorial-tag-success">
                 Verified by Razorpay
               </span>
               <h3 className="font-heading font-black text-2xl sm:text-3xl text-zinc-900 dark:text-white tracking-tight">

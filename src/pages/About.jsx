@@ -62,8 +62,8 @@ const About = () => {
       {/* Hero Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            About Our Platform
+          <p className="editorial-eyebrow">
+            01 / About Our Platform
           </p>
           <h1 className="font-heading font-extrabold text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
             Built for Independent Music Creators &amp; Labels
@@ -78,6 +78,7 @@ const About = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="minimal-card rounded-none p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
+            <p className="editorial-eyebrow">02 / Mission</p>
             <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Our Mission</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
               Legacy distribution platforms take weeks to process releases, obscure earnings statements, and take recurring percentages of your income.
@@ -91,7 +92,7 @@ const About = () => {
               <div>
                 <Compass className="w-9 h-9 text-[#0a0a0a] dark:text-white mx-auto mb-3" />
                 <span className="font-heading font-bold text-sm text-[#0a0a0a] dark:text-white tracking-wider block">ADVENTURE RECORDS</span>
-                <span className="text-[10px] text-zinc-500 tracking-widest uppercase">ESTD. 2025</span>
+                <span className="editorial-tag mt-2">ESTD. 2025</span>
               </div>
             </div>
           </div>
@@ -100,14 +101,16 @@ const About = () => {
 
       {/* Three Pillars */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="mb-10 text-left">
+        <div className="mb-10 text-left space-y-2">
+          <p className="editorial-eyebrow">03 / Principles</p>
           <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Core Principles</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {pillars.map((p, idx) => (
             <div key={idx} className="minimal-card rounded-none p-8 space-y-4">
-              <div className="p-3 bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none w-fit">
-                {p.icon}
+              <div className="flex items-center justify-between gap-4">
+                <span>{p.icon}</span>
+                <span className="editorial-step-num text-xl">0{idx + 1}</span>
               </div>
               <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">{p.title}</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">{p.description}</p>
@@ -118,7 +121,8 @@ const About = () => {
 
       {/* Roadmap Timeline */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 mb-16">
-        <div className="mb-12 text-left">
+        <div className="mb-12 text-left space-y-2">
+          <p className="editorial-eyebrow">04 / Roadmap</p>
           <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Platform Timeline</h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm mt-1">Milestones across our distribution infrastructure</p>
         </div>
@@ -130,7 +134,7 @@ const About = () => {
               <div className="absolute left-[-5px] top-1.5 w-2.5 h-2.5 rounded-none bg-[#0a0a0a] dark:bg-white" />
 
               <div className="space-y-1.5">
-                <span className="font-mono font-bold text-xs text-zinc-600 dark:text-zinc-400 uppercase tracking-widest">
+                <span className="editorial-tag font-mono">
                   {m.year}
                 </span>
                 <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">

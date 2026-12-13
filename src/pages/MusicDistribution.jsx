@@ -78,8 +78,8 @@ const MusicDistribution = () => {
 
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            Official Service Guide
+          <p className="editorial-eyebrow">
+            01 / Official Service Guide
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
             Music Distribution for Independent Artists
@@ -116,27 +116,30 @@ const MusicDistribution = () => {
 
         {/* Workflow Section */}
         <div className="minimal-card rounded-none p-8 space-y-6">
-          <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white border-b border-black/10 dark:border-white/10 pb-3">
-            How Music Distribution Works
-          </h2>
+          <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <p className="editorial-eyebrow">02 / Workflow</p>
+            <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">
+              How Music Distribution Works
+            </h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-left">
             <div className="space-y-2 p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
-              <span className="w-7 h-7 rounded-none bg-black dark:bg-white text-white dark:text-black font-mono font-bold flex items-center justify-center text-xs">1</span>
+              <span className="editorial-step-num text-xl block">01</span>
               <h3 className="font-bold text-[#0a0a0a] dark:text-white text-sm">Prepare Master</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">High quality WAV file (16/24 bit) and 3000x3000px JPG artwork.</p>
             </div>
             <div className="space-y-2 p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
-              <span className="w-7 h-7 rounded-none bg-black dark:bg-white text-white dark:text-black font-mono font-bold flex items-center justify-center text-xs">2</span>
+              <span className="editorial-step-num text-xl block">02</span>
               <h3 className="font-bold text-[#0a0a0a] dark:text-white text-sm">Submit Metadata</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">Fill in track title, main artists, featured artists, genre &amp; release date.</p>
             </div>
             <div className="space-y-2 p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
-              <span className="w-7 h-7 rounded-none bg-black dark:bg-white text-white dark:text-black font-mono font-bold flex items-center justify-center text-xs">3</span>
+              <span className="editorial-step-num text-xl block">03</span>
               <h3 className="font-bold text-[#0a0a0a] dark:text-white text-sm">Pay One-Time Fee</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">Pay single, EP, or album fee via UPI or card checkout.</p>
             </div>
             <div className="space-y-2 p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
-              <span className="w-7 h-7 rounded-none bg-black dark:bg-white text-white dark:text-black font-mono font-bold flex items-center justify-center text-xs">4</span>
+              <span className="editorial-step-num text-xl block">04</span>
               <h3 className="font-bold text-[#0a0a0a] dark:text-white text-sm">Go Live Globally</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">Get official ISRC &amp; UPC codes as your release goes live across stores.</p>
             </div>
@@ -144,13 +147,13 @@ const MusicDistribution = () => {
         </div>
 
         {/* Pricing Banner */}
-        <div className="minimal-card rounded-none p-8 border-2 border-black dark:border-white bg-zinc-50 dark:bg-[#141414]">
+        <div className="minimal-card rounded-none p-8 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414]">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Transparent Release Pricing</h2>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm">Single ₹100 | EP ₹500 | Album ₹1,000 — Pay once, keep 100% royalties forever.</p>
             </div>
-            <Link to="/pricing" className="btn-primary shrink-0 px-6 py-3 rounded-none text-xs font-semibold">
+            <Link to="/pricing" className="btn-primary shrink-0 text-xs">
               View Detailed Pricing &rarr;
             </Link>
           </div>
@@ -177,7 +180,10 @@ const MusicDistribution = () => {
 
         {/* FAQs */}
         <div className="space-y-4 pt-4 border-t border-black/15 dark:border-white/15">
-          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">03 / FAQ</p>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Frequently Asked Questions</h2>
+          </div>
           <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             {faqs.map((faq, idx) => (
               <div key={idx}>

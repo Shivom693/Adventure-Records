@@ -59,7 +59,7 @@ const CookieConsentBanner = () => {
             className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[9999] w-[calc(100vw-2rem)] max-w-[440px]"
           >
             <div
-              className="cookie-mini-popup rounded-none p-4 sm:p-5 border shadow-sm font-sans"
+              className="cookie-mini-popup rounded-none p-4 sm:p-5 border font-sans"
               style={{
                 backgroundColor: '#ffffff',
                 color: '#0a0a0a',
@@ -100,8 +100,8 @@ const CookieConsentBanner = () => {
                 <button
                   type="button"
                   onClick={() => setShowBanner(false)}
-                  className="p-1 rounded-none transition-colors cursor-pointer"
-                  style={{ color: '#71717a', background: 'transparent', border: 'none' }}
+                  className="editorial-icon-btn shrink-0"
+                  style={{ color: '#0a0a0a', backgroundColor: 'transparent', borderColor: '#d4d4d8' }}
                   aria-label="Dismiss cookie notice"
                 >
                   <X className="w-4 h-4" />
@@ -117,16 +117,11 @@ const CookieConsentBanner = () => {
               </p>
 
               {/* Action buttons row */}
-              <div className="flex items-center gap-2 pt-1">
+              <div className="flex flex-wrap items-center gap-2 pt-1">
                 <button
                   type="button"
                   onClick={rejectAll}
-                  className="cookie-btn-secondary flex-1 py-2 px-2.5 rounded-none font-semibold text-[12px] sm:text-[12.5px] transition-colors cursor-pointer text-center whitespace-nowrap"
-                  style={{
-                    backgroundColor: '#ffffff',
-                    color: '#0a0a0a',
-                    border: '1px solid #d4d4d8',
-                  }}
+                  className="cookie-btn-secondary flex-1 rounded-none text-[12px] cursor-pointer text-center whitespace-nowrap"
                 >
                   Essential Only
                 </button>
@@ -134,12 +129,7 @@ const CookieConsentBanner = () => {
                 <button
                   type="button"
                   onClick={openCookieSettings}
-                  className="cookie-btn-secondary flex-1 py-2 px-2.5 rounded-none font-semibold text-[12px] sm:text-[12.5px] transition-colors cursor-pointer text-center whitespace-nowrap"
-                  style={{
-                    backgroundColor: '#ffffff',
-                    color: '#0a0a0a',
-                    border: '1px solid #d4d4d8',
-                  }}
+                  className="cookie-btn-secondary flex-1 rounded-none text-[12px] cursor-pointer text-center whitespace-nowrap"
                 >
                   Customize
                 </button>
@@ -147,12 +137,7 @@ const CookieConsentBanner = () => {
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="cookie-btn-primary flex-1 py-2 px-2.5 rounded-none font-bold text-[12px] sm:text-[12.5px] transition-colors cursor-pointer text-center whitespace-nowrap"
-                  style={{
-                    backgroundColor: '#0a0a0a',
-                    color: '#ffffff',
-                    border: '1px solid #0a0a0a',
-                  }}
+                  className="cookie-btn-primary flex-1 rounded-none text-[12px] cursor-pointer text-center whitespace-nowrap"
                 >
                   Accept All
                 </button>
@@ -176,11 +161,11 @@ const CookieConsentBanner = () => {
             onClick={() => setShowBanner(true)}
             title="Privacy & Cookie Preferences"
             aria-label="Open Privacy & Cookie Preferences"
-            className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[9990] p-2.5 rounded-none border shadow-sm transition-colors cursor-pointer flex items-center justify-center"
+            className="editorial-icon-btn fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[9990] cursor-pointer"
             style={{
               backgroundColor: '#ffffff',
               borderColor: '#d4d4d8',
-              color: '#52525b',
+              color: '#0a0a0a',
             }}
           >
             <svg
@@ -222,7 +207,7 @@ const CookieConsentBanner = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="cookie-mini-popup w-full max-w-xl max-h-[90vh] rounded-none p-6 sm:p-7 flex flex-col shadow-sm border overflow-hidden font-sans"
+              className="cookie-mini-popup w-full max-w-xl max-h-[90vh] rounded-none p-6 sm:p-7 flex flex-col border overflow-hidden font-sans"
               style={{
                 backgroundColor: '#ffffff',
                 color: '#0a0a0a',
@@ -236,10 +221,10 @@ const CookieConsentBanner = () => {
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className="p-2 rounded-none"
-                    style={{ backgroundColor: '#0a0a0a', color: '#ffffff' }}
+                    className="w-10 h-10 flex items-center justify-center rounded-none border shrink-0"
+                    style={{ backgroundColor: 'transparent', borderColor: '#d4d4d8', color: '#0a0a0a' }}
                   >
-                    <Settings className="w-5 h-5" />
+                    <Settings className="w-4 h-4" />
                   </div>
                   <div>
                     <h2
@@ -260,11 +245,11 @@ const CookieConsentBanner = () => {
                 <button
                   type="button"
                   onClick={closeCookieSettings}
-                  className="p-1.5 rounded-none transition-colors cursor-pointer"
-                  style={{ color: '#71717a', background: 'transparent', border: 'none' }}
+                  className="editorial-icon-btn shrink-0"
+                  style={{ color: '#0a0a0a', backgroundColor: 'transparent', borderColor: '#d4d4d8' }}
                   aria-label="Close settings"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
@@ -303,37 +288,22 @@ const CookieConsentBanner = () => {
                 <button
                   type="button"
                   onClick={rejectAll}
-                  className="cookie-btn-secondary w-full sm:w-auto px-4 py-2.5 rounded-none font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                  style={{
-                    backgroundColor: '#ffffff',
-                    color: '#0a0a0a',
-                    border: '1px solid #d4d4d8',
-                  }}
+                  className="cookie-btn-secondary w-full sm:w-auto rounded-none text-xs sm:text-sm cursor-pointer"
                 >
                   Reject All
                 </button>
-                <div className="flex items-center gap-2 w-full sm:w-auto">
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={handleSavePreferences}
-                    className="cookie-btn-secondary flex-1 sm:flex-none px-4 py-2.5 rounded-none font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                    style={{
-                      backgroundColor: '#ffffff',
-                      color: '#0a0a0a',
-                      border: '1px solid #d4d4d8',
-                    }}
+                    className="cookie-btn-secondary flex-1 sm:flex-none rounded-none text-xs sm:text-sm cursor-pointer"
                   >
                     Save Preferences
                   </button>
                   <button
                     type="button"
                     onClick={acceptAll}
-                    className="cookie-btn-primary flex-1 sm:flex-none px-5 py-2.5 rounded-none font-bold text-xs sm:text-sm transition-colors cursor-pointer"
-                    style={{
-                      backgroundColor: '#0a0a0a',
-                      color: '#ffffff',
-                      border: '1px solid #0a0a0a',
-                    }}
+                    className="cookie-btn-primary flex-1 sm:flex-none rounded-none text-xs sm:text-sm cursor-pointer"
                   >
                     Accept All
                   </button>
@@ -358,7 +328,7 @@ const SettingsCard = ({ title, desc, alwaysOn, checked, onChange }) => (
     }}
   >
     <div className="space-y-1">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span
           className="font-semibold text-sm"
           style={{ color: '#0a0a0a' }}
@@ -367,15 +337,15 @@ const SettingsCard = ({ title, desc, alwaysOn, checked, onChange }) => (
         </span>
         {alwaysOn ? (
           <span
-            className="px-2 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider flex items-center gap-1"
-            style={{ backgroundColor: '#0a0a0a', color: '#ffffff' }}
+            className="editorial-tag"
+            style={{ backgroundColor: 'transparent', borderColor: 'rgba(0,0,0,0.28)', color: '#0a0a0a' }}
           >
-            <Lock className="w-2.5 h-2.5" /> Required
+            <Lock className="w-3 h-3" /> Required
           </span>
         ) : (
           <span
-            className="px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider"
-            style={{ backgroundColor: '#e4e4e7', color: '#52525b' }}
+            className="editorial-tag"
+            style={{ backgroundColor: 'transparent', borderColor: 'rgba(0,0,0,0.22)', color: '#52525b' }}
           >
             Optional
           </span>

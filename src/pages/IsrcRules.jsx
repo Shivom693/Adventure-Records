@@ -81,8 +81,8 @@ const isrcSections = [
           A music video is considered a different recording from its associated sound recording.
         </p>
         <div className="flex flex-wrap gap-4 text-xs font-mono mb-2">
-          <span className="px-3 py-1.5 rounded-none bg-zinc-100 dark:bg-white/10 border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-white">Audio Recording → One ISRC</span>
-          <span className="px-3 py-1.5 rounded-none bg-zinc-100 dark:bg-white/10 border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-white">Music Video → Separate ISRC</span>
+          <span className="editorial-tag font-mono">Audio Recording &rarr; One ISRC</span>
+          <span className="editorial-tag font-mono">Music Video &rarr; Separate ISRC</span>
         </div>
         <p className="text-zinc-600 dark:text-zinc-400 text-xs">The audio ISRC should not simply be reused as the music-video ISRC.</p>
       </>
@@ -415,8 +415,9 @@ const IsrcRules = () => {
 
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-center space-y-4">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400 inline-flex items-center gap-2">
-          Identifier Guidelines</p>
+        <p className="editorial-eyebrow justify-center">
+          01 / Identifier Guidelines
+        </p>
         <h1 className="font-orbitron font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white">
           UPC / ISRC RULES
         </h1>
@@ -432,13 +433,13 @@ const IsrcRules = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <div className="minimal-card p-4 rounded-none border-black/15 dark:border-white/15 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 text-zinc-600 dark:text-zinc-400 absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-zinc-600 dark:text-zinc-400 absolute left-3.5 top-3.5" />
             <input
               type="text"
               placeholder="Search code rules (e.g. Remix, Video, Format)..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none pl-10 pr-4 py-2 text-xs text-[#0a0a0a] dark:text-white placeholder-gray-500 focus:outline-none focus:border-black dark:focus:border-white"
+              className="w-full pl-10 pr-4 text-xs placeholder-gray-500"
             />
           </div>
           <div className="text-xs text-zinc-600 dark:text-zinc-400">
@@ -461,10 +462,10 @@ const IsrcRules = () => {
                 <button
                   key={sec.id}
                   onClick={() => scrollToSection(sec.id)}
-                  className={`w-full text-left px-3 py-2 rounded-none transition-all duration-200 truncate ${
+                  className={`w-full text-left px-3 py-2 rounded-none transition-colors duration-150 truncate border-l-2 ${
                     activeSection === sec.id
-                      ? 'bg-black dark:bg-white text-white dark:text-black font-semibold'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'
+                      ? 'border-[#0a0a0a] dark:border-white bg-black/[0.04] dark:bg-white/[0.06] text-[#0a0a0a] dark:text-white font-semibold'
+                      : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'
                   }`}
                 >
                   {sec.title}
@@ -480,7 +481,7 @@ const IsrcRules = () => {
                 <p className="text-zinc-600 dark:text-zinc-400 text-sm">No rules section matches "{searchTerm}".</p>
                 <button
                   onClick={() => setSearchTerm('')}
-                  className="px-4 py-2 rounded-none bg-black hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black text-xs font-semibold"
+                  className="btn-primary text-xs"
                 >
                   Clear Search Filter
                 </button>
@@ -509,7 +510,7 @@ const IsrcRules = () => {
               </Link>
               <button
                 onClick={scrollToTop}
-                className="flex items-center gap-2 px-4 py-2 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black text-xs text-[#0a0a0a] dark:text-white transition-colors"
+                className="btn-secondary text-xs"
               >
                 <ArrowUp className="w-3.5 h-3.5" /> Back to Top
               </button>
