@@ -56,14 +56,14 @@ const CookieConsentBanner = () => {
             transition={{ duration: 0.2, ease: 'easeOut' }}
             role="dialog"
             aria-live="polite"
-            className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[9999] w-[calc(100vw-2rem)] max-w-[440px]"
+            className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[9990] w-[calc(100vw-2rem)] max-w-[440px]"
           >
             <div
               className="cookie-mini-popup rounded-none p-4 sm:p-5 border font-sans"
               style={{
-                backgroundColor: '#ffffff',
-                color: '#0a0a0a',
-                borderColor: '#d4d4d8',
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-primary)',
+                borderColor: 'var(--border-input)',
               }}
             >
               
@@ -78,19 +78,20 @@ const CookieConsentBanner = () => {
                   >
                     <path
                       d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"
-                      stroke="#52525b"
+                      stroke="currentColor"
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
                     <path
                       d="M12 3.2L5.4 5.6v5.49c0 4.2 2.8 8.1 6.6 9.2V3.2z"
-                      fill="#a1a1aa"
+                      fill="currentColor"
+                      opacity="0.35"
                     />
                   </svg>
                   <h3
                     className="font-semibold text-[14px] sm:text-[15px] tracking-tight m-0"
-                    style={{ color: '#0a0a0a' }}
+                    style={{ color: 'var(--text-primary)' }}
                   >
                     This website uses cookies
                   </h3>
@@ -101,7 +102,6 @@ const CookieConsentBanner = () => {
                   type="button"
                   onClick={() => setShowBanner(false)}
                   className="editorial-icon-btn shrink-0"
-                  style={{ color: '#0a0a0a', backgroundColor: 'transparent', borderColor: '#d4d4d8' }}
                   aria-label="Dismiss cookie notice"
                 >
                   <X className="w-4 h-4" />
@@ -111,7 +111,7 @@ const CookieConsentBanner = () => {
               {/* Body text */}
               <p
                 className="text-[12px] sm:text-[12.5px] leading-relaxed my-2.5 font-normal"
-                style={{ color: '#52525b' }}
+                style={{ color: 'var(--text-secondary)' }}
               >
                 We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services.
               </p>
@@ -162,11 +162,6 @@ const CookieConsentBanner = () => {
             title="Privacy & Cookie Preferences"
             aria-label="Open Privacy & Cookie Preferences"
             className="editorial-icon-btn fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[9990] cursor-pointer"
-            style={{
-              backgroundColor: '#ffffff',
-              borderColor: '#d4d4d8',
-              color: '#0a0a0a',
-            }}
           >
             <svg
               viewBox="0 0 24 24"
@@ -176,14 +171,15 @@ const CookieConsentBanner = () => {
             >
               <path
                 d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"
-                stroke="#52525b"
+                stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
                 d="M12 3.2L5.4 5.6v5.49c0 4.2 2.8 8.1 6.6 9.2V3.2z"
-                fill="#a1a1aa"
+                fill="currentColor"
+                opacity="0.35"
               />
             </svg>
           </motion.button>
@@ -209,20 +205,20 @@ const CookieConsentBanner = () => {
               transition={{ duration: 0.18, ease: 'easeOut' }}
               className="cookie-mini-popup w-full max-w-xl max-h-[90vh] rounded-none p-6 sm:p-7 flex flex-col border overflow-hidden font-sans"
               style={{
-                backgroundColor: '#ffffff',
-                color: '#0a0a0a',
-                borderColor: '#d4d4d8',
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-primary)',
+                borderColor: 'var(--border-input)',
               }}
             >
               {/* Modal Header */}
               <div
                 className="flex items-start justify-between pb-4 mb-4 border-b shrink-0"
-                style={{ borderColor: '#e4e4e7' }}
+                style={{ borderColor: 'var(--border-subtle)' }}
               >
                 <div className="flex items-center gap-3">
                   <div
                     className="w-10 h-10 flex items-center justify-center rounded-none border shrink-0"
-                    style={{ backgroundColor: 'transparent', borderColor: '#d4d4d8', color: '#0a0a0a' }}
+                    style={{ backgroundColor: 'transparent', borderColor: 'var(--border-input)', color: 'var(--text-primary)' }}
                   >
                     <Settings className="w-4 h-4" />
                   </div>
@@ -230,13 +226,13 @@ const CookieConsentBanner = () => {
                     <h2
                       id="cookie-settings-title"
                       className="font-bold text-lg m-0"
-                      style={{ color: '#0a0a0a' }}
+                      style={{ color: 'var(--text-primary)' }}
                     >
                       Cookie Preferences
                     </h2>
                     <p
                       className="text-xs m-0 mt-0.5"
-                      style={{ color: '#71717a' }}
+                      style={{ color: 'var(--text-secondary)' }}
                     >
                       Configure your cookie preferences. Essential cookies are required for system security.
                     </p>
@@ -246,7 +242,6 @@ const CookieConsentBanner = () => {
                   type="button"
                   onClick={closeCookieSettings}
                   className="editorial-icon-btn shrink-0"
-                  style={{ color: '#0a0a0a', backgroundColor: 'transparent', borderColor: '#d4d4d8' }}
                   aria-label="Close settings"
                 >
                   <X className="w-4 h-4" />
@@ -283,7 +278,7 @@ const CookieConsentBanner = () => {
               {/* Modal Footer */}
               <div
                 className="pt-4 mt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0"
-                style={{ borderColor: '#e4e4e7' }}
+                style={{ borderColor: 'var(--border-subtle)' }}
               >
                 <button
                   type="button"
@@ -323,29 +318,29 @@ const SettingsCard = ({ title, desc, alwaysOn, checked, onChange }) => (
   <div
     className="cookie-settings-card p-3.5 sm:p-4 rounded-none border flex items-center justify-between gap-4"
     style={{
-      backgroundColor: '#fafafa',
-      borderColor: '#e4e4e7',
+      backgroundColor: 'var(--bg-surface)',
+      borderColor: 'var(--border-subtle)',
     }}
   >
     <div className="space-y-1">
       <div className="flex flex-wrap items-center gap-2">
         <span
           className="font-semibold text-sm"
-          style={{ color: '#0a0a0a' }}
+          style={{ color: 'var(--text-primary)' }}
         >
           {title}
         </span>
         {alwaysOn ? (
           <span
             className="editorial-tag"
-            style={{ backgroundColor: 'transparent', borderColor: 'rgba(0,0,0,0.28)', color: '#0a0a0a' }}
+            style={{ backgroundColor: 'transparent', borderColor: 'var(--border-tag)', color: 'var(--text-primary)' }}
           >
             <Lock className="w-3 h-3" /> Required
           </span>
         ) : (
           <span
             className="editorial-tag"
-            style={{ backgroundColor: 'transparent', borderColor: 'rgba(0,0,0,0.22)', color: '#52525b' }}
+            style={{ backgroundColor: 'transparent', borderColor: 'var(--border-tag)', color: 'var(--text-secondary)' }}
           >
             Optional
           </span>
@@ -353,7 +348,7 @@ const SettingsCard = ({ title, desc, alwaysOn, checked, onChange }) => (
       </div>
       <p
         className="text-xs m-0 leading-relaxed"
-        style={{ color: '#71717a' }}
+        style={{ color: 'var(--text-muted)' }}
       >
         {desc}
       </p>
@@ -379,9 +374,9 @@ const ToggleSwitch = ({ checked, onChange }) => (
       className="sr-only peer"
     />
     <div
-      className="w-10 h-5 rounded-none transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-none after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"
+      className="w-10 h-5 rounded-none transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[var(--btn-primary-text)] after:rounded-none after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"
       style={{
-        backgroundColor: checked ? '#0a0a0a' : '#d4d4d8',
+        backgroundColor: checked ? 'var(--btn-primary-bg)' : 'var(--border-input)',
       }}
     />
   </label>

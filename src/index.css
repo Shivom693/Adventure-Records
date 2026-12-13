@@ -546,6 +546,23 @@ a.editorial-tag:hover {
   color: #0a0a0a !important;
   border-color: rgba(0, 0, 0, 0.26) !important;
 }
+.vinyl-player-card .vinyl-bottom-bar,
+.light .vinyl-player-card .vinyl-bottom-bar,
+.dark .vinyl-player-card .vinyl-bottom-bar {
+  background-color: #fafafa !important;
+  color: #0a0a0a !important;
+  border-color: rgba(0, 0, 0, 0.2) !important;
+}
+.vinyl-player-card .vinyl-bottom-bar *,
+.light .vinyl-player-card .vinyl-bottom-bar *,
+.dark .vinyl-player-card .vinyl-bottom-bar * {
+  color: #0a0a0a !important;
+}
+.vinyl-player-card .vinyl-bottom-bar .vinyl-muted,
+.light .vinyl-player-card .vinyl-bottom-bar .vinyl-muted,
+.dark .vinyl-player-card .vinyl-bottom-bar .vinyl-muted {
+  color: #52525b !important;
+}
 .vinyl-player-card .editorial-btn-solid,
 .light .vinyl-player-card .editorial-btn-solid,
 .dark .vinyl-player-card .editorial-btn-solid {
@@ -573,32 +590,35 @@ a.editorial-tag:hover {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   COMPACT PRIVACY POPUP (Protected Clean White Card)
+   COMPACT PRIVACY POPUP (Theme-Aware Editorial Tokens)
    ═══════════════════════════════════════════════════════════════ */
 .cookie-mini-popup,
 .light .cookie-mini-popup,
 .dark .cookie-mini-popup {
-  background-color: #ffffff !important;
-  color: #0a0a0a !important;
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-input) !important;
   border-radius: var(--radius) !important;
 }
 .cookie-mini-popup h2,
 .cookie-mini-popup h3,
 .light .cookie-mini-popup h2,
-.dark .cookie-mini-popup h2 {
-  color: #0a0a0a !important;
+.light .cookie-mini-popup h3,
+.dark .cookie-mini-popup h2,
+.dark .cookie-mini-popup h3 {
+  color: var(--text-primary) !important;
 }
 .cookie-mini-popup p,
 .light .cookie-mini-popup p,
 .dark .cookie-mini-popup p {
-  color: #52525b !important;
+  color: var(--text-secondary) !important;
 }
 .cookie-btn-secondary,
 .light .cookie-btn-secondary,
 .dark .cookie-btn-secondary {
   background-color: transparent !important;
-  color: #0a0a0a !important;
-  border: 1px solid rgba(0, 0, 0, 0.26) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-input) !important;
   border-radius: var(--radius) !important;
   min-height: 44px;
   padding: 0 16px;
@@ -606,18 +626,18 @@ a.editorial-tag:hover {
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 .cookie-btn-secondary:hover {
-  background-color: rgba(0, 0, 0, 0.05) !important;
-  border-color: #0a0a0a !important;
+  background-color: var(--btn-secondary-hover-bg) !important;
+  border-color: var(--btn-secondary-hover-border) !important;
 }
 .cookie-btn-secondary * {
-  color: #0a0a0a !important;
+  color: var(--text-primary) !important;
 }
 .cookie-btn-primary,
 .light .cookie-btn-primary,
 .dark .cookie-btn-primary {
-  background-color: #0a0a0a !important;
-  color: #ffffff !important;
-  border: 1px solid #0a0a0a !important;
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border: 1px solid var(--btn-primary-bg) !important;
   border-radius: var(--radius) !important;
   min-height: 44px;
   padding: 0 20px;
@@ -625,14 +645,14 @@ a.editorial-tag:hover {
   transition: background-color 150ms ease, color 150ms ease;
 }
 .cookie-btn-primary:hover {
-  background-color: #ffffff !important;
-  color: #0a0a0a !important;
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
 }
 .cookie-btn-primary * {
-  color: #ffffff !important;
+  color: var(--btn-primary-text) !important;
 }
 .cookie-btn-primary:hover * {
-  color: #0a0a0a !important;
+  color: var(--text-primary) !important;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -713,6 +733,12 @@ a.editorial-tag:hover {
 .light .bg-\[\#09090b\],
 .light .bg-\[\#141418\] {
   background-color: #ffffff !important;
+}
+
+/* Keep Featured Artist Roster cards intentionally dark in Light Mode for editorial contrast */
+.light .artist-card,
+.light .artist-card .bg-\[\#111111\] {
+  background-color: #111111 !important;
 }
 
 /* Light mode border contrast */

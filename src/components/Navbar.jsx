@@ -90,7 +90,7 @@ const Navbar = () => {
           <BrandLogo variant="navbar" />
 
           {/* CENTER: Desktop nav links */}
-          <div className="hidden md:flex items-center gap-6" role="menubar">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-6" role="menubar">
             {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
@@ -121,7 +121,7 @@ const Navbar = () => {
           </div>
 
           {/* RIGHT: Desktop actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <ThemeToggle />
             {user ? (
               <div className="flex items-center gap-2.5">
@@ -179,8 +179,8 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* MOBILE: Theme + Dashboard shortcut + Hamburger */}
-          <div className="md:hidden flex items-center gap-2">
+          {/* MOBILE & TABLET: Theme + Dashboard shortcut + Hamburger */}
+          <div className="lg:hidden flex items-center gap-2">
             <ThemeToggle />
             {user && (
               <Link
@@ -214,7 +214,7 @@ const Navbar = () => {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="fixed inset-0 z-40 md:hidden"
+              className="fixed inset-0 z-[9995] lg:hidden"
               style={{ background: 'rgba(0,0,0,0.5)' }}
               onClick={() => setIsOpen(false)}
               aria-hidden="true"
@@ -227,7 +227,7 @@ const Navbar = () => {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="fixed top-0 right-0 bottom-0 z-50 w-[80vw] max-w-[320px] md:hidden flex flex-col"
+              className="fixed top-0 right-0 bottom-0 z-[9996] w-[80vw] max-w-[320px] lg:hidden flex flex-col"
               style={{
                 background: 'var(--bg-nav)',
                 borderLeft: '1px solid var(--border-default)',

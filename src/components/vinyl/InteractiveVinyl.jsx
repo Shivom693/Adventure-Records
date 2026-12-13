@@ -70,17 +70,17 @@ const InteractiveVinyl = () => {
 
         {/* BOTTOM CONTROL BAR */}
         <div className="p-3 sm:p-4 pt-0 z-20">
-          <div className="w-full flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#0a0a0a] px-4 py-2.5 rounded-none border border-black/20 bg-white">
+          <div className="vinyl-bottom-bar w-full flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#0a0a0a] px-4 py-2.5 rounded-none border border-black/20">
             <span className="flex items-center gap-2 text-[#0a0a0a] font-medium">
-              <Palette className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
+              <Palette className="vinyl-muted w-3.5 h-3.5 shrink-0" />
               <span className="font-semibold">Tap vinyl to change color</span>
               <span
                 className="inline-block w-2.5 h-2.5 rounded-none border border-black/30 ml-0.5 transition-colors duration-300"
                 style={{ backgroundColor: activeColor.hex }}
               />
-              <span className="text-zinc-600 font-normal">({activeColor.name})</span>
+              <span className="vinyl-muted font-normal">({activeColor.name})</span>
             </span>
-            <span className="flex items-center gap-3 text-zinc-700 font-medium">
+            <span className="vinyl-muted flex items-center gap-3 font-medium">
               <span className="flex items-center gap-1.5">
                 <MousePointer className="w-3.5 h-3.5 shrink-0" /> Drag to Rotate
               </span>

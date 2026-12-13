@@ -72,7 +72,7 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
       </div>
 
       {/* 3-Column Square Card Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch max-w-6xl mx-auto">
         {PRICING_PLANS.map((plan) => (
           <div
             key={plan.name}
@@ -83,11 +83,11 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
             }`}
           >
             <div className="space-y-6">
-              <div className="flex items-center justify-between gap-2">
-                <span className="editorial-tag">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="editorial-tag shrink-0">
                   {plan.popular ? 'Popular' : plan.badge}
                 </span>
-                <span className="editorial-eyebrow">
+                <span className="editorial-eyebrow whitespace-nowrap shrink-0">
                   One-Time
                 </span>
               </div>
