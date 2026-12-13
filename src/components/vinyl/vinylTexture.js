@@ -4,14 +4,14 @@ import * as THREE from 'three';
  * Premium 8-Color Palette for Interactive 3D Vinyl Record
  */
 export const VINYL_COLORS = [
-  { id: 'black',   name: 'Classic Black', hex: '#050505', color: 0x050505, edgeColor: 0x0a0a0a },
-  { id: 'red',     name: 'Deep Red',      hex: '#7F1D1D', color: 0x7f1d1d, edgeColor: 0x4a0e0e },
-  { id: 'blue',    name: 'Royal Blue',    hex: '#1D4ED8', color: 0x1d4ed8, edgeColor: 0x12328b },
-  { id: 'emerald', name: 'Emerald Green', hex: '#047857', color: 0x047857, edgeColor: 0x024734 },
-  { id: 'graphite', name: 'Matte Graphite', hex: '#3F3F46', color: 0x3f3f46, edgeColor: 0x27272a },
-  { id: 'gold',    name: 'Gold',          hex: '#B8860B', color: 0xb8860b, edgeColor: 0x785707 },
-  { id: 'silver',  name: 'Silver',        hex: '#71717A', color: 0x71717a, edgeColor: 0x44444a },
-  { id: 'orange',  name: 'Orange',        hex: '#C2410C', color: 0xc2410c, edgeColor: 0x7c2908 }
+  { id: 'black',    name: 'Classic Black',  hex: '#050505', color: 0x050505, edgeColor: 0x0a0a0a, ringColor: 0xe5e5e5 },
+  { id: 'red',      name: 'Deep Red',       hex: '#7F1D1D', color: 0x7f1d1d, edgeColor: 0x4a0e0e, ringColor: 0xe5e5e5 },
+  { id: 'blue',     name: 'Royal Blue',     hex: '#1D4ED8', color: 0x1d4ed8, edgeColor: 0x12328b, ringColor: 0xe5e5e5 },
+  { id: 'emerald',  name: 'Emerald Green',  hex: '#047857', color: 0x047857, edgeColor: 0x024734, ringColor: 0xe5e5e5 },
+  { id: 'graphite', name: 'Matte Graphite', hex: '#3F3F46', color: 0x3f3f46, edgeColor: 0x27272a, ringColor: 0xe5e5e5 },
+  { id: 'gold',     name: 'Gold',           hex: '#B8860B', color: 0xb8860b, edgeColor: 0x785707, ringColor: 0x18181b },
+  { id: 'silver',   name: 'Silver',         hex: '#71717A', color: 0x71717a, edgeColor: 0x44444a, ringColor: 0x18181b },
+  { id: 'orange',   name: 'Orange',         hex: '#C2410C', color: 0xc2410c, edgeColor: 0x7c2908, ringColor: 0xe5e5e5 }
 ];
 
 /**
@@ -101,12 +101,10 @@ export function createVinylTextures() {
   // 1. Curved White Arch Text: "ADVENTURE RECORDS"
   const drawCurvedText = (text, radius, startAngle) => {
     ctx.save();
-    ctx.font = '900 76px "Outfit", "Inter", sans-serif';
+    ctx.font = '900 72px "Outfit", "Inter", sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = 'rgba(255, 255, 255, 0.6)';
-    ctx.shadowBlur = 15;
     
-    const anglePerChar = 0.115;
+    const anglePerChar = 0.112;
     const initialAngle = startAngle - (text.length * anglePerChar) / 2;
 
     for (let i = 0; i < text.length; i++) {
@@ -126,13 +124,9 @@ export function createVinylTextures() {
 
   // 2. MAIN CENTERED BOLD BRANDING: "ADVENTURE RECORDS"
   ctx.save();
-  ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
-  ctx.shadowBlur = 25;
-
   ctx.fillStyle = '#ffffff';
-  ctx.font = '900 115px "Outfit", "Inter", sans-serif';
+  ctx.font = '900 100px "Outfit", "Inter", sans-serif';
   ctx.fillText('ADVENTURE RECORDS', center, center + 85);
-
   ctx.restore();
 
   // Sub-tagline
@@ -174,7 +168,7 @@ export function createVinylTextures() {
   bCtx.fillStyle = '#808080';
   bCtx.fillRect(0, 0, size, size);
 
-  const minGrooveR = size * 0.28;
+  const minGrooveR = size * 0.175;
   const maxGrooveR = size * 0.495;
 
   for (let r = minGrooveR; r < maxGrooveR; r += 2.0) {

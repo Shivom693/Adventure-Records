@@ -15,8 +15,15 @@ const VinylScene = ({
   const colorIndexRef = useRef(0);
   const targetFaceColorRef = useRef(new THREE.Color(VINYL_COLORS[0].color));
   const targetEdgeColorRef = useRef(new THREE.Color(VINYL_COLORS[0].edgeColor));
+  const targetRingColorRef = useRef(new THREE.Color(VINYL_COLORS[0].ringColor || 0xe5e5e5));
   const currentFaceColorRef = useRef(new THREE.Color(VINYL_COLORS[0].color));
   const currentEdgeColorRef = useRef(new THREE.Color(VINYL_COLORS[0].edgeColor));
+  const currentRingColorRef = useRef(new THREE.Color(VINYL_COLORS[0].ringColor || 0xe5e5e5));
+
+  const isPausedRef = useRef(isPaused);
+  useEffect(() => {
+    isPausedRef.current = isPaused;
+  }, [isPaused]);
   
   // Dynamic glossy reflection shine pulse progress
   const shineProgressRef = useRef(0.0);
@@ -59,6 +66,7 @@ const VinylScene = ({
 
     targetFaceColorRef.current.setHex(VINYL_COLORS[nextIndex].color);
     targetEdgeColorRef.current.setHex(VINYL_COLORS[nextIndex].edgeColor);
+    targetRingColorRef.current.setHex(VINYL_COLORS[nextIndex].ringColor || 0xe5e5e5);
 
     // Trigger glossy reflection animation pulse
     shineProgressRef.current = 1.0;
@@ -93,11 +101,29 @@ const VinylScene = ({
     // 1. THREE.JS SCENE, CAMERA & RENDERER
     // ----------------------------------------------------
     const width = container.clientWidth || 500;
-    const height = container.clientHeight || 500;
+    const height = container.clientHeight || 420;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0, 7.5);
+
+    const fitCamera = (w, h) => {
+      const safeW = Math.max(w, 1);
+      const safeH = Math.max(h, 1);
+      const aspect = safeW / safeH;
+      camera.aspect = aspect;
+
+      const vFovRad = THREE.MathUtils.degToRad(camera.fov);
+      const tanHalfV = Math.tan(vFovRad / 2);
+      const tanHalfH = tanHalfV * aspect;
+
+      // Ensure full vinyl circle (radius ~2.43 + bobbing/bevel) fits cleanly on all viewports
+      const targetRadius = 2.85;
+      const zForHeight = targetRadius / tanHalfV;
+      const zForWidth = targetRadius / tanHalfH;
+      camera.position.set(0, 0, Math.max(zForHeight, zForWidth, 7.6));
+      camera.updateProjectionMatrix();
+    };
+    fitCamera(width, height);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -163,6 +189,16 @@ const VinylScene = ({
     const vinylGeometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
     vinylGeometry.center();
 
+    // Normalize disc UVs around (0.5, 0.5) so procedural bump & roughness grooves align concentrically
+    const vPos = vinylGeometry.attributes.position;
+    const vUv = vinylGeometry.attributes.uv;
+    for (let i = 0; i < vPos.count; i++) {
+      const x = vPos.getX(i);
+      const y = vPos.getY(i);
+      vUv.setXY(i, 0.5 + x / (outerRadius * 2), 0.5 + y / (outerRadius * 2));
+    }
+    vUv.needsUpdate = true;
+
     // Disc face material: Dynamic colored glossy surface with sound grooves
     const faceMaterial = new THREE.MeshStandardMaterial({
       color: currentFaceColorRef.current,
@@ -188,13 +224,27 @@ const VinylScene = ({
     // ----------------------------------------------------
     // 3B. CENTER PAPER LABEL OVERLAYS (FRONT & BACK)
     // ----------------------------------------------------
+    const labelOuterRadius = 0.78;
     const labelShape = new THREE.Shape();
-    labelShape.absarc(0, 0, 0.72, 0, Math.PI * 2, false);
+    labelShape.absarc(0, 0, labelOuterRadius, 0, Math.PI * 2, false);
     const labelHolePath = new THREE.Path();
     labelHolePath.absarc(0, 0, holeRadius, 0, Math.PI * 2, true);
     labelShape.holes.push(labelHolePath);
 
     const labelGeo = new THREE.ShapeGeometry(labelShape, 64);
+    const lPos = labelGeo.attributes.position;
+    const lUv = labelGeo.attributes.uv;
+    for (let i = 0; i < lPos.count; i++) {
+      const x = lPos.getX(i);
+      const y = lPos.getY(i);
+      lUv.setXY(
+        i,
+        0.5 + (x / labelOuterRadius) * 0.48,
+        0.5 + (y / labelOuterRadius) * 0.48
+      );
+    }
+    lUv.needsUpdate = true;
+
     const labelMaterial = new THREE.MeshStandardMaterial({
       map: labelTexture,
       transparent: true,
@@ -206,17 +256,73 @@ const VinylScene = ({
       polygonOffsetUnits: -1
     });
 
+    // ExtrudeGeometry depth (0.05) + front/back bevelThickness (0.02 each) = 0.09 -> faces at z = ±0.045
     const frontLabelMesh = new THREE.Mesh(labelGeo, labelMaterial);
-    frontLabelMesh.position.z = 0.026;
+    frontLabelMesh.position.z = 0.0462;
 
     const backLabelMesh = new THREE.Mesh(labelGeo, labelMaterial);
-    backLabelMesh.position.z = -0.026;
+    backLabelMesh.position.z = -0.0462;
     backLabelMesh.rotation.y = Math.PI;
+
+    // ----------------------------------------------------
+    // 3C. CONCENTRIC VINYL GROOVE RINGS (FRONT & BACK)
+    // ----------------------------------------------------
+    const ringDisposables = [];
+
+    const primaryRingMaterial = new THREE.MeshBasicMaterial({
+      color: currentRingColorRef.current,
+      transparent: true,
+      opacity: 0.58,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2
+    });
+
+    const fineGrooveMaterial = new THREE.MeshBasicMaterial({
+      color: currentRingColorRef.current,
+      transparent: true,
+      opacity: 0.16,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1.5,
+      polygonOffsetUnits: -1.5
+    });
+
+    // 2 primary concentric groove-gap rings (~88% near edge, ~47% near center label)
+    const primaryRingRatios = [0.88, 0.47];
+    const primaryHalfWidth = 0.008; // ~1.2-1.5px stroke width
+
+    // Subtle secondary micro-grooves across playable surface (optional surface texture realism)
+    const fineGrooveRatios = [0.375, 0.42, 0.525, 0.58, 0.635, 0.69, 0.745, 0.80, 0.935];
+    const fineHalfWidth = 0.0045;
+
+    const ringGroup = new THREE.Group();
+
+    const addConcentricPair = (ratio, halfWidth, material, zOffset) => {
+      const r = outerRadius * ratio;
+      const geo = new THREE.RingGeometry(r - halfWidth, r + halfWidth, 128);
+      ringDisposables.push(geo);
+
+      const frontRing = new THREE.Mesh(geo, material);
+      frontRing.position.z = zOffset;
+      ringGroup.add(frontRing);
+
+      const backRing = new THREE.Mesh(geo, material);
+      backRing.position.z = -zOffset;
+      ringGroup.add(backRing);
+    };
+
+    primaryRingRatios.forEach((ratio) => addConcentricPair(ratio, primaryHalfWidth, primaryRingMaterial, 0.0472));
+    fineGrooveRatios.forEach((ratio) => addConcentricPair(ratio, fineHalfWidth, fineGrooveMaterial, 0.0468));
 
     const vinylGroup = new THREE.Group();
     vinylGroup.add(vinylMesh);
     vinylGroup.add(frontLabelMesh);
     vinylGroup.add(backLabelMesh);
+    vinylGroup.add(ringGroup);
     scene.add(vinylGroup);
 
     sceneObjectsRef.current = {
@@ -255,7 +361,7 @@ const VinylScene = ({
     });
     const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
     shadowPlane.rotation.x = -Math.PI / 2;
-    shadowPlane.position.y = -2.8;
+    shadowPlane.position.y = -2.65;
     scene.add(shadowPlane);
 
     // Floating subtle dust particles
@@ -303,9 +409,12 @@ const VinylScene = ({
       const colorLerpSpeed = 10.0 * delta;
       currentFaceColorRef.current.lerp(targetFaceColorRef.current, colorLerpSpeed);
       currentEdgeColorRef.current.lerp(targetEdgeColorRef.current, colorLerpSpeed);
+      currentRingColorRef.current.lerp(targetRingColorRef.current, colorLerpSpeed);
 
       faceMaterial.color.copy(currentFaceColorRef.current);
       edgeMaterial.color.copy(currentEdgeColorRef.current);
+      primaryRingMaterial.color.copy(currentRingColorRef.current);
+      fineGrooveMaterial.color.copy(currentRingColorRef.current);
 
       // Glossy Reflection Shine Pulse during Transition
       if (shineProgressRef.current > 0) {
@@ -322,7 +431,7 @@ const VinylScene = ({
       }
 
       // Continuous Smooth Idle Spin
-      if (!p.isDragging && !isPaused) {
+      if (!p.isDragging && !isPausedRef.current) {
         p.targetRotY += delta * 0.55;
       }
 
@@ -370,23 +479,30 @@ const VinylScene = ({
       if (!container) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      if (w > 0 && h > 0) {
+        fitCamera(w, h);
+        renderer.setSize(w, h);
+      }
     };
 
+    const resizeObserver = new ResizeObserver(() => handleResize());
+    resizeObserver.observe(container);
     window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      resizeObserver.disconnect();
       observer.disconnect();
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
 
       vinylGeometry.dispose();
       labelGeo.dispose();
+      ringDisposables.forEach((geo) => geo.dispose());
       faceMaterial.dispose();
       edgeMaterial.dispose();
       labelMaterial.dispose();
+      primaryRingMaterial.dispose();
+      fineGrooveMaterial.dispose();
       labelTexture.dispose();
       bumpTexture.dispose();
       roughnessTexture.dispose();
@@ -401,7 +517,7 @@ const VinylScene = ({
       }
       renderer.dispose();
     };
-  }, [isPaused]);
+  }, []);
 
   // Raycaster instance for precise mesh tap detection
   const raycasterRef = useRef(new THREE.Raycaster());
@@ -604,7 +720,7 @@ const VinylScene = ({
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className="w-full h-[380px] sm:h-[480px] lg:h-[540px] relative cursor-grab active:cursor-grabbing select-none overflow-hidden touch-none"
+      className="w-full h-[340px] sm:h-[400px] lg:h-[420px] relative cursor-grab active:cursor-grabbing select-none overflow-hidden touch-none"
     />
   );
 };
