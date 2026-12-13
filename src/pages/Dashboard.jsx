@@ -288,11 +288,12 @@ const Dashboard = () => {
         
         {/* Header Title Bar */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-6">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
+          <div className="space-y-2">
+            <p className="editorial-eyebrow">01 / Artist Workspace</p>
+            <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="font-heading font-extrabold text-3xl text-[#0a0a0a] dark:text-white">{user?.artistName || 'Artist Catalog'}</h1>
               {user?.role === 'Admin' && (
-                <span className="px-2.5 py-0.5 rounded-none bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-[10px] font-bold uppercase tracking-wider">
+                <span className="editorial-tag editorial-tag-danger">
                   Platform Admin
                 </span>
               )}
@@ -306,7 +307,7 @@ const Dashboard = () => {
             {user?.role === 'Admin' && (
               <Link 
                 to="/admin" 
-                className="flex items-center gap-2 px-4 py-2.5 rounded-none border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold uppercase tracking-wider transition-colors"
+                className="btn-secondary border-red-500/40 text-red-600 dark:text-red-400 text-xs uppercase tracking-wider"
               >
                 <ShieldAlert className="w-4 h-4" />
                 Admin Panel
@@ -314,7 +315,7 @@ const Dashboard = () => {
             )}
             <Link
               to="/upload"
-              className="btn-primary px-6 py-3 rounded-none text-xs font-bold uppercase tracking-wider flex items-center gap-2"
+              className="btn-primary text-xs uppercase tracking-wider"
             >
               <Upload className="w-4 h-4" />
               Create Release
@@ -323,7 +324,9 @@ const Dashboard = () => {
         </div>
 
         {/* Real Stats Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="space-y-3">
+          <p className="editorial-eyebrow">02 / Catalog Telemetry</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
           {/* Total Releases */}
           <div className="minimal-card rounded-none p-6 space-y-2">
@@ -373,10 +376,11 @@ const Dashboard = () => {
             </button>
           </div>
 
+          </div>
         </div>
 
         {/* Dashboard Sub-nav tabs */}
-        <div className="flex border-b border-black/10 dark:border-white/10 pb-1 gap-6 overflow-x-auto">
+        <div className="editorial-tabs gap-6 overflow-x-auto">
           {[
             { id: 'analytics', label: 'Overview & Analytics' },
             { id: 'catalog', label: 'My Releases Catalog' },
@@ -387,14 +391,11 @@ const Dashboard = () => {
             <button
               key={sub.id}
               onClick={() => setActiveSubTab(sub.id)}
-              className={`pb-3 text-xs font-bold uppercase tracking-widest transition-colors relative whitespace-nowrap ${
-                activeSubTab === sub.id ? 'text-[#0a0a0a] dark:text-white' : 'text-zinc-500 hover:text-[#0a0a0a] dark:hover:text-zinc-300'
+              className={`editorial-tab whitespace-nowrap cursor-pointer ${
+                activeSubTab === sub.id ? 'editorial-tab-active' : ''
               }`}
             >
               {sub.label}
-              {activeSubTab === sub.id && (
-                <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#0a0a0a] dark:bg-white rounded-none" />
-              )}
             </button>
           ))}
         </div>
@@ -437,9 +438,9 @@ const Dashboard = () => {
         {/* VIEW 2: MY RELEASES CATALOG */}
         {activeSubTab === 'catalog' && (
           <div className="space-y-6 animate-fade-in">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-4">
               <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Submitted Releases ({releases.length})</h3>
-              <Link to="/upload" className="btn-secondary px-4 py-2 rounded-none text-xs font-semibold">
+              <Link to="/upload" className="btn-secondary text-xs shrink-0">
                 + New Release
               </Link>
             </div>
@@ -450,8 +451,8 @@ const Dashboard = () => {
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs max-w-md mx-auto leading-relaxed">
                   Create your first release and start your global music distribution journey with Adventure Records.
                 </p>
-                <div className="pt-2">
-                  <Link to="/upload" className="btn-primary px-6 py-3 rounded-none text-xs font-semibold">
+                <div className="pt-2 flex justify-center">
+                  <Link to="/upload" className="btn-primary text-xs">
                     Create Release
                   </Link>
                 </div>
@@ -475,7 +476,7 @@ const Dashboard = () => {
                         <div className="flex items-center flex-wrap gap-2 pt-1 text-[11px] text-zinc-500 font-mono">
                           <span>UPC: {rel.upc || 'Not assigned'}</span>
                           {(rel.audioDriveLink || rel.audioUrl || (rel.tracks && rel.tracks[0]?.audioUrl)) && (
-                            <span className="text-emerald-700 dark:text-emerald-400 font-sans text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded-none border border-emerald-500/30 font-bold">
+                            <span className="editorial-tag editorial-tag-success font-sans">
                               Drive Audio Attached
                             </span>
                           )}
@@ -485,21 +486,21 @@ const Dashboard = () => {
 
                     <div className="border-t border-black/10 dark:border-white/10 pt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="text-zinc-500 font-mono">Date: {rel.releaseDate || rel.createdAt?.split('T')[0]}</span>
-                      <div className="flex items-center gap-2">
-                        <span className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider ${
-                          rel.paymentStatus === 'paid' ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400' :
-                          rel.paymentStatus === 'pending_verification' ? 'bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400' :
-                          'bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400'
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`editorial-tag ${
+                          rel.paymentStatus === 'paid' ? 'editorial-tag-success' :
+                          rel.paymentStatus === 'pending_verification' ? 'editorial-tag-warning' :
+                          'editorial-tag-danger'
                         }`}>
                           {rel.paymentStatus === 'paid' ? 'Payment Verified' :
                            rel.paymentStatus === 'pending_verification' ? 'Payment Pending Verification' :
                            'Payment Locked'}
                         </span>
-                        <span className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider ${
-                          rel.status === 'approved' || rel.status === 'distributed' ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400' :
-                          rel.status === 'rejected' ? 'bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400' :
-                          rel.status === 'changes_required' ? 'bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400' :
-                          'bg-zinc-100 dark:bg-white/10 border border-black/15 dark:border-white/20 text-zinc-700 dark:text-zinc-300'
+                        <span className={`editorial-tag ${
+                          rel.status === 'approved' || rel.status === 'distributed' ? 'editorial-tag-success' :
+                          rel.status === 'rejected' ? 'editorial-tag-danger' :
+                          rel.status === 'changes_required' ? 'editorial-tag-warning' :
+                          ''
                         }`}>
                           {rel.status?.replace('_', ' ')}
                         </span>
@@ -527,9 +528,9 @@ const Dashboard = () => {
         {/* VIEW 3: PAYOUT HISTORY */}
         {activeSubTab === 'payouts' && (
           <div className="minimal-card rounded-none p-8 space-y-6 animate-fade-in">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-4">
               <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Payout History</h3>
-              <button onClick={() => setPayoutModal(true)} className="btn-primary px-4 py-2 rounded-none text-xs font-semibold">
+              <button onClick={() => setPayoutModal(true)} className="btn-primary text-xs shrink-0 cursor-pointer">
                 Request Payout
               </button>
             </div>
@@ -550,10 +551,10 @@ const Dashboard = () => {
                       <p className="font-bold text-[#0a0a0a] dark:text-white text-sm">₹{pay.amount.toLocaleString()}</p>
                       <p className="text-zinc-600 dark:text-zinc-400 text-[10px]">{pay.method || 'Bank Transfer'} • {pay.createdAt?.split('T')[0]}</p>
                     </div>
-                    <span className={`px-3 py-1 rounded-none text-[10px] font-bold uppercase tracking-wider ${
-                      pay.status === 'Paid' || pay.status === 'approved' ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30' :
-                      pay.status === 'Cancelled' || pay.status === 'rejected' ? 'bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30' :
-                      'bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30'
+                    <span className={`editorial-tag ${
+                      pay.status === 'Paid' || pay.status === 'approved' ? 'editorial-tag-success' :
+                      pay.status === 'Cancelled' || pay.status === 'rejected' ? 'editorial-tag-danger' :
+                      'editorial-tag-warning'
                     }`}>
                       {pay.status}
                     </span>
@@ -632,7 +633,7 @@ const Dashboard = () => {
                 <button
                   type="submit"
                   disabled={submittingTicket}
-                  className="btn-primary w-full py-3.5 rounded-none text-xs font-semibold flex items-center justify-center gap-2"
+                  className="btn-primary w-full text-xs cursor-pointer"
                 >
                   {submittingTicket ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   {submittingTicket ? 'Submitting Ticket...' : 'Submit Support Ticket'}
@@ -652,10 +653,10 @@ const Dashboard = () => {
                 <div className="space-y-4">
                   {tickets.map((tic, idx) => (
                     <div key={tic.ticketId || tic.id || idx} className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/10 space-y-2 text-xs">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-[#0a0a0a] dark:text-white">{tic.subject}</span>
-                        <span className={`px-2.5 py-0.5 rounded-none text-[9px] font-bold uppercase ${
-                          tic.status === 'Open' ? 'bg-zinc-200 dark:bg-white/10 text-[#0a0a0a] dark:text-zinc-200 border border-black/15 dark:border-white/20' : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                        <span className={`editorial-tag shrink-0 ${
+                          tic.status === 'Open' ? '' : 'editorial-tag-success'
                         }`}>
                           {tic.status}
                         </span>
@@ -799,7 +800,7 @@ const Dashboard = () => {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="btn-primary px-8 py-3.5 rounded-none text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2"
+                  className="btn-primary text-xs uppercase tracking-wider cursor-pointer"
                 >
                   {savingProfile ? <RefreshCw className="w-4 h-4 animate-spin" /> : <UserCheck className="w-4 h-4" />}
                   {savingProfile ? 'Saving Changes...' : 'Save Profile Updates'}
@@ -872,14 +873,14 @@ const Dashboard = () => {
                 <button
                   type="button"
                   onClick={() => setPayoutModal(false)}
-                  className="btn-secondary w-1/2 py-3 rounded-none text-xs font-semibold"
+                  className="btn-secondary w-1/2 text-xs cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingPayout}
-                  className="btn-primary w-1/2 py-3 rounded-none text-xs font-semibold"
+                  className="btn-primary w-1/2 text-xs cursor-pointer"
                 >
                   {submittingPayout ? 'Submitting...' : 'Confirm Request'}
                 </button>

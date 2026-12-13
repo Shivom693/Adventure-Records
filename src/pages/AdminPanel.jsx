@@ -332,7 +332,8 @@ const AdminPanel = () => {
         
         {/* Header Title */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-6">
-          <div>
+          <div className="space-y-1">
+            <p className="editorial-eyebrow">01 / Owner Control Center</p>
             <h1 className="font-heading font-extrabold text-3xl text-[#0a0a0a] dark:text-white flex items-center gap-3">
               <ShieldCheck className="w-8 h-8 text-red-600 dark:text-red-500" />
               Owner Portal
@@ -343,7 +344,7 @@ const AdminPanel = () => {
           </div>
           <button 
             onClick={loadAdminData}
-            className="px-4 py-2.5 rounded-none bg-zinc-100 dark:bg-white/5 border border-black/15 dark:border-white/15 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#0a0a0a] dark:hover:text-white flex items-center gap-2 cursor-pointer"
+            className="btn-secondary text-xs shrink-0 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Reload Real Data
@@ -364,7 +365,7 @@ const AdminPanel = () => {
         )}
 
         {/* Tab selection links */}
-        <div className="flex flex-wrap gap-4 border-b border-black/10 dark:border-white/10 pb-4">
+        <div className="editorial-tabs gap-6 overflow-x-auto">
           {[
             { id: 'payments', label: `Payment Gateway Audit (${payments.length})`, icon: <CreditCard className="w-4 h-4" /> },
             { id: 'releases', label: `Release Review Queue (${releases.length})`, icon: <ListMusic className="w-4 h-4" /> },
@@ -373,10 +374,8 @@ const AdminPanel = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-5 py-2.5 rounded-none text-xs font-semibold uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer ${
-                activeTab === tab.id 
-                  ? 'bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 font-bold' 
-                  : 'text-zinc-600 dark:text-zinc-400 hover:text-[#0a0a0a] dark:hover:text-white'
+              className={`editorial-tab inline-flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+                activeTab === tab.id ? 'editorial-tab-active' : ''
               }`}
             >
               {tab.icon}
@@ -418,22 +417,22 @@ const AdminPanel = () => {
                       <div className="space-y-3 flex-1">
                         <div className="flex flex-wrap items-center gap-2.5">
                           {isSuccess && (
-                            <span className="text-[10px] font-extrabold uppercase px-3 py-1 rounded-none bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/40 flex items-center gap-1.5">
-                              <Check className="w-3 h-3" /> SUCCESS (AUTO-VERIFIED)
+                            <span className="editorial-tag editorial-tag-success">
+                              <Check className="w-3 h-3" strokeWidth={1.75} /> SUCCESS (AUTO-VERIFIED)
                             </span>
                           )}
                           {isPending && (
-                            <span className="text-[10px] font-extrabold uppercase px-3 py-1 rounded-none bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/40 flex items-center gap-1.5">
-                              <Clock className="w-3 h-3" /> PENDING GATEWAY CONFIRMATION
+                            <span className="editorial-tag editorial-tag-warning">
+                              <Clock className="w-3 h-3" strokeWidth={1.75} /> PENDING GATEWAY CONFIRMATION
                             </span>
                           )}
                           {pay.isFraudFlagged || pay.userEmail === 'bhoomiadventure7@gmail.com' ? (
-                            <span className="text-[10px] font-extrabold uppercase px-3 py-1 rounded-none bg-red-500/20 text-red-700 dark:text-red-300 border border-red-500 flex items-center gap-1.5">
-                              <AlertCircle className="w-3.5 h-3.5 text-red-600 dark:text-red-400" /> FAKE PAYMENT (REJECTED BY OWNER)
+                            <span className="editorial-tag editorial-tag-danger">
+                              <AlertCircle className="w-3.5 h-3.5" strokeWidth={1.75} /> FAKE PAYMENT (REJECTED BY OWNER)
                             </span>
                           ) : isFailed ? (
-                            <span className="text-[10px] font-extrabold uppercase px-3 py-1 rounded-none bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/40 flex items-center gap-1.5">
-                              <AlertCircle className="w-3 h-3" /> FAILED / REJECTED
+                            <span className="editorial-tag editorial-tag-danger">
+                              <AlertCircle className="w-3 h-3" strokeWidth={1.75} /> FAILED / REJECTED
                             </span>
                           ) : null}
 
@@ -490,8 +489,8 @@ const AdminPanel = () => {
                       {/* Status Indicator */}
                       <div className="flex items-center gap-3 shrink-0">
                         {isSuccess ? (
-                          <div className="px-4 py-2 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 font-bold text-xs flex items-center gap-1.5">
-                            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                          <div className="editorial-tag editorial-tag-success">
+                            <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
                             <span>Release Unlocked</span>
                           </div>
                         ) : (
@@ -551,32 +550,32 @@ const AdminPanel = () => {
                         </div>
 
                         <div className="flex items-center flex-wrap gap-3 border-t border-black/10 dark:border-white/10 pt-3 md:border-none md:pt-0">
-                          <span className={`text-[10px] font-bold uppercase px-3 py-1 rounded-none ${
-                            rel.status === 'approved' || rel.status === 'distributed' ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30' :
-                            rel.status === 'rejected' ? 'bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30' :
-                            rel.status === 'changes_required' ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30' :
-                            'bg-zinc-200 dark:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/15 dark:border-white/20'
+                          <span className={`editorial-tag ${
+                            rel.status === 'approved' || rel.status === 'distributed' ? 'editorial-tag-success' :
+                            rel.status === 'rejected' ? 'editorial-tag-danger' :
+                            rel.status === 'changes_required' ? 'editorial-tag-warning' :
+                            ''
                           }`}>
                             {rel.status?.replace('_', ' ')}
                           </span>
 
                           <button
                             onClick={() => { setSelectedRelease(rel); setReviewAction('approved'); }}
-                            className="px-3.5 py-1.5 rounded-none bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase border border-emerald-500/30 transition-colors cursor-pointer"
+                            className="btn-secondary border-emerald-500/40 text-emerald-700 dark:text-emerald-400 text-xs uppercase cursor-pointer"
                           >
                             Approve
                           </button>
 
                           <button
                             onClick={() => { setSelectedRelease(rel); setReviewAction('changes_required'); }}
-                            className="px-3.5 py-1.5 rounded-none bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-[11px] font-bold uppercase border border-amber-500/30 transition-colors cursor-pointer"
+                            className="btn-secondary border-amber-500/40 text-amber-700 dark:text-amber-400 text-xs uppercase cursor-pointer"
                           >
                             Request Changes
                           </button>
 
                           <button
                             onClick={() => { setSelectedRelease(rel); setReviewAction('rejected'); }}
-                            className="px-3.5 py-1.5 rounded-none bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 text-[11px] font-bold uppercase border border-red-500/30 transition-colors cursor-pointer"
+                            className="btn-secondary border-red-500/40 text-red-600 dark:text-red-400 text-xs uppercase cursor-pointer"
                           >
                             Reject
                           </button>
@@ -603,11 +602,11 @@ const AdminPanel = () => {
                               Audio File (Master / Track):
                             </span>
                             {audioLink ? (
-                              <span className="text-[10px] px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-mono">
+                              <span className="editorial-tag editorial-tag-success font-mono">
                                 Drive Link Available
                               </span>
                             ) : (
-                              <span className="text-[10px] px-2 py-0.5 rounded-none bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 font-mono">
+                              <span className="editorial-tag editorial-tag-warning font-mono">
                                 Missing Link
                               </span>
                             )}
@@ -620,12 +619,12 @@ const AdminPanel = () => {
                                   {audioLink}
                                 </p>
                               </div>
-                              <div className="flex items-center gap-2 shrink-0">
+                              <div className="flex flex-wrap items-center gap-2 shrink-0">
                                 <a
                                   href={normalizeDriveUrl(audioLink)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="px-3.5 py-1.5 rounded-none bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-bold flex items-center gap-1.5 transition-colors"
+                                  className="btn-primary text-xs"
                                   title="Open audio file in Google Drive in a new tab"
                                 >
                                   <ExternalLink className="w-3.5 h-3.5" />
@@ -634,7 +633,7 @@ const AdminPanel = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleCopyLink(`audio_${rel.id || idx}`, audioLink)}
-                                  className="px-3 py-1.5 rounded-none bg-zinc-100 dark:bg-white/10 hover:bg-zinc-200 dark:hover:bg-white/20 text-[#0a0a0a] dark:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors border border-black/15 dark:border-white/15 cursor-pointer"
+                                  className="btn-secondary text-xs cursor-pointer"
                                   title="Copy audio Drive URL"
                                 >
                                   {copiedLinkMap[`audio_${rel.id || idx}`] ? (
@@ -667,7 +666,7 @@ const AdminPanel = () => {
                                 <ImageIcon className="w-3.5 h-3.5 text-[#0a0a0a] dark:text-zinc-300" />
                                 Cover Artwork Link:
                               </span>
-                              <span className="text-[10px] px-2 py-0.5 rounded-none bg-zinc-200 dark:bg-white/10 text-[#0a0a0a] dark:text-zinc-200 border border-black/15 dark:border-white/20 font-mono">
+                              <span className="editorial-tag font-mono">
                                 Artwork Ready
                               </span>
                             </div>
@@ -678,12 +677,12 @@ const AdminPanel = () => {
                                   {artworkLink}
                                 </p>
                               </div>
-                              <div className="flex items-center gap-2 shrink-0">
+                              <div className="flex flex-wrap items-center gap-2 shrink-0">
                                 <a
                                   href={normalizeDriveUrl(artworkLink)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="px-3 py-1.5 rounded-none bg-zinc-100 dark:bg-white/10 hover:bg-zinc-200 dark:hover:bg-white/20 text-[#0a0a0a] dark:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors border border-black/15 dark:border-white/15"
+                                  className="btn-secondary text-xs"
                                   title="Open cover artwork link in a new tab"
                                 >
                                   <ExternalLink className="w-3.5 h-3.5" />
@@ -692,7 +691,7 @@ const AdminPanel = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleCopyLink(`art_${rel.id || idx}`, artworkLink)}
-                                  className="px-3 py-1.5 rounded-none bg-zinc-100 dark:bg-white/10 hover:bg-zinc-200 dark:hover:bg-white/20 text-[#0a0a0a] dark:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors border border-black/15 dark:border-white/15 cursor-pointer"
+                                  className="btn-secondary text-xs cursor-pointer"
                                   title="Copy artwork URL"
                                 >
                                   {copiedLinkMap[`art_${rel.id || idx}`] ? (
@@ -736,7 +735,7 @@ const AdminPanel = () => {
                                           href={normalizeDriveUrl(trkAudio)}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="px-2.5 py-1 rounded-none bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 text-[11px] font-semibold flex items-center gap-1"
+                                          className="editorial-tag editorial-tag-success"
                                         >
                                           <ExternalLink className="w-3 h-3" />
                                           Open
@@ -744,12 +743,14 @@ const AdminPanel = () => {
                                         <button
                                           type="button"
                                           onClick={() => handleCopyLink(`trk_${rel.id || idx}_${tIdx}`, trkAudio)}
-                                          className="px-2.5 py-1 rounded-none bg-white dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                                          className="editorial-icon-btn cursor-pointer"
+                                          title="Copy track Drive link"
+                                          aria-label="Copy track Drive link"
                                         >
                                           {copiedLinkMap[`trk_${rel.id || idx}_${tIdx}`] ? (
-                                            <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                                            <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                                           ) : (
-                                            <Copy className="w-3 h-3" />
+                                            <Copy className="w-3.5 h-3.5" />
                                           )}
                                         </button>
                                       </div>
@@ -783,12 +784,12 @@ const AdminPanel = () => {
                   <div key={tic.ticketId || tic.id || idx} className="p-5 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/10 space-y-3">
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="font-mono text-amber-700 dark:text-amber-400 font-bold text-xs bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-none">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <span className="editorial-tag editorial-tag-warning font-mono">
                             {tic.ticketId || tic.id}
                           </span>
                           {tic.releaseId && (
-                            <span className="font-mono text-zinc-600 dark:text-zinc-400 text-[11px] bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 px-2 py-0.5 rounded-none">
+                            <span className="editorial-tag font-mono">
                               Release: {tic.releaseId}
                             </span>
                           )}
@@ -797,8 +798,8 @@ const AdminPanel = () => {
                         <p className="text-zinc-600 dark:text-zinc-400 text-xs">From: {tic.name} ({tic.email})</p>
                       </div>
                       <div className="text-right space-y-1">
-                        <span className={`inline-block px-3 py-1 rounded-none text-[10px] font-bold uppercase ${
-                          tic.status === 'Open' ? 'bg-zinc-200 dark:bg-white/10 text-[#0a0a0a] dark:text-zinc-200 border border-black/15 dark:border-white/20' : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                        <span className={`editorial-tag ${
+                          tic.status === 'Open' ? '' : 'editorial-tag-success'
                         }`}>
                           {tic.status}
                         </span>
@@ -829,7 +830,7 @@ const AdminPanel = () => {
                                 href={downloadHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white dark:bg-white/10 hover:bg-zinc-200 dark:hover:bg-white/20 border border-black/15 dark:border-white/20 text-[#0a0a0a] dark:text-white text-xs font-medium transition-colors"
+                                className="btn-secondary text-xs"
                               >
                                 <Paperclip className="w-3.5 h-3.5" />
                                 <span>{att.name || att.originalName || `Document ${aIdx + 1}`}</span>
@@ -911,14 +912,14 @@ const AdminPanel = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedPayment(null)}
-                  className="btn-secondary w-1/2 py-3 rounded-none text-xs font-semibold"
+                  className="btn-secondary w-1/2 text-xs cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingPaymentAction}
-                  className="btn-primary w-1/2 py-3 rounded-none text-xs font-semibold"
+                  className="btn-primary w-1/2 text-xs cursor-pointer"
                 >
                   {submittingPaymentAction ? 'Updating...' : 'Confirm'}
                 </button>
@@ -973,12 +974,12 @@ const AdminPanel = () => {
                         <p className="text-[10px] font-mono text-zinc-700 dark:text-zinc-300 break-all select-all hover:text-[#0a0a0a] dark:hover:text-white transition-colors" title={audioLink}>
                           {audioLink}
                         </p>
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                           <a
                             href={normalizeDriveUrl(audioLink)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 py-2 px-3 rounded-none bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors text-center"
+                            className="btn-primary flex-1 text-xs text-center"
                             title="Open Google Drive audio file in a new tab"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -987,7 +988,7 @@ const AdminPanel = () => {
                           <button
                             type="button"
                             onClick={() => handleCopyLink(`modal_audio_${selectedRelease.id || 'curr'}`, audioLink)}
-                            className="py-2 px-3 rounded-none bg-zinc-100 dark:bg-white/10 hover:bg-zinc-200 dark:hover:bg-white/20 text-[#0a0a0a] dark:text-white text-xs font-semibold flex items-center gap-1 border border-black/15 dark:border-white/15 cursor-pointer"
+                            className="btn-secondary text-xs cursor-pointer"
                             title="Copy audio Drive URL"
                           >
                             {copiedLinkMap[`modal_audio_${selectedRelease.id || 'curr'}`] ? (
@@ -1022,12 +1023,12 @@ const AdminPanel = () => {
                         <p className="text-[10px] font-mono text-zinc-700 dark:text-zinc-300 break-all select-all hover:text-[#0a0a0a] dark:hover:text-white transition-colors" title={artworkLink}>
                           {artworkLink}
                         </p>
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                           <a
                             href={normalizeDriveUrl(artworkLink)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 py-1.5 px-3 rounded-none bg-zinc-100 dark:bg-white/10 hover:bg-zinc-200 dark:hover:bg-white/20 text-[#0a0a0a] dark:text-white text-xs font-semibold flex items-center justify-center gap-1.5 border border-black/15 dark:border-white/15 transition-colors text-center"
+                            className="btn-secondary flex-1 text-xs text-center"
                             title="Open artwork file in a new tab"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -1036,7 +1037,7 @@ const AdminPanel = () => {
                           <button
                             type="button"
                             onClick={() => handleCopyLink(`modal_art_${selectedRelease.id || 'curr'}`, artworkLink)}
-                            className="py-1.5 px-3 rounded-none bg-zinc-100 dark:bg-white/10 hover:bg-zinc-200 dark:hover:bg-white/20 text-[#0a0a0a] dark:text-white text-xs font-semibold flex items-center gap-1 border border-black/15 dark:border-white/15 cursor-pointer"
+                            className="btn-secondary text-xs cursor-pointer"
                             title="Copy artwork URL"
                           >
                             {copiedLinkMap[`modal_art_${selectedRelease.id || 'curr'}`] ? (
@@ -1074,14 +1075,14 @@ const AdminPanel = () => {
                                     href={normalizeDriveUrl(trkAudio)}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold"
+                                    className="editorial-tag editorial-tag-success"
                                   >
                                     Open
                                   </a>
                                   <button
                                     type="button"
                                     onClick={() => handleCopyLink(`modal_trk_${tIdx}`, trkAudio)}
-                                    className="px-2 py-0.5 rounded-none bg-white dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 text-[10px] cursor-pointer"
+                                    className="editorial-tag cursor-pointer"
                                   >
                                     {copiedLinkMap[`modal_trk_${tIdx}`] ? 'Copied' : 'Copy'}
                                   </button>
@@ -1131,14 +1132,14 @@ const AdminPanel = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedRelease(null)}
-                  className="btn-secondary w-1/2 py-3 rounded-none text-xs font-semibold"
+                  className="btn-secondary w-1/2 text-xs cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingReview}
-                  className="btn-primary w-1/2 py-3 rounded-none text-xs font-semibold"
+                  className="btn-primary w-1/2 text-xs cursor-pointer"
                 >
                   {submittingReview ? 'Saving...' : 'Confirm Action'}
                 </button>
