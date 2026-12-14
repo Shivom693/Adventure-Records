@@ -153,7 +153,7 @@ const Home = () => {
   };
 
   return (
-    <div className="relative pt-8 overflow-x-hidden min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-white font-outfit">
+    <div className="relative pt-8 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-white font-outfit">
 
       <SeoHead
         title="Adventure Records – Official Music Distribution Platform"
@@ -205,7 +205,7 @@ const Home = () => {
       </section>
 
       {/* 2. TRUST BAR */}
-      <section className="border-y border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] py-8">
+      <section className="border-y border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025] py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <p className="editorial-eyebrow flex items-center gap-2.5">
@@ -263,7 +263,7 @@ const Home = () => {
       </section>
 
       {/* 4. HOW IT WORKS — Structured Numbered Columns */}
-      <section id="how-it-works" className="border-t border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] py-24">
+      <section id="how-it-works" className="border-t border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black/15 dark:border-white/15 pb-8">
             <div className="space-y-2 text-left">
@@ -365,7 +365,7 @@ const Home = () => {
       </section>
 
       {/* 6. ARTIST-FIRST SECTION */}
-      <section className="border-t border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] py-24">
+      <section className="border-t border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="max-w-3xl text-left space-y-3">
             <p className="editorial-eyebrow">
@@ -405,7 +405,7 @@ const Home = () => {
       {/* 7. PRICING SECTION */}
       <section
         id="pricing"
-        className="relative py-24 border-t border-b border-black/15 dark:border-white/15 bg-white dark:bg-[#0a0a0a]"
+        className="relative py-24 border-t border-b border-black/15 dark:border-white/15 bg-transparent"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
@@ -450,7 +450,7 @@ const Home = () => {
       </section>
 
       {/* 10. ISRC / UPC SECTION — Editorial Spec Rows */}
-      <section className="border-t border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] py-24">
+      <section className="border-t border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 text-left">
@@ -531,7 +531,7 @@ const Home = () => {
       </section>
 
       {/* 12. RESOURCES SECTION */}
-      <section className="border-t border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] py-24">
+      <section className="border-t border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="text-left">

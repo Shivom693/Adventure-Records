@@ -27,7 +27,7 @@ const labelFeatures = [
 
 const Labels = () => {
   return (
-    <div className="relative pt-12 pb-24 overflow-x-hidden min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-white font-outfit">
+    <div className="relative pt-12 pb-24 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-white font-outfit">
 
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
@@ -67,7 +67,7 @@ const Labels = () => {
       </section>
 
       {/* Roster & Enterprise Stats */}
-      <section className="border-y border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] py-14">
+      <section className="border-y border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025] py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="editorial-eyebrow mb-6">03 / Infrastructure Scale</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">

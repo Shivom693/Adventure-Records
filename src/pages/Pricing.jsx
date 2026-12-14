@@ -31,7 +31,7 @@ const Pricing = () => {
   ];
 
   return (
-    <div className="relative pt-12 pb-24 overflow-x-hidden min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-white font-outfit">
+    <div className="relative pt-12 pb-24 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-white font-outfit">
 
       <SeoHead
         title="Music Distribution Pricing | Single ₹100, EP ₹500, Album ₹1,000 | Adventure Records"
@@ -57,7 +57,7 @@ const Pricing = () => {
       </section>
 
       {/* Highlighted Pricing Cards Grid */}
-      <section className="py-10 mb-16 border-y border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111]">
+      <section className="py-10 mb-16 border-y border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <PricingCardsGrid ctaTarget="/upload" />
         </div>
@@ -101,7 +101,7 @@ const Pricing = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="border-t border-black/15 dark:border-white/15 py-20 bg-zinc-50 dark:bg-[#111111]">
+      <section className="border-t border-black/15 dark:border-white/15 py-20 bg-black/[0.025] dark:bg-white/[0.025]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-left space-y-2">
             <p className="editorial-eyebrow">03 / Questions</p>
