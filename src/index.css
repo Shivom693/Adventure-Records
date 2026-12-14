@@ -539,30 +539,6 @@ a.editorial-tag:hover {
 .dark .vinyl-player-card .vinyl-badge-dark * {
   color: #ffffff !important;
 }
-.vinyl-player-card .editorial-tag,
-.light .vinyl-player-card .editorial-tag,
-.dark .vinyl-player-card .editorial-tag {
-  background-color: transparent !important;
-  color: #0a0a0a !important;
-  border-color: rgba(0, 0, 0, 0.26) !important;
-}
-.vinyl-player-card .vinyl-bottom-bar,
-.light .vinyl-player-card .vinyl-bottom-bar,
-.dark .vinyl-player-card .vinyl-bottom-bar {
-  background-color: #fafafa !important;
-  color: #0a0a0a !important;
-  border-color: rgba(0, 0, 0, 0.2) !important;
-}
-.vinyl-player-card .vinyl-bottom-bar *,
-.light .vinyl-player-card .vinyl-bottom-bar *,
-.dark .vinyl-player-card .vinyl-bottom-bar * {
-  color: #0a0a0a !important;
-}
-.vinyl-player-card .vinyl-bottom-bar .vinyl-muted,
-.light .vinyl-player-card .vinyl-bottom-bar .vinyl-muted,
-.dark .vinyl-player-card .vinyl-bottom-bar .vinyl-muted {
-  color: #52525b !important;
-}
 .vinyl-player-card .editorial-btn-solid,
 .light .vinyl-player-card .editorial-btn-solid,
 .dark .vinyl-player-card .editorial-btn-solid {
