@@ -165,7 +165,7 @@ const Dashboard = () => {
     setSubmittingPayout(false);
 
     if (res.success) {
-      setPayoutSuccess(`Payout request of ₹${amount} submitted successfully! Status: Pending Approval.`);
+      setPayoutSuccess(`Payout request of ₹${amount} received. Status: Pending review.`);
       setPayoutAmount('');
       setAccountDetails('');
       loadDashboardData();
@@ -200,7 +200,7 @@ const Dashboard = () => {
     setSubmittingTicket(false);
 
     if (res.success) {
-      setTicketSuccess('Support ticket logged successfully! Email notification dispatched to adventureof693@gmail.com.');
+      setTicketSuccess('Support ticket sent. We notified adventureof693@gmail.com.');
       setTicketSubject('');
       setTicketMessage('');
       loadDashboardData();
@@ -248,7 +248,7 @@ const Dashboard = () => {
       setUser(updatedUser);
       window.dispatchEvent(new Event('auth-change'));
 
-      setProfileSuccess('Artist Profile saved to your account successfully!');
+      setProfileSuccess('Artist profile saved.');
       setTimeout(() => setProfileSuccess(''), 4000);
     } catch (err) {
       setProfileError(err?.message || 'Failed to save profile updates.');
@@ -325,7 +325,7 @@ const Dashboard = () => {
 
         {/* Real Stats Cards */}
         <div className="space-y-3">
-          <p className="editorial-eyebrow">02 / Catalog Telemetry</p>
+          <p className="editorial-eyebrow">02 / Catalog Overview</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
           {/* Total Releases */}
@@ -449,11 +449,11 @@ const Dashboard = () => {
               <div className="minimal-card rounded-none p-14 text-center space-y-4">
                 <h4 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">No releases yet</h4>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs max-w-md mx-auto leading-relaxed">
-                  Create your first release and start your global music distribution journey with Adventure Records.
+                  Upload your first track or album to send it to streaming stores.
                 </p>
                 <div className="pt-2 flex justify-center">
                   <Link to="/upload" className="btn-primary text-xs">
-                    Create Release
+                    Create release
                   </Link>
                 </div>
               </div>
@@ -647,7 +647,7 @@ const Dashboard = () => {
 
               {tickets.length === 0 ? (
                 <div className="p-8 text-center space-y-2 border border-dashed border-black/15 dark:border-white/15 rounded-none bg-zinc-50 dark:bg-white/[0.02]">
-                  <p className="text-zinc-600 dark:text-zinc-500 text-xs">You're all caught up! No active support tickets.</p>
+                  <p className="text-zinc-600 dark:text-zinc-500 text-xs">No open support tickets.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -709,7 +709,7 @@ const Dashboard = () => {
                     required
                     value={profileData.artistName}
                     onChange={(e) => setProfileData({ ...profileData, artistName: e.target.value })}
-                    placeholder="e.g. Alex Rivera"
+                    placeholder="Your stage or artist name"
                     className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                 </div>
@@ -721,7 +721,7 @@ const Dashboard = () => {
                     type="text"
                     value={profileData.fullName}
                     onChange={(e) => setProfileData({ ...profileData, fullName: e.target.value })}
-                    placeholder="e.g. Alexander Vance"
+                    placeholder="Your full legal name"
                     className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                 </div>

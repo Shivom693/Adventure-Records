@@ -9,23 +9,23 @@ import SeoHead from '../components/SeoHead';
 const faqs = [
   {
     question: "Is Adventure Records 100% free for music distribution?",
-    answer: "No. Adventure Records provides transparent, affordable one-time pricing per release (Single ₹100, EP ₹500, Album ₹1,000). Creating an account and exploring the platform is completely free, but submitting a release for store delivery requires a one-time distribution fee. Artists keep 100% of their streaming earnings."
+    answer: "No. Making an account is free, and each release costs a one-time fee (Single ₹100, EP ₹500, Album ₹1,000). You keep 100% of your streaming earnings."
   },
   {
-    question: "What does 'free music distribution' actually mean in the industry?",
-    answer: "In the music industry, 'free music distribution' usually refers to distributors that take no upfront fee but charge 15% to 30% commission on your lifetime earnings, or platforms offering limited free trial releases. Adventure Records charges a small, transparent one-time fee per release so you keep 100% of your earnings forever."
+    question: "What does 'free music distribution' usually mean?",
+    answer: "Most 'free' distributors skip the upfront fee but take 15% to 30% of your streaming royalties forever. We charge one small flat fee per release and take 0% commission."
   },
   {
-    question: "What should artists check before choosing a music distributor?",
-    answer: "Artists should verify: 1) Royalty commission rates (whether 0% or percentage split), 2) Recurring annual subscription fees, 3) ISRC and UPC code charges, 4) Takedowns policy and ownership retention, 5) Store distribution coverage."
+    question: "What should artists check before choosing a distributor?",
+    answer: "Check royalty commission percentage, annual renewal fees, ISRC and UPC costs, takedown policies, and store coverage."
   },
   {
-    question: "Are ISRC and UPC barcodes provided for releases?",
-    answer: "Yes, Adventure Records assigns official GS1-compliant UPC barcodes and ISRC codes for all your releases without additional hidden fees."
+    question: "Are ISRC and UPC barcodes included?",
+    answer: "Yes. Every release gets official UPC barcodes and ISRC track codes at no extra cost."
   },
   {
-    question: "How long does distribution delivery take?",
-    answer: "Once your payment is verified and metadata is approved by our curation desk, releases are delivered to major digital service providers within 24 to 48 hours."
+    question: "How long does delivery take?",
+    answer: "Once payment clears and credits pass review, releases go out to major platforms within 24 to 48 hours."
   }
 ];
 
@@ -74,8 +74,8 @@ const FreeMusicDistribution = () => {
     <div className="relative pt-12 pb-24 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
       <SeoHead
-        title="Free Music Distribution Guide for Independent Artists | Adventure Records"
-        description="Learn how free music distribution works, what artists should know about ISRC, UPC, metadata, royalties and release delivery, with practical guidance from Adventure Records."
+        title="Free Music Distribution Guide for Artists | Adventure Records"
+        description="Learn how one-time release fees compare to revenue-share music distribution, plus ISRC codes, UPC barcodes, audio specs, and royalty rules."
         canonicalUrl="https://adventurerecords.web.app/free-music-distribution"
         structuredData={[articleSchema, faqSchema]}
         breadcrumbs={breadcrumbs}
@@ -86,13 +86,13 @@ const FreeMusicDistribution = () => {
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
           <p className="editorial-eyebrow">
-            01 / Educational Resource &amp; Guide
+            01 / Release Guide
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Free Music Distribution Guide for Independent Artists
+            Free Music Distribution vs Flat-Fee Pricing
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
-            Everything you need to know about releasing music online: how distribution models work, ISRC &amp; UPC codes, audio requirements, royalties, and honest pricing.
+            How online music distribution works: pricing models, ISRC codes, audio format rules, and royalty splits.
           </p>
         </div>
 
@@ -100,10 +100,10 @@ const FreeMusicDistribution = () => {
         <div className="minimal-card rounded-none p-6 sm:p-8 bg-zinc-50 dark:bg-[#141414] border border-black dark:border-white space-y-3">
           <div className="flex items-center gap-2 font-bold text-base text-[#0a0a0a] dark:text-white">
             <AlertCircle className="w-5 h-5 shrink-0" />
-            <span>Honest Pricing &amp; Transparency at Adventure Records</span>
+            <span>How pricing works here</span>
           </div>
           <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-            Creating an account and exploring the Adventure Records platform is <strong>100% free</strong>. For music distribution, Adventure Records charges an affordable, transparent <strong>one-time fee per release</strong> (Single ₹100, EP ₹500, Album ₹1,000). In return, <strong>you keep 100% of your streaming earnings</strong> with zero monthly or annual recurring fees.
+            Signing up is free. Submitting a release costs one flat fee (Single ₹100, EP ₹500, Album ₹1,000). You keep <strong>100% of your streaming earnings</strong> with zero annual fees.
           </p>
         </div>
 

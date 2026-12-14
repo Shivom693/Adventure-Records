@@ -6,7 +6,7 @@ import SeoHead from '../components/SeoHead';
 const faqs = [
   {
     question: "Do I retain 100% of my music copyright with Adventure Records?",
-    answer: "Yes, absolutely! Adventure Records acts purely as your non-exclusive digital distribution service. You retain 100% legal ownership, copyright, master recording rights, and publishing rights."
+    answer: "Yes. Adventure Records acts solely as your non-exclusive distributor. You keep full legal ownership of your masters and songs."
   },
   {
     question: "What rights do I need before uploading a song?",

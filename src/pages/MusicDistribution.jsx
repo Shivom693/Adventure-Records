@@ -67,8 +67,8 @@ const MusicDistribution = () => {
     <div className="relative pt-12 pb-24 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
       <SeoHead
-        title="Music Distribution for Independent Artists | Adventure Records"
-        description="Distribute your music worldwide to Spotify, Apple Music, JioSaavn, Wynk & 150+ stores with Adventure Records. Keep 100% of your earnings."
+        title="Music Distribution to 150+ Stores | Adventure Records"
+        description="Send your music to Spotify, Apple Music, JioSaavn, Wynk, and 150+ digital stores. Pay once per release and keep 100% of royalties."
         canonicalUrl="https://adventurerecords.web.app/music-distribution"
         structuredData={[articleSchema, faqSchema]}
         breadcrumbs={breadcrumbs}
@@ -79,13 +79,13 @@ const MusicDistribution = () => {
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
           <p className="editorial-eyebrow">
-            01 / Official Service Guide
+            01 / Music Distribution
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Music Distribution for Independent Artists
+            Worldwide music distribution
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
-            Supporting independent musicians, producers, and record labels with worldwide release management, fast ingestion, and transparent pricing.
+            For solo artists, producers, and independent labels. One flat fee per release with fast store delivery.
           </p>
         </div>
 
@@ -150,11 +150,11 @@ const MusicDistribution = () => {
         <div className="minimal-card rounded-none p-8 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414]">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Transparent Release Pricing</h2>
-              <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm">Single ₹100 | EP ₹500 | Album ₹1,000 — Pay once, keep 100% royalties forever.</p>
+              <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">One-time release pricing</h2>
+              <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm">Single ₹100, EP ₹500, Album ₹1,000. Pay once and keep 100% of royalties.</p>
             </div>
             <Link to="/pricing" className="btn-primary shrink-0 text-xs">
-              View Detailed Pricing &rarr;
+              See pricing &rarr;
             </Link>
           </div>
         </div>

@@ -111,13 +111,13 @@ const UpiPaymentModal = ({
                 Verified by Razorpay
               </span>
               <h3 className="font-heading font-black text-2xl sm:text-3xl text-zinc-900 dark:text-white tracking-tight">
-                PAYMENT SUCCESSFUL
+                Payment verified
               </h3>
               <p className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-                Your payment has been verified successfully.
+                Your payment went through.
               </p>
               <p className="text-xs text-zinc-600 dark:text-zinc-300">
-                Your release upload is now unlocked.
+                Your release upload form is now open.
               </p>
             </div>
 
@@ -132,17 +132,17 @@ const UpiPaymentModal = ({
               </div>
               <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
                 <span>Payment Status:</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">SUCCESS</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold">Paid</span>
               </div>
               <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
                 <span>Release Upload:</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">UNLOCKED</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold">Ready</span>
               </div>
             </div>
 
             <p className="text-[11px] text-zinc-600 dark:text-zinc-400 flex items-center justify-center gap-1.5">
               <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600 dark:text-emerald-400" />
-              <span>Redirecting you to the release upload console...</span>
+              <span>Returning to the upload form...</span>
             </p>
           </div>
         ) : (
@@ -153,10 +153,10 @@ const UpiPaymentModal = ({
                 <span>Adventure Records · Razorpay Checkout</span>
               </div>
               <h2 className="font-heading font-black text-xl sm:text-2xl text-zinc-900 dark:text-white tracking-tight">
-                PAYMENT DETAILS
+                Payment details
               </h2>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-                Complete payment via Razorpay (Cards, UPI, NetBanking, Wallets). Your release unlocks immediately.
+                Pay via Razorpay using Cards, UPI, NetBanking, or Wallets. Upload fields open right after confirmation.
               </p>
             </div>
 
@@ -179,10 +179,10 @@ const UpiPaymentModal = ({
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Instant Verification &amp; Unlock</span>
+                  <span>Direct payment confirmation</span>
                 </div>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                  Pay securely using Cards, UPI (GPay/PhonePe/Paytm), Net Banking, or Wallets via Razorpay Standard Checkout.
+                  Pay using Cards, UPI (GPay, PhonePe, Paytm), NetBanking, or Wallets on Razorpay.
                 </p>
               </div>
 

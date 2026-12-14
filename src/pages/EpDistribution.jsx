@@ -18,7 +18,7 @@ const EpDistribution = () => {
     },
     {
       question: "Are individual ISRCs provided for each track in an EP?",
-      answer: "Yes! Every individual audio track in your EP gets its own unique ISRC code, and the entire EP gets a single UPC barcode."
+      answer: "Yes. Every track on your EP gets its own ISRC code, and the full EP gets a UPC barcode."
     },
     {
       question: "Are there annual subscription fees for EP releases?",
@@ -79,7 +79,7 @@ const EpDistribution = () => {
             EP Music Distribution
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
-            Distribute your 2 to 6 track Extended Play project worldwide for a simple one-time payment of ₹500.
+            Send a 2 to 6 track EP to Spotify, Apple Music, JioSaavn, and 150+ stores for ₹500.
           </p>
         </div>
 
@@ -87,16 +87,16 @@ const EpDistribution = () => {
         <div className="minimal-card rounded-none p-8 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2 text-left">
             <span className="editorial-tag">EP • 2–6 Tracks</span>
-            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">EP Distribution Plan</h2>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">EP Release</h2>
             <div className="font-heading font-black text-5xl text-[#0a0a0a] dark:text-white">
               ₹500 <span className="text-sm font-normal text-zinc-600 dark:text-zinc-400">/ one-time</span>
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm max-w-md">
-              Includes 2 to 6 tracks, 150+ global stores, individual ISRC codes per track, 1 release UPC, and 100% royalty payout.
+              Includes 2 to 6 tracks, 150+ stores, free ISRC per track, 1 UPC barcode, and 100% royalties.
             </p>
           </div>
           <Link to="/pricing" className="btn-primary text-sm shrink-0">
-            Distribute EP Now &rarr;
+            Release an EP &rarr;
           </Link>
         </div>
 

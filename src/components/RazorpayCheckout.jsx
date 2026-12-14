@@ -269,7 +269,7 @@ const RazorpayCheckout = ({
     return (
       <div className="flex items-center gap-2.5 p-4 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-sm font-semibold">
         <CheckCircle2 className="w-5 h-5 shrink-0" />
-        <span>Payment verified! Release is now unlocked.</span>
+        <span>Payment verified. Upload fields are ready.</span>
       </div>
     );
   }

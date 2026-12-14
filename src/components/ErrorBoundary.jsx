@@ -50,10 +50,10 @@ class ErrorBoundary extends React.Component {
 
             <div className="space-y-2">
               <h2 className="font-heading font-extrabold text-xl text-black dark:text-white">
-                Something went wrong
+                Page failed to load
               </h2>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-                The portal encountered a temporary rendering issue. This usually happens when a new version is published.
+                This usually happens right after a site update. Reload the page to fetch the latest version.
               </p>
               {this.state.error?.message && (
                 <div className="p-3 rounded-none bg-black/5 dark:bg-black/40 border border-black/10 dark:border-white/10 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 text-left overflow-x-auto max-h-24">

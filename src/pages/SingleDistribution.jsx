@@ -18,7 +18,7 @@ const SingleDistribution = () => {
     },
     {
       question: "Is an ISRC code provided for my Single?",
-      answer: "Yes! Adventure Records provides an official ISRC code for your single track at no extra charge."
+      answer: "Yes. Adventure Records assigns an official ISRC code for your single at no extra cost."
     },
     {
       question: "How long does a Single release take to go live?",
@@ -79,7 +79,7 @@ const SingleDistribution = () => {
             Single Music Distribution
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
-            Distribute your standalone single track worldwide for a simple one-time payment of ₹100.
+            Send a single song to Spotify, Apple Music, JioSaavn, and 150+ platforms for ₹100.
           </p>
         </div>
 
@@ -87,16 +87,16 @@ const SingleDistribution = () => {
         <div className="minimal-card rounded-none p-8 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2 text-left">
             <span className="editorial-tag">Single • 1 Track</span>
-            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Single Distribution Plan</h2>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Single Release</h2>
             <div className="font-heading font-black text-5xl text-[#0a0a0a] dark:text-white">
               ₹100 <span className="text-sm font-normal text-zinc-600 dark:text-zinc-400">/ one-time</span>
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm max-w-md">
-              Includes 1 track, 150+ global stores, official ISRC &amp; UPC barcodes, and 100% royalty payouts to your account.
+              Includes 1 track, 150+ stores, free ISRC &amp; UPC codes, and 100% of royalties.
             </p>
           </div>
           <Link to="/pricing" className="btn-primary text-sm shrink-0">
-            Distribute Single Now &rarr;
+            Release a Single &rarr;
           </Link>
         </div>
 

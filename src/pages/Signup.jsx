@@ -129,10 +129,10 @@ const Signup = () => {
           </div>
 
           <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Create an Account
+            Create an account
           </h1>
           <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Join Adventure Records to distribute your music worldwide.
+            Set up your artist account to upload songs and track royalties.
           </p>
         </div>
 
@@ -175,7 +175,7 @@ const Signup = () => {
                 id="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                placeholder="John Doe"
+                placeholder="Your full name"
                 className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3.5 pl-11 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
               />
               <User className="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
@@ -262,10 +262,10 @@ const Signup = () => {
             >
               {loading ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin" /> Registering...
+                  <RefreshCw className="w-4 h-4 animate-spin" /> Creating account...
                 </>
               ) : (
-                'Create Account'
+                'Create account'
               )}
             </button>
           </div>
@@ -276,7 +276,7 @@ const Signup = () => {
         <div className="text-center pt-2 text-xs text-zinc-600 dark:text-zinc-400">
           Already have an account?{' '}
           <Link to="/login" className="text-[#0a0a0a] dark:text-white font-semibold underline">
-            Sign In
+            Log in
           </Link>
         </div>
 

@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     question: "Can I bring my own existing ISRC codes?",
-    answer: "Yes! If you already have official ISRC codes assigned to your tracks, you can enter them during the release submission process to preserve stream counts."
+    answer: "Yes. Enter existing official ISRC codes during upload to preserve stream counts on transfers."
   }
 ];
 

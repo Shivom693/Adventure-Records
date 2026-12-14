@@ -287,9 +287,9 @@ const AdminPanel = () => {
     setSubmittingPaymentAction(false);
 
     if (res.success) {
-      setSuccess(`Payment UTR ${selectedPayment.utr} marked as ${paymentAction.toUpperCase()}! ${
+      setSuccess(`Payment UTR ${selectedPayment.utr} marked as ${paymentAction.toUpperCase()}. ${
         paymentAction === 'verified' 
-          ? (selectedPayment.paymentType === 'release' ? 'Release upload unlocked!' : 'Subscription activated!')
+          ? (selectedPayment.paymentType === 'release' ? 'Release upload enabled.' : 'Subscription active.')
           : 'User notified of rejection.'
       }`);
       setSelectedPayment(null);
@@ -491,7 +491,7 @@ const AdminPanel = () => {
                         {isSuccess ? (
                           <div className="editorial-tag editorial-tag-success">
                             <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
-                            <span>Release Unlocked</span>
+                            <span>Upload Ready</span>
                           </div>
                         ) : (
                           <span className="text-xs text-zinc-500 font-mono">
@@ -639,7 +639,7 @@ const AdminPanel = () => {
                                   {copiedLinkMap[`audio_${rel.id || idx}`] ? (
                                     <>
                                       <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                                      <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
+                                      <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
                                     </>
                                   ) : (
                                     <>
@@ -697,7 +697,7 @@ const AdminPanel = () => {
                                   {copiedLinkMap[`art_${rel.id || idx}`] ? (
                                     <>
                                       <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                                      <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
+                                      <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
                                     </>
                                   ) : (
                                     <>
@@ -889,7 +889,7 @@ const AdminPanel = () => {
                   onChange={(e) => setPaymentAction(e.target.value)}
                   className="w-full bg-zinc-50 dark:bg-[#1a1a1a] border border-black/15 dark:border-white/15 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white"
                 >
-                  <option value="verified">Verify Payment & Unlock Features</option>
+                  <option value="verified">Verify Payment & Enable Upload</option>
                   <option value="rejected">Reject Payment Submission</option>
                 </select>
               </div>
@@ -994,7 +994,7 @@ const AdminPanel = () => {
                             {copiedLinkMap[`modal_audio_${selectedRelease.id || 'curr'}`] ? (
                               <>
                                 <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                                <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
+                                <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
                               </>
                             ) : (
                               <>
@@ -1043,7 +1043,7 @@ const AdminPanel = () => {
                             {copiedLinkMap[`modal_art_${selectedRelease.id || 'curr'}`] ? (
                               <>
                                 <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                                <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
+                                <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
                               </>
                             ) : (
                               <>

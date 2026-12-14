@@ -106,10 +106,10 @@ const Login = () => {
           </div>
 
           <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Welcome back.
+            Log in
           </h1>
           <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Sign in to manage your music, releases and royalties.
+            Access your tracks, stats, and royalty payouts.
           </p>
         </div>
 
@@ -193,11 +193,11 @@ const Login = () => {
             >
               {loading ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin" /> Authenticating...
+                  <RefreshCw className="w-4 h-4 animate-spin" /> Signing in...
                 </>
               ) : (
                 <>
-                  <LogIn className="w-4 h-4" /> Sign In
+                  <LogIn className="w-4 h-4" /> Log in
                 </>
               )}
             </button>

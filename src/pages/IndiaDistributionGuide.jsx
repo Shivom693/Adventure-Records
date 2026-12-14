@@ -10,7 +10,7 @@ const faqs = [
   },
   {
     question: "Can I pay for distribution using Indian UPI?",
-    answer: "Yes! Adventure Records supports UPI (GPay, PhonePe, Paytm, BHIM), Cards, NetBanking, and Wallets securely through Razorpay Checkout. Rates are in INR (Single ₹100, EP ₹500, Album ₹1,000)."
+    answer: "Yes. Pay in INR via GPay, PhonePe, Paytm, BHIM UPI, cards, or net banking through Razorpay (Single ₹100, EP ₹500, Album ₹1,000)."
   },
   {
     question: "Does Adventure Records support regional language songs in India?",
@@ -63,8 +63,8 @@ const IndiaDistributionGuide = () => {
     <div className="relative pt-12 pb-24 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
       <SeoHead
-        title="Music Distribution India | Release Music to JioSaavn, Wynk & Spotify | Adventure Records"
-        description="Built for Indian independent artists with direct release to JioSaavn, Wynk, Gaana, Spotify & Apple Music. Clear INR pricing & fast UPI payments."
+        title="Music Distribution India | JioSaavn, Wynk & Spotify | Adventure Records"
+        description="Music distribution for Indian artists with direct delivery to JioSaavn, Wynk, Gaana, Spotify, and Apple Music. Pay in INR via UPI."
         canonicalUrl="https://adventurerecords.web.app/music-distribution-india"
         structuredData={[articleSchema, faqSchema]}
         breadcrumbs={breadcrumbs}
@@ -75,13 +75,13 @@ const IndiaDistributionGuide = () => {
         {/* Header */}
         <div className="space-y-4 border-b border-black/15 dark:border-white/15 pb-8 text-left">
           <p className="editorial-eyebrow">
-            01 / Adventure Records India
+            01 / India Distribution
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Music Distribution in India
+            Music distribution in India
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
-            Tailored digital music distribution for Indian musicians, singers, rappers, beatmakers, and indie record labels. Transparent INR pricing and instant UPI payments.
+            Built for Indian singers, rappers, and beatmakers. Pay in INR with UPI and release to Indian and international apps.
           </p>
         </div>
 

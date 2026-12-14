@@ -117,21 +117,21 @@ const ForgotPassword = () => {
 
           <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white tracking-tight">
             {resetComplete
-              ? 'Password Reset Complete'
+              ? 'Password updated'
               : isResetMode
-              ? 'Set New Password'
+              ? 'Set a new password'
               : sent
-              ? 'Check Your Email'
-              : 'Forgot Password'}
+              ? 'Check your email'
+              : 'Reset password'}
           </h1>
           <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {resetComplete
-              ? 'Your password has been updated in Firebase Authentication. You can now sign in.'
+              ? 'Your password has been changed. You can log in now.'
               : isResetMode
-              ? resetEmailUser ? `Set a new password for ${resetEmailUser}.` : 'Enter a new password for your Adventure Records account.'
+              ? resetEmailUser ? `Choose a new password for ${resetEmailUser}.` : 'Enter a new password for your account.'
               : sent
-              ? 'If an account exists for this email address, a secure password-reset link has been sent to your inbox.'
-              : 'Enter your registered email address to receive an official Firebase password-reset link.'}
+              ? 'If an account matches this email, we sent a password reset link to your inbox.'
+              : 'Enter your email address and we will send a password reset link.'}
           </p>
         </div>
 

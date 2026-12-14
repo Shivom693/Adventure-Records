@@ -79,7 +79,7 @@ const AlbumDistribution = () => {
             Album Music Distribution
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
-            Distribute your complete multi-track album (7+ songs) worldwide for a simple one-time payment of ₹1,000.
+            Send a full album (7+ songs) to Spotify, Apple Music, JioSaavn, and 150+ stores for ₹1,000.
           </p>
         </div>
 
@@ -87,17 +87,17 @@ const AlbumDistribution = () => {
         <div className="minimal-card rounded-none p-8 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2 text-left">
             <span className="editorial-tag">
-              Album Distribution Plan
+              Album Release
             </span>
             <div className="font-heading font-black text-5xl text-[#0a0a0a] dark:text-white">
               ₹1,000 <span className="text-sm font-normal text-zinc-600 dark:text-zinc-400">/ one-time</span>
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm max-w-md">
-              Includes 7+ tracks, 150+ global stores, individual ISRCs per track, 1 Album UPC barcode, and 100% royalty payout.
+              Includes 7+ tracks, 150+ stores, free ISRCs per track, 1 album UPC barcode, and 100% royalties.
             </p>
           </div>
           <Link to="/pricing" className="btn-primary text-sm shrink-0">
-            Distribute Album Now &rarr;
+            Release an Album &rarr;
           </Link>
         </div>
 

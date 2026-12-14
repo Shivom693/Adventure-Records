@@ -115,14 +115,14 @@ const AdminLogin = () => {
       localStorage.setItem('user', JSON.stringify(userResponse));
       window.dispatchEvent(new Event('auth-change'));
 
-      setSuccess('Access granted! Redirecting to admin panel...');
+      setSuccess('Access granted. Opening admin panel...');
       setTimeout(() => navigate('/admin'), 800);
 
     } catch (err) {
       if (err.name === 'AbortError') {
-        setError('Server took too long to respond. The backend may be starting up — please try again in 30 seconds.');
+        setError('Server took too long to respond. Try again in 30 seconds while it wakes up.');
       } else {
-        setError('Unable to reach authentication server. Please check your connection and try again.');
+        setError('Could not reach the authentication server. Check your internet connection.');
       }
       generateCaptcha();
       setCaptchaInput('');
@@ -169,7 +169,7 @@ const AdminLogin = () => {
           {loading && loadingMsg.includes('waking') && (
             <div className="p-3 mb-4 rounded-none bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs flex items-center gap-3">
               <Wifi className="w-4 h-4 shrink-0" />
-              <span>Backend server is starting up — this may take up to 30 seconds on first login.</span>
+              <span>Server is starting up. First login can take up to 30 seconds.</span>
             </div>
           )}
 

@@ -119,7 +119,7 @@ const SecuritySettings = () => {
       }
 
       if (backendRes.success || isConfigured) {
-        setPasswordMsg({ type: 'success', text: 'Password updated successfully! Your account credentials are now secured.' });
+        setPasswordMsg({ type: 'success', text: 'Password updated. Sign in with your new password next time.' });
         setCurrentPassword('');
         setNewPassword('');
         setConfirmPassword('');
@@ -142,7 +142,7 @@ const SecuritySettings = () => {
 
     if (res.success) {
       setTwoFactorEnabled(nextState);
-      setTwoFactorMsg(nextState ? 'Two-Factor Authentication is now ENABLED. Verification OTP codes will be required.' : 'Two-Factor Authentication has been disabled.');
+      setTwoFactorMsg(nextState ? 'Two-factor email verification is now active for new devices.' : 'Two-factor verification turned off.');
       
       // Update local storage state
       if (user) {
@@ -212,10 +212,10 @@ const SecuritySettings = () => {
         <div className="space-y-3 border-b border-black/10 dark:border-white/10 pb-8">
           <p className="editorial-eyebrow">01 / Security Control Panel</p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Security & Data Protection
+            Security &amp; Data Privacy
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm max-w-2xl">
-            Protect your artist catalog, multi-factor authentication, active login sessions, and data privacy settings.
+            Manage your password, email verification codes, active logins, and data privacy controls.
           </p>
         </div>
 

@@ -10,7 +10,7 @@ const faqs = [
   },
   {
     question: "Can an independent artist distribute music without a record label?",
-    answer: "Yes! Digital music distribution services like Adventure Records allow independent musicians, bedroom producers, and DIY bands to release music globally on Spotify, Apple Music, and JioSaavn without signing to a traditional record label."
+    answer: "Yes. Independent musicians, producers, and DIY bands can upload and release tracks directly to Spotify, Apple Music, and JioSaavn without a label contract."
   },
   {
     question: "What rights do independent artists retain?",
@@ -63,8 +63,8 @@ const ArtistDistributionGuide = () => {
     <div className="relative pt-12 pb-24 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
       <SeoHead
-        title="Music Distribution for Independent Artists Guide | Adventure Records"
-        description="Comprehensive guide for independent musicians on how to release singles, EPs, and albums to digital streaming platforms with 0% royalty split."
+        title="Music Distribution for Independent Artists | Adventure Records"
+        description="How solo artists and bands can release singles, EPs, and albums to 150+ streaming platforms while keeping 100% of royalties."
         canonicalUrl="https://adventurerecords.web.app/music-distribution-for-artists"
         structuredData={[articleSchema, faqSchema]}
         breadcrumbs={breadcrumbs}
@@ -78,10 +78,10 @@ const ArtistDistributionGuide = () => {
             01 / Artist Guide
           </p>
           <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Music Distribution for Independent Artists
+            Releasing music independently
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
-            Learn how DIY musicians, solo acts, bands, and producers can publish and monetize their songs worldwide without needing a traditional record deal.
+            How solo artists, producers, and DIY bands distribute tracks worldwide without signing a label contract.
           </p>
         </div>
 
@@ -89,23 +89,23 @@ const ArtistDistributionGuide = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="minimal-card rounded-none p-6 space-y-3">
             <UserCheck className="w-6 h-6 text-[#0a0a0a] dark:text-white" />
-            <h2 className="font-bold text-[#0a0a0a] dark:text-white text-lg">Total Creative Freedom</h2>
+            <h2 className="font-bold text-[#0a0a0a] dark:text-white text-lg">Full creative control</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-              You choose when to release, how your artwork looks, and retain complete authority over your creative catalogue.
+              Pick your release dates, upload your artwork, and keep ownership of your catalog.
             </p>
           </div>
           <div className="minimal-card rounded-none p-6 space-y-3">
             <Globe className="w-6 h-6 text-[#0a0a0a] dark:text-white" />
-            <h2 className="font-bold text-[#0a0a0a] dark:text-white text-lg">Instant Global Reach</h2>
+            <h2 className="font-bold text-[#0a0a0a] dark:text-white text-lg">150+ digital stores</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-              Distribute to 150+ streaming platforms across 200+ countries, putting your music directly in front of global listeners.
+              Deliver your songs to Spotify, Apple Music, YouTube Music, and regional streaming platforms.
             </p>
           </div>
           <div className="minimal-card rounded-none p-6 space-y-3">
             <Award className="w-6 h-6 text-[#0a0a0a] dark:text-white" />
-            <h2 className="font-bold text-[#0a0a0a] dark:text-white text-lg">Keep 100% Earnings</h2>
+            <h2 className="font-bold text-[#0a0a0a] dark:text-white text-lg">Keep 100% royalties</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-              No hidden percentage cuts. Every rupee generated from Spotify, Apple Music, and regional platforms belongs to you.
+              Zero commission cuts. Earnings from every stream stay in your account balance.
             </p>
           </div>
         </div>

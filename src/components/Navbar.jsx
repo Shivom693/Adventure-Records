@@ -334,7 +334,7 @@ const Navbar = () => {
                       onClick={() => setIsOpen(false)}
                       className="btn-primary w-full text-sm"
                     >
-                      Start distributing
+                      Sign up
                     </Link>
                   </div>
                 )}

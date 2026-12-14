@@ -226,7 +226,7 @@ const VerifyOtp = () => {
         {resendSuccess && (
           <div className="p-3 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs text-center flex items-center justify-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
-            <span>New verification code generated! Check code above or in console.</span>
+            <span>A new verification code has been sent to your email.</span>
           </div>
         )}
 

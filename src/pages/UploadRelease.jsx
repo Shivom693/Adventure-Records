@@ -250,7 +250,7 @@ const UploadRelease = () => {
             Create New Release
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm">
-            Select release format, pay securely via Razorpay (Cards, UPI, NetBanking, Wallets), and unlock uploads instantly.
+            Pick your release type, pay once via Razorpay, and add your audio and cover links.
           </p>
         </div>
 
@@ -261,10 +261,10 @@ const UploadRelease = () => {
               <div className="space-y-1">
                 <div className="flex items-center gap-2 font-bold text-sm text-[#0a0a0a] dark:text-white">
                   <Lock className="w-5 h-5 text-red-600 dark:text-red-400" />
-                  <span>Audio & Artwork Upload Locked (₹{currentPrice} Payment Verification Required)</span>
+                  <span>Uploads locked until ₹{currentPrice} payment completes</span>
                 </div>
                 <p className="text-xs text-zinc-700 dark:text-zinc-300">
-                  Pay <strong className="text-[#0a0a0a] dark:text-white">₹{currentPrice}</strong> for {formData.releaseType} release via Razorpay. Uploads unlock instantly upon payment confirmation.
+                  Pay <strong className="text-[#0a0a0a] dark:text-white">₹{currentPrice}</strong> for your {formData.releaseType} via Razorpay. Upload fields open right after confirmation.
                 </p>
               </div>
 
@@ -273,7 +273,7 @@ const UploadRelease = () => {
                 onClick={() => setIsPaymentModalOpen(true)}
                 className="btn-primary text-xs uppercase tracking-wider shrink-0 cursor-pointer"
               >
-                <span>Pay ₹{currentPrice} with Razorpay</span>
+                <span>Pay ₹{currentPrice}</span>
               </button>
             </div>
           </div>
@@ -284,8 +284,8 @@ const UploadRelease = () => {
           <div className="p-4 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <div>
-              <span className="font-bold text-[#0a0a0a] dark:text-white text-sm block">Payment Verified</span>
-              <span>Audio track and high-res cover artwork uploads are fully unlocked for distribution.</span>
+              <span className="font-bold text-[#0a0a0a] dark:text-white text-sm block">Payment confirmed</span>
+              <span>You can now add your audio track and cover art links below.</span>
             </div>
           </div>
         )}
@@ -302,9 +302,9 @@ const UploadRelease = () => {
             <div className="w-16 h-16 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Release Submitted Successfully!</h2>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Release submitted</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-              Your release "<span className="text-[#0a0a0a] dark:text-white font-semibold">{formData.title}</span>" has been stored in Cloud Firestore and submitted to the curation queue.
+              Your release "<span className="text-[#0a0a0a] dark:text-white font-semibold">{formData.title}</span>" is saved and queued for review.
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-2">
               <Link to="/dashboard" className="btn-primary text-xs">
@@ -351,7 +351,7 @@ const UploadRelease = () => {
                     name="artistName"
                     value={formData.artistName}
                     onChange={handleChange}
-                    placeholder="e.g. Kai Nova"
+                    placeholder="Your primary artist name"
                     className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                   {errors.artistName && <p className="text-red-600 dark:text-red-400 text-[10px] mt-1">{errors.artistName}</p>}
@@ -364,7 +364,7 @@ const UploadRelease = () => {
                     name="featuringArtists"
                     value={formData.featuringArtists}
                     onChange={handleChange}
-                    placeholder="e.g. Misfit Arya (Optional)"
+                    placeholder="Featured artist names (optional)"
                     className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                   />
                 </div>
@@ -377,9 +377,9 @@ const UploadRelease = () => {
                     onChange={handleChange}
                     className="w-full bg-zinc-50 dark:bg-[#111111] border border-black/15 dark:border-white/10 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors font-semibold"
                   >
-                    <option value="Single">Single (1 Track) — ₹100</option>
-                    <option value="EP">EP (2 - 6 Tracks) — ₹500</option>
-                    <option value="Album">Album (7+ Tracks) — ₹1,000</option>
+                    <option value="Single">Single (1 Track) · ₹100</option>
+                    <option value="EP">EP (2 to 6 Tracks) · ₹500</option>
+                    <option value="Album">Album (7+ Tracks) · ₹1,000</option>
                   </select>
                 </div>
 
@@ -508,8 +508,8 @@ const UploadRelease = () => {
                     className="w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
                   >
                     <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
-                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Click to Pay ₹{currentPrice} & Unlock</span>
-                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">Payment Verification Required</span>
+                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Pay ₹{currentPrice} to enable upload</span>
+                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">Payment verification required</span>
                   </button>
                 ) : (
                   <div className="space-y-3">
@@ -574,8 +574,8 @@ const UploadRelease = () => {
                     className="w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
                   >
                     <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
-                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Click to Pay ₹{currentPrice} & Unlock</span>
-                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">Payment Verification Required</span>
+                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Pay ₹{currentPrice} to enable upload</span>
+                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">Payment verification required</span>
                   </button>
                 ) : (
                   <div className="space-y-3">
@@ -650,11 +650,11 @@ const UploadRelease = () => {
                   </>
                 ) : !paymentVerified ? (
                   <>
-                    <Lock className="w-4 h-4 text-red-600 dark:text-red-400" /> Pay ₹{currentPrice} & Unlock Upload
+                    <Lock className="w-4 h-4 text-red-600 dark:text-red-400" /> Pay ₹{currentPrice} &amp; enable upload
                   </>
                 ) : (
                   <>
-                    Submit Release for Distribution <ArrowRight className="w-4 h-4" />
+                    Submit release <ArrowRight className="w-4 h-4" />
                   </>
                 )}
               </button>
