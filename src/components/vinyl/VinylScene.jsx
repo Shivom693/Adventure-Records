@@ -1,90 +1,54 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { createVinylTextures, VINYL_COLORS } from './vinylTexture';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import {
+  createCabinetTexture,
+  createControlPanelTexture,
+  createSpeakerGrillTexture,
+  createVinylTextures,
+  VINYL_COLORS
+} from './vinylTexture';
+
+const SPIN_RAD_PER_SEC = (Math.PI * 2) / 1.8; // ~33 RPM (1 rotation every ~1.8s)
 
 const VinylScene = ({
   isPaused,
-  onInteractionStart,
-  onInteractionEnd,
   onColorChange
 }) => {
   const mountRef = useRef(null);
   const [isWebGlSupported, setIsWebGlSupported] = useState(true);
 
-  // Active color index ref
   const colorIndexRef = useRef(0);
   const targetFaceColorRef = useRef(new THREE.Color(VINYL_COLORS[0].color));
   const targetEdgeColorRef = useRef(new THREE.Color(VINYL_COLORS[0].edgeColor));
-  const targetRingColorRef = useRef(new THREE.Color(VINYL_COLORS[0].ringColor || 0xe5e5e5));
+  const targetRingColorRef = useRef(new THREE.Color(VINYL_COLORS[0].ringColor));
   const currentFaceColorRef = useRef(new THREE.Color(VINYL_COLORS[0].color));
   const currentEdgeColorRef = useRef(new THREE.Color(VINYL_COLORS[0].edgeColor));
-  const currentRingColorRef = useRef(new THREE.Color(VINYL_COLORS[0].ringColor || 0xe5e5e5));
+  const currentRingColorRef = useRef(new THREE.Color(VINYL_COLORS[0].ringColor));
 
   const isPausedRef = useRef(isPaused);
   useEffect(() => {
     isPausedRef.current = isPaused;
   }, [isPaused]);
-  
-  // Dynamic glossy reflection shine pulse progress
-  const shineProgressRef = useRef(0.0);
 
-  // Pointer tracking for Tap vs Drag distinction
+  const onColorChangeRef = useRef(onColorChange);
+  useEffect(() => {
+    onColorChangeRef.current = onColorChange;
+  }, [onColorChange]);
+
   const pointerStateRef = useRef({
-    isPointerDown: false,
-    startX: 0,
-    startY: 0,
-    startTime: 0,
-    hasDragged: false
+    downX: 0,
+    downY: 0,
+    downTime: 0
   });
 
-  // Interaction targets & spring physics state
-  const physicsRef = useRef({
-    targetRotX: 0,
-    targetRotY: 0,
-    targetRotZ: 0,
-    targetPosX: 0,
-    targetPosY: 0,
-    targetPosZ: 0,
-    targetScale: 1,
-    currentRotX: 0,
-    currentRotY: 0,
-    currentRotZ: 0,
-    currentPosX: 0,
-    currentPosY: 0,
-    currentPosZ: 0,
-    currentScale: 1,
-    isDragging: false,
-    dragStart: { x: 0, y: 0 }
-  });
-
-  const sceneObjectsRef = useRef(null);
-
-  // Color change trigger function
-  const triggerColorChange = () => {
-    const nextIndex = (colorIndexRef.current + 1) % VINYL_COLORS.length;
-    colorIndexRef.current = nextIndex;
-
-    targetFaceColorRef.current.setHex(VINYL_COLORS[nextIndex].color);
-    targetEdgeColorRef.current.setHex(VINYL_COLORS[nextIndex].edgeColor);
-    targetRingColorRef.current.setHex(VINYL_COLORS[nextIndex].ringColor || 0xe5e5e5);
-
-    // Trigger glossy reflection animation pulse
-    shineProgressRef.current = 1.0;
-
-    // Trigger subtle physical scale bounce feedback
-    physicsRef.current.currentScale = 1.035;
-    physicsRef.current.targetScale = 1.0;
-
-    if (onColorChange) {
-      onColorChange(VINYL_COLORS[nextIndex]);
-    }
-  };
+  const shineProgressRef = useRef(0);
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
-    // Check WebGL availability
+    // WebGL availability guard
     try {
       const testCanvas = document.createElement('canvas');
       const gl = testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
@@ -92,19 +56,42 @@ const VinylScene = ({
         setIsWebGlSupported(false);
         return;
       }
-    } catch (e) {
+    } catch {
       setIsWebGlSupported(false);
       return;
     }
 
-    // ----------------------------------------------------
-    // 1. THREE.JS SCENE, CAMERA & RENDERER
-    // ----------------------------------------------------
-    const width = container.clientWidth || 500;
-    const height = container.clientHeight || 420;
+    const disposables = [];
+    const track = (item) => {
+      disposables.push(item);
+      return item;
+    };
 
+    const width = container.clientWidth || 480;
+    const height = container.clientHeight || 420;
+    const enableDynamicShadows = width >= 640 && (navigator.hardwareConcurrency || 4) >= 4;
+
+    // ----------------------------------------------------
+    // 1. SCENE, CAMERA & RENDERER
+    // ----------------------------------------------------
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
+    const lookTarget = new THREE.Vector3(0, 1.48, -0.38);
+    const camDir = new THREE.Vector3(2.85, 2.95, 5.95).normalize();
+
+    // 8 bounding corners covering entire turntable cabinet, feet, & upright open dust cover
+    const boundCorners = [];
+    for (const x of [-2.38, 2.38]) {
+      for (const y of [-0.52, 3.88]) {
+        for (const z of [-2.78, 1.92]) {
+          boundCorners.push(new THREE.Vector3(x, y, z));
+        }
+      }
+    }
+    const worldUp = new THREE.Vector3(0, 1, 0);
+    const camRight = new THREE.Vector3();
+    const camUp = new THREE.Vector3();
+    const relCorner = new THREE.Vector3();
 
     const fitCamera = (w, h) => {
       const safeW = Math.max(w, 1);
@@ -112,15 +99,29 @@ const VinylScene = ({
       const aspect = safeW / safeH;
       camera.aspect = aspect;
 
-      const vFovRad = THREE.MathUtils.degToRad(camera.fov);
-      const tanHalfV = Math.tan(vFovRad / 2);
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const tanHalfV = Math.tan(vFov / 2);
       const tanHalfH = tanHalfV * aspect;
 
-      // Ensure full vinyl circle (radius ~2.43 + bobbing/bevel) fits cleanly on all viewports
-      const targetRadius = 2.85;
-      const zForHeight = targetRadius / tanHalfV;
-      const zForWidth = targetRadius / tanHalfH;
-      camera.position.set(0, 0, Math.max(zForHeight, zForWidth, 7.6));
+      camRight.crossVectors(worldUp, camDir).normalize();
+      camUp.crossVectors(camDir, camRight).normalize();
+
+      const margin = aspect < 1.05 ? 1.16 : 1.12;
+      let dist = 8.4;
+      for (const c of boundCorners) {
+        relCorner.subVectors(c, lookTarget);
+        const dx = Math.abs(relCorner.dot(camRight));
+        const dy = Math.abs(relCorner.dot(camUp));
+        const dz = relCorner.dot(camDir);
+        dist = Math.max(
+          dist,
+          dz + (dy * margin) / tanHalfV,
+          dz + (dx * margin) / tanHalfH
+        );
+      }
+
+      camera.position.copy(lookTarget).addScaledVector(camDir, dist);
+      camera.lookAt(lookTarget);
       camera.updateProjectionMatrix();
     };
     fitCamera(width, height);
@@ -131,349 +132,707 @@ const VinylScene = ({
       powerPreference: 'high-performance'
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = enableDynamicShadows;
+    if (enableDynamicShadows) {
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    }
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
-
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
     // ----------------------------------------------------
-    // 2. STUDIO MONOCHROME LIGHTING
+    // 2. ORBIT CONTROLS (Drag only, zoom & pan disabled, limited angles)
     // ----------------------------------------------------
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(lookTarget);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.autoRotate = false;
+    controls.rotateSpeed = 0.65;
+    controls.minPolarAngle = Math.PI * 0.16;
+    controls.maxPolarAngle = Math.PI * 0.44;
+    controls.minAzimuthAngle = -Math.PI * 0.38;
+    controls.maxAzimuthAngle = Math.PI * 0.38;
+    controls.update();
+
+    // Keep camera direction synced with user drag so resize preserves aspect framing
+    const updateCamDir = () => {
+      camDir.copy(camera.position).sub(controls.target).normalize();
+    };
+    controls.addEventListener('change', updateCamDir);
+
+    // ----------------------------------------------------
+    // 3. STUDIO LIGHTING (Balanced for cream base + pink vinyl)
+    // ----------------------------------------------------
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.05);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.6);
-    keyLight.position.set(4, 7, 5);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
-    keyLight.shadow.bias = -0.001;
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe4dfd5, 0.85);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.85);
+    keyLight.position.set(4.5, 8.5, 5.5);
+    if (enableDynamicShadows) {
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 22;
+      keyLight.shadow.camera.left = -4;
+      keyLight.shadow.camera.right = 4;
+      keyLight.shadow.camera.top = 4;
+      keyLight.shadow.camera.bottom = -4;
+      keyLight.shadow.bias = -0.0008;
+    }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffffff, 1.4);
-    rimLight.position.set(-4, 5, -3);
+    const rimLight = new THREE.DirectionalLight(0xf8fafc, 1.15);
+    rimLight.position.set(-5, 6, -4);
     scene.add(rimLight);
 
-    const fillLight = new THREE.PointLight(0xe4e4e7, 0.8, 10);
-    fillLight.position.set(-3, 3, 3);
-    scene.add(fillLight);
-
     // ----------------------------------------------------
-    // 3. 3D EXTRUDED GLOSSY VINYL RECORD MESH
+    // 4. TEXTURES & SHARED MATERIALS
     // ----------------------------------------------------
+    const cabinetBump = track(createCabinetTexture());
+    const speakerTex = track(createSpeakerGrillTexture());
+    const panelTex = track(createControlPanelTexture());
     const { labelTexture, bumpTexture, roughnessTexture } = createVinylTextures();
+    track(labelTexture);
+    track(bumpTexture);
+    track(roughnessTexture);
 
-    // Shape profile with center spindle hole cutout
-    const shape = new THREE.Shape();
-    const outerRadius = 2.4;
-    const holeRadius = 0.14;
-    shape.absarc(0, 0, outerRadius, 0, Math.PI * 2, false);
+    const creamMat = track(new THREE.MeshStandardMaterial({
+      color: 0xeee9df,
+      bumpMap: cabinetBump,
+      bumpScale: 0.007,
+      roughness: 0.76,
+      metalness: 0.04
+    }));
 
-    const holePath = new THREE.Path();
-    holePath.absarc(0, 0, holeRadius, 0, Math.PI * 2, true);
-    shape.holes.push(holePath);
+    const darkHardwareMat = track(new THREE.MeshStandardMaterial({
+      color: 0x161619,
+      roughness: 0.48,
+      metalness: 0.25
+    }));
 
-    const extrudeSettings = {
-      depth: 0.05,
-      bevelEnabled: true,
-      bevelSegments: 6,
-      steps: 1,
-      bevelSize: 0.025,
-      bevelThickness: 0.02,
-      curveSegments: 96
-    };
+    const platterMat = track(new THREE.MeshStandardMaterial({
+      color: 0x202024,
+      roughness: 0.36,
+      metalness: 0.45
+    }));
 
-    const vinylGeometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-    vinylGeometry.center();
-
-    // Normalize disc UVs around (0.5, 0.5) so procedural bump & roughness grooves align concentrically
-    const vPos = vinylGeometry.attributes.position;
-    const vUv = vinylGeometry.attributes.uv;
-    for (let i = 0; i < vPos.count; i++) {
-      const x = vPos.getX(i);
-      const y = vPos.getY(i);
-      vUv.setXY(i, 0.5 + x / (outerRadius * 2), 0.5 + y / (outerRadius * 2));
-    }
-    vUv.needsUpdate = true;
-
-    // Disc face material: Dynamic colored glossy surface with sound grooves
-    const faceMaterial = new THREE.MeshStandardMaterial({
-      color: currentFaceColorRef.current,
-      roughnessMap: roughnessTexture,
-      bumpMap: bumpTexture,
-      bumpScale: 0.018,
-      metalness: 0.45,
+    const silverMat = track(new THREE.MeshStandardMaterial({
+      color: 0xe2e4e8,
       roughness: 0.18,
-      side: THREE.DoubleSide
+      metalness: 0.88
+    }));
+
+    const roseGoldMat = track(new THREE.MeshStandardMaterial({
+      color: 0xcf9a88,
+      roughness: 0.28,
+      metalness: 0.72
+    }));
+
+    const redStylusMat = track(new THREE.MeshStandardMaterial({
+      color: 0xe11d48,
+      emissive: 0x3f0812,
+      emissiveIntensity: 0.25,
+      roughness: 0.26,
+      metalness: 0.12
+    }));
+
+    // ----------------------------------------------------
+    // 5. TURNTABLE ROOT GROUP
+    // ----------------------------------------------------
+    const turntableGroup = new THREE.Group();
+    scene.add(turntableGroup);
+
+    const baseW = 4.5;
+    const baseH = 0.72;
+    const baseD = 3.6;
+    const deckY = baseH / 2; // +0.36
+
+    // 5A. Cabinet Base Box & 4 Feet
+    const baseMesh = new THREE.Mesh(
+      track(new THREE.BoxGeometry(baseW, baseH, baseD)),
+      creamMat
+    );
+    baseMesh.castShadow = enableDynamicShadows;
+    baseMesh.receiveShadow = enableDynamicShadows;
+    turntableGroup.add(baseMesh);
+
+    const footGeo = track(new THREE.CylinderGeometry(0.14, 0.12, 0.09, 20));
+    const footOffsets = [
+      [-1.95, -deckY - 0.045,  1.48],
+      [ 1.95, -deckY - 0.045,  1.48],
+      [-1.95, -deckY - 0.045, -1.48],
+      [ 1.95, -deckY - 0.045, -1.48]
+    ];
+    footOffsets.forEach(([fx, fy, fz]) => {
+      const foot = new THREE.Mesh(footGeo, darkHardwareMat);
+      foot.position.set(fx, fy, fz);
+      turntableGroup.add(foot);
     });
 
-    // Outer edge plastic rim material
-    const edgeMaterial = new THREE.MeshStandardMaterial({
-      color: currentEdgeColorRef.current,
-      roughness: 0.2,
-      metalness: 0.6
-    });
-
-    const vinylMesh = new THREE.Mesh(vinylGeometry, [faceMaterial, edgeMaterial]);
-    vinylMesh.castShadow = true;
-    vinylMesh.receiveShadow = true;
-
-    // ----------------------------------------------------
-    // 3B. CENTER PAPER LABEL OVERLAYS (FRONT & BACK)
-    // ----------------------------------------------------
-    const labelOuterRadius = 0.78;
-    const labelShape = new THREE.Shape();
-    labelShape.absarc(0, 0, labelOuterRadius, 0, Math.PI * 2, false);
-    const labelHolePath = new THREE.Path();
-    labelHolePath.absarc(0, 0, holeRadius, 0, Math.PI * 2, true);
-    labelShape.holes.push(labelHolePath);
-
-    const labelGeo = new THREE.ShapeGeometry(labelShape, 64);
-    const lPos = labelGeo.attributes.position;
-    const lUv = labelGeo.attributes.uv;
-    for (let i = 0; i < lPos.count; i++) {
-      const x = lPos.getX(i);
-      const y = lPos.getY(i);
-      lUv.setXY(
-        i,
-        0.5 + (x / labelOuterRadius) * 0.48,
-        0.5 + (y / labelOuterRadius) * 0.48
-      );
-    }
-    lUv.needsUpdate = true;
-
-    const labelMaterial = new THREE.MeshStandardMaterial({
-      map: labelTexture,
-      transparent: true,
-      roughness: 0.35,
-      metalness: 0.1,
-      side: THREE.DoubleSide,
-      polygonOffset: true,
-      polygonOffsetFactor: -1,
-      polygonOffsetUnits: -1
-    });
-
-    // ExtrudeGeometry depth (0.05) + front/back bevelThickness (0.02 each) = 0.09 -> faces at z = ±0.045
-    const frontLabelMesh = new THREE.Mesh(labelGeo, labelMaterial);
-    frontLabelMesh.position.z = 0.0462;
-
-    const backLabelMesh = new THREE.Mesh(labelGeo, labelMaterial);
-    backLabelMesh.position.z = -0.0462;
-    backLabelMesh.rotation.y = Math.PI;
-
-    // ----------------------------------------------------
-    // 3C. CONCENTRIC VINYL GROOVE RINGS (FRONT & BACK)
-    // ----------------------------------------------------
-    const ringDisposables = [];
-
-    const primaryRingMaterial = new THREE.MeshBasicMaterial({
-      color: currentRingColorRef.current,
-      transparent: true,
-      opacity: 0.6,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -2,
-      polygonOffsetUnits: -2
-    });
-
-    const fineGrooveMaterial = new THREE.MeshBasicMaterial({
-      color: currentRingColorRef.current,
-      transparent: true,
-      opacity: 0.16,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -1.5,
-      polygonOffsetUnits: -1.5
-    });
-
-    // 2 primary concentric groove-gap rings (~88% near edge, ~47% near center label)
-    const primaryRingRatios = [0.88, 0.47];
-    const primaryHalfWidth = 0.008; // ~1.2-1.5px stroke width
-
-    // Subtle secondary micro-grooves across playable surface (optional surface texture realism)
-    const fineGrooveRatios = [0.52, 0.57, 0.62, 0.67, 0.72, 0.77, 0.82, 0.93];
-    const fineHalfWidth = 0.0045;
-
-    const ringGroup = new THREE.Group();
-
-    const addConcentricPair = (ratio, halfWidth, material, zOffset) => {
-      const r = outerRadius * ratio;
-      const geo = new THREE.RingGeometry(r - halfWidth, r + halfWidth, 128);
-      ringDisposables.push(geo);
-
-      const frontRing = new THREE.Mesh(geo, material);
-      frontRing.position.z = zOffset;
-      ringGroup.add(frontRing);
-
-      const backRing = new THREE.Mesh(geo, material);
-      backRing.position.z = -zOffset;
-      ringGroup.add(backRing);
-    };
-
-    primaryRingRatios.forEach((ratio) => addConcentricPair(ratio, primaryHalfWidth, primaryRingMaterial, 0.0472));
-    fineGrooveRatios.forEach((ratio) => addConcentricPair(ratio, fineHalfWidth, fineGrooveMaterial, 0.0468));
-
-    const vinylGroup = new THREE.Group();
-    vinylGroup.add(vinylMesh);
-    vinylGroup.add(frontLabelMesh);
-    vinylGroup.add(backLabelMesh);
-    vinylGroup.add(ringGroup);
-    scene.add(vinylGroup);
-
-    sceneObjectsRef.current = {
-      scene,
-      camera,
-      vinylMesh,
-      frontLabelMesh,
-      backLabelMesh
-    };
-
-    // Initial presentation tilt angle
-    vinylGroup.rotation.x = 0.45;
-    vinylGroup.rotation.y = -0.3;
-
-    // ----------------------------------------------------
-    // 4. SOFT DROP SHADOW PLANE & DUST PARTICLES
-    // ----------------------------------------------------
+    // Subtle Contact Shadow Plane directly below feet
     const shadowCanvas = document.createElement('canvas');
     shadowCanvas.width = 256;
     shadowCanvas.height = 256;
     const sCtx = shadowCanvas.getContext('2d');
-    const sGrad = sCtx.createRadialGradient(128, 128, 10, 128, 128, 120);
-    sGrad.addColorStop(0, 'rgba(0, 0, 0, 0.7)');
-    sGrad.addColorStop(0.5, 'rgba(0, 0, 0, 0.3)');
-    sGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    const sGrad = sCtx.createRadialGradient(128, 128, 12, 128, 128, 122);
+    sGrad.addColorStop(0, 'rgba(10, 10, 12, 0.34)');
+    sGrad.addColorStop(0.55, 'rgba(10, 10, 12, 0.14)');
+    sGrad.addColorStop(1, 'rgba(10, 10, 12, 0)');
     sCtx.fillStyle = sGrad;
     sCtx.fillRect(0, 0, 256, 256);
-    const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+    const contactShadowTex = track(new THREE.CanvasTexture(shadowCanvas));
 
-    const shadowGeo = new THREE.PlaneGeometry(6.5, 6.5);
-    const shadowMat = new THREE.MeshBasicMaterial({
-      map: shadowTex,
-      transparent: true,
-      opacity: 0.5,
-      depthWrite: false
-    });
-    const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
-    shadowPlane.rotation.x = -Math.PI / 2;
-    shadowPlane.position.y = -2.65;
-    scene.add(shadowPlane);
+    const contactShadow = new THREE.Mesh(
+      track(new THREE.PlaneGeometry(6.3, 5.2)),
+      track(new THREE.MeshBasicMaterial({
+        map: contactShadowTex,
+        transparent: true,
+        depthWrite: false
+      }))
+    );
+    contactShadow.rotation.x = -Math.PI / 2;
+    contactShadow.position.set(0, -deckY - 0.095, 0);
+    turntableGroup.add(contactShadow);
 
-    // Floating subtle dust particles
-    const particleCount = 30;
-    const particleGeo = new THREE.BufferGeometry();
-    const particlePos = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount * 3; i += 3) {
-      particlePos[i] = (Math.random() - 0.5) * 12;
-      particlePos[i + 1] = (Math.random() - 0.5) * 10;
-      particlePos[i + 2] = (Math.random() - 0.5) * 8;
+    // 5B. Front Speaker Grills & Center Rose-Gold Control Panel
+    const speakerMat = track(new THREE.MeshStandardMaterial({
+      map: speakerTex,
+      roughness: 0.42,
+      metalness: 0.45
+    }));
+    const speakerGeo = track(new THREE.BoxGeometry(1.12, 0.36, 0.025));
+
+    const leftSpeaker = new THREE.Mesh(speakerGeo, [
+      roseGoldMat, roseGoldMat, roseGoldMat, roseGoldMat, speakerMat, roseGoldMat
+    ]);
+    leftSpeaker.position.set(-1.32, -0.02, baseD / 2 + 0.008);
+    turntableGroup.add(leftSpeaker);
+
+    const rightSpeaker = new THREE.Mesh(speakerGeo, [
+      roseGoldMat, roseGoldMat, roseGoldMat, roseGoldMat, speakerMat, roseGoldMat
+    ]);
+    rightSpeaker.position.set(1.32, -0.02, baseD / 2 + 0.008);
+    turntableGroup.add(rightSpeaker);
+
+    const panelMat = track(new THREE.MeshStandardMaterial({
+      map: panelTex,
+      roughness: 0.35,
+      metalness: 0.5
+    }));
+    const controlPanel = new THREE.Mesh(
+      track(new THREE.BoxGeometry(1.06, 0.32, 0.032)),
+      [roseGoldMat, roseGoldMat, roseGoldMat, roseGoldMat, panelMat, roseGoldMat]
+    );
+    controlPanel.position.set(0, -0.01, baseD / 2 + 0.012);
+    turntableGroup.add(controlPanel);
+
+    // ----------------------------------------------------
+    // 6. PLATTER, VINYL RECORD & SPINDLE (Spinning Assembly)
+    // ----------------------------------------------------
+    const platterX = -0.42;
+    const platterZ = 0.02;
+
+    // Stationary platter well rim
+    const wellRim = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(1.48, 1.50, 0.014, 64)),
+      darkHardwareMat
+    );
+    wellRim.position.set(platterX, deckY + 0.007, platterZ);
+    wellRim.receiveShadow = enableDynamicShadows;
+    turntableGroup.add(wellRim);
+
+    // Spinning group (platter + mat + vinyl disc rotate together)
+    const platterSpinGroup = new THREE.Group();
+    platterSpinGroup.position.set(platterX, deckY + 0.014, platterZ);
+    turntableGroup.add(platterSpinGroup);
+
+    const platterBody = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(1.36, 1.40, 0.075, 64)),
+      platterMat
+    );
+    platterBody.position.y = 0.0375;
+    platterBody.castShadow = enableDynamicShadows;
+    platterBody.receiveShadow = enableDynamicShadows;
+    platterSpinGroup.add(platterBody);
+
+    const platterMatRing = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(1.33, 1.33, 0.012, 64)),
+      darkHardwareMat
+    );
+    platterMatRing.position.y = 0.081;
+    platterMatRing.receiveShadow = enableDynamicShadows;
+    platterSpinGroup.add(platterMatRing);
+
+    // Extruded Glossy Vinyl Record + Grooves + Cream Center Label
+    const outerRadius = 1.56;
+    const holeRadius = 0.052;
+    const vShape = new THREE.Shape();
+    vShape.absarc(0, 0, outerRadius, 0, Math.PI * 2, false);
+    const vHole = new THREE.Path();
+    vHole.absarc(0, 0, holeRadius, 0, Math.PI * 2, true);
+    vShape.holes.push(vHole);
+
+    const vinylGeometry = track(new THREE.ExtrudeGeometry(vShape, {
+      depth: 0.028,
+      bevelEnabled: true,
+      bevelSegments: 4,
+      steps: 1,
+      bevelSize: 0.012,
+      bevelThickness: 0.01,
+      curveSegments: 96
+    }));
+    vinylGeometry.center();
+
+    // Planar UV normalization for concentric grooves
+    const vPos = vinylGeometry.attributes.position;
+    const vUv = vinylGeometry.attributes.uv;
+    for (let i = 0; i < vPos.count; i++) {
+      vUv.setXY(i, 0.5 + vPos.getX(i) / (outerRadius * 2), 0.5 + vPos.getY(i) / (outerRadius * 2));
     }
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
-    const particleMat = new THREE.PointsMaterial({
-      color: 0x444444,
-      size: 0.03,
+    vUv.needsUpdate = true;
+
+    const vinylFaceMat = track(new THREE.MeshStandardMaterial({
+      color: currentFaceColorRef.current,
+      bumpMap: bumpTexture,
+      bumpScale: 0.012,
+      roughnessMap: roughnessTexture,
+      roughness: 0.22,
+      metalness: 0.24,
+      side: THREE.DoubleSide
+    }));
+
+    const vinylEdgeMat = track(new THREE.MeshStandardMaterial({
+      color: currentEdgeColorRef.current,
+      roughness: 0.28,
+      metalness: 0.25
+    }));
+
+    const vinylMesh = new THREE.Mesh(vinylGeometry, [vinylFaceMat, vinylEdgeMat]);
+    vinylMesh.castShadow = enableDynamicShadows;
+    vinylMesh.receiveShadow = enableDynamicShadows;
+
+    // Cream Center Label
+    const labelOuterRadius = 0.49;
+    const labelShape = new THREE.Shape();
+    labelShape.absarc(0, 0, labelOuterRadius, 0, Math.PI * 2, false);
+    const labelHole = new THREE.Path();
+    labelHole.absarc(0, 0, holeRadius, 0, Math.PI * 2, true);
+    labelShape.holes.push(labelHole);
+
+    const labelGeo = track(new THREE.ShapeGeometry(labelShape, 64));
+    const lPos = labelGeo.attributes.position;
+    const lUv = labelGeo.attributes.uv;
+    for (let i = 0; i < lPos.count; i++) {
+      lUv.setXY(
+        i,
+        0.5 + (lPos.getX(i) / labelOuterRadius) * 0.48,
+        0.5 + (lPos.getY(i) / labelOuterRadius) * 0.48
+      );
+    }
+    lUv.needsUpdate = true;
+
+    const labelMat = track(new THREE.MeshStandardMaterial({
+      map: labelTexture,
       transparent: true,
-      opacity: 0.3
+      roughness: 0.5,
+      metalness: 0.04,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1
+    }));
+
+    // Extrude total depth = 0.028 + 2*0.01 = 0.048 => top face at z = +0.024
+    const frontLabelMesh = new THREE.Mesh(labelGeo, labelMat);
+    frontLabelMesh.position.z = 0.0252;
+
+    // Concentric Groove Rings (top surface)
+    const primaryRingMat = track(new THREE.MeshBasicMaterial({
+      color: currentRingColorRef.current,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2
+    }));
+
+    const fineRingMat = track(new THREE.MeshBasicMaterial({
+      color: currentRingColorRef.current,
+      transparent: true,
+      opacity: 0.16,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1.5,
+      polygonOffsetUnits: -1.5
+    }));
+
+    const vinylDiscGroup = new THREE.Group();
+    vinylDiscGroup.rotation.x = -Math.PI / 2;
+    vinylDiscGroup.position.y = 0.112;
+    vinylDiscGroup.add(vinylMesh);
+    vinylDiscGroup.add(frontLabelMesh);
+
+    const addVinylRing = (ratio, halfW, mat, zOff) => {
+      const r = outerRadius * ratio;
+      const ringGeo = track(new THREE.RingGeometry(r - halfW, r + halfW, 128));
+      const ring = new THREE.Mesh(ringGeo, mat);
+      ring.position.z = zOff;
+      vinylDiscGroup.add(ring);
+    };
+
+    [0.88, 0.47].forEach((ratio) => addVinylRing(ratio, 0.005, primaryRingMat, 0.026));
+    [0.53, 0.58, 0.63, 0.68, 0.73, 0.78, 0.83, 0.93].forEach((ratio) => addVinylRing(ratio, 0.003, fineRingMat, 0.0256));
+
+    platterSpinGroup.add(vinylDiscGroup);
+
+    // Stationary Chrome Center Spindle
+    const spindleShaft = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.036, 0.038, 0.22, 24)),
+      silverMat
+    );
+    spindleShaft.position.set(platterX, deckY + 0.124, platterZ);
+    turntableGroup.add(spindleShaft);
+
+    const spindleCap = new THREE.Mesh(
+      track(new THREE.SphereGeometry(0.036, 16, 12)),
+      silverMat
+    );
+    spindleCap.position.set(platterX, deckY + 0.234, platterZ);
+    turntableGroup.add(spindleCap);
+
+    // ----------------------------------------------------
+    // 7. RIGHT-SIDE TONEARM MECHANISM & STYLUS
+    // ----------------------------------------------------
+    // Black Mechanism Baseplate
+    const tonearmDeck = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.64, 0.032, 1.92)),
+      darkHardwareMat
+    );
+    tonearmDeck.position.set(1.50, deckY + 0.016, -0.22);
+    tonearmDeck.receiveShadow = enableDynamicShadows;
+    turntableGroup.add(tonearmDeck);
+
+    // Tonearm Gimbal Pedestal
+    const pivotX = 1.56;
+    const pivotY = deckY + 0.19;
+    const pivotZ = -0.82;
+
+    const pedestalMesh = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.24, 0.27, 0.15, 28)),
+      darkHardwareMat
+    );
+    pedestalMesh.position.set(pivotX, deckY + 0.105, pivotZ);
+    turntableGroup.add(pedestalMesh);
+
+    // Arm Rest Post + Bracket ahead of pivot
+    const restPost = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.045, 0.055, 0.14, 16)),
+      darkHardwareMat
+    );
+    restPost.position.set(1.37, deckY + 0.10, -0.22);
+    turntableGroup.add(restPost);
+
+    const restCradle = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.11, 0.05, 0.07)),
+      darkHardwareMat
+    );
+    restCradle.position.set(1.37, deckY + 0.175, -0.22);
+    turntableGroup.add(restCradle);
+
+    // Pivoting Tonearm Group (rotates subtly during play)
+    const tonearmPivotGroup = new THREE.Group();
+    tonearmPivotGroup.position.set(pivotX, pivotY, pivotZ);
+    // Point arm diagonal forward-left toward spinning pink vinyl grooves (~r = 0.86 from vinyl center)
+    const baseTonearmYaw = -Math.PI * 0.242;
+    tonearmPivotGroup.rotation.y = baseTonearmYaw;
+    tonearmPivotGroup.rotation.x = 0.042; // Gentle downward tilt so stylus rests on record
+    turntableGroup.add(tonearmPivotGroup);
+
+    const gimbalBlock = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.20, 0.15, 0.22)),
+      darkHardwareMat
+    );
+    tonearmPivotGroup.add(gimbalBlock);
+
+    // Counterweight cylinder behind pivot
+    const counterweight = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.10, 0.10, 0.22, 24)),
+      darkHardwareMat
+    );
+    counterweight.rotation.x = Math.PI / 2;
+    counterweight.position.set(0, 0.01, -0.22);
+    tonearmPivotGroup.add(counterweight);
+
+    const weightCollar = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.104, 0.104, 0.04, 24)),
+      silverMat
+    );
+    weightCollar.rotation.x = Math.PI / 2;
+    weightCollar.position.set(0, 0.01, -0.14);
+    tonearmPivotGroup.add(weightCollar);
+
+    // Silver Chrome Tonearm Wand extending toward vinyl
+    const armLength = 1.48;
+    const tonearmTube = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.024, 0.024, armLength, 20)),
+      silverMat
+    );
+    tonearmTube.rotation.x = Math.PI / 2;
+    tonearmTube.position.set(0, 0.015, armLength / 2);
+    tonearmTube.castShadow = enableDynamicShadows;
+    tonearmPivotGroup.add(tonearmTube);
+
+    // Angled Black Headshell Assembly at end of wand
+    const headshellGroup = new THREE.Group();
+    headshellGroup.position.set(0, 0.012, armLength);
+    headshellGroup.rotation.y = 0.28; // Authentic headshell offset angle
+    tonearmPivotGroup.add(headshellGroup);
+
+    const headshellBody = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.125, 0.068, 0.28)),
+      darkHardwareMat
+    );
+    headshellBody.position.set(0, -0.01, 0.14);
+    headshellBody.castShadow = enableDynamicShadows;
+    headshellGroup.add(headshellBody);
+
+    // Finger Lift Lever on headshell
+    const fingerLift = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.09, 0.014, 0.025)),
+      silverMat
+    );
+    fingerLift.position.set(-0.08, 0.015, 0.21);
+    headshellGroup.add(fingerLift);
+
+    // Red Stylus Cartridge Tip under front of headshell (clear signature accent)
+    const redStylus = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.115, 0.068, 0.165)),
+      redStylusMat
+    );
+    redStylus.position.set(0, -0.048, 0.215);
+    headshellGroup.add(redStylus);
+
+    const stylusPin = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.008, 0.004, 0.045, 10)),
+      silverMat
+    );
+    stylusPin.position.set(0, -0.088, 0.25);
+    stylusPin.rotation.x = 0.25;
+    headshellGroup.add(stylusPin);
+
+    // ----------------------------------------------------
+    // 8. FRONT-RIGHT VOLUME KNOB (Black + Rose-Gold Cap)
+    // ----------------------------------------------------
+    const knobX = 1.56;
+    const knobZ = 1.08;
+
+    const knobBaseRing = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.20, 0.21, 0.014, 28)),
+      darkHardwareMat
+    );
+    knobBaseRing.position.set(knobX, deckY + 0.007, knobZ);
+    turntableGroup.add(knobBaseRing);
+
+    const knobBody = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.145, 0.16, 0.14, 28)),
+      darkHardwareMat
+    );
+    knobBody.position.set(knobX, deckY + 0.075, knobZ);
+    knobBody.castShadow = enableDynamicShadows;
+    turntableGroup.add(knobBody);
+
+    const knobTop = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.142, 0.145, 0.045, 28)),
+      roseGoldMat
+    );
+    knobTop.position.set(knobX, deckY + 0.165, knobZ);
+    turntableGroup.add(knobTop);
+
+    // ----------------------------------------------------
+    // 9. REAR HINGES & TRANSPARENT ACRYLIC DUST COVER (~104 DEG OPEN)
+    // ----------------------------------------------------
+    const hingeGeo = track(new THREE.BoxGeometry(0.32, 0.10, 0.16));
+    [-1.45, 1.45].forEach((hx) => {
+      const hinge = new THREE.Mesh(hingeGeo, darkHardwareMat);
+      hinge.position.set(hx, deckY + 0.03, -baseD / 2 + 0.05);
+      turntableGroup.add(hinge);
     });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
+
+    const lidPivotGroup = new THREE.Group();
+    lidPivotGroup.position.set(0, deckY + 0.05, -baseD / 2 + 0.04);
+    lidPivotGroup.rotation.x = -THREE.MathUtils.degToRad(104);
+    turntableGroup.add(lidPivotGroup);
+
+    const acrylicMat = track(new THREE.MeshPhysicalMaterial({
+      color: 0xf8fafc,
+      transparent: true,
+      opacity: 0.18,
+      roughness: 0.08,
+      metalness: 0.05,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    }));
+
+    const lidEdgeLineMat = track(new THREE.LineBasicMaterial({
+      color: 0x52525b,
+      transparent: true,
+      opacity: 0.28
+    }));
+
+    const lidW = 4.46;
+    const lidD = 3.52;
+    const lidRimH = 0.34;
+    const wallT = 0.045;
+
+    const addAcrylicPanel = (w, h, d, px, py, pz, addOutline = true) => {
+      const geo = track(new THREE.BoxGeometry(w, h, d));
+      const panel = new THREE.Mesh(geo, acrylicMat);
+      panel.position.set(px, py, pz);
+      lidPivotGroup.add(panel);
+
+      if (addOutline) {
+        const edges = track(new THREE.EdgesGeometry(geo));
+        const wire = new THREE.LineSegments(edges, lidEdgeLineMat);
+        panel.add(wire);
+      }
+    };
+
+    // Main lid top pane (sits at y = lidRimH when closed; centered z = +lidD / 2)
+    addAcrylicPanel(lidW, wallT, lidD, 0, lidRimH, lidD / 2, true);
+    // Front rim wall
+    addAcrylicPanel(lidW, lidRimH, wallT, 0, lidRimH / 2, lidD - wallT / 2, true);
+    // Left & right side rim walls
+    addAcrylicPanel(wallT, lidRimH, lidD - wallT, -lidW / 2 + wallT / 2, lidRimH / 2, lidD / 2 - wallT / 2, false);
+    addAcrylicPanel(wallT, lidRimH, lidD - wallT,  lidW / 2 - wallT / 2, lidRimH / 2, lidD / 2 - wallT / 2, false);
+
+    // Small black rubber front-lid corner bumpers (matching reference photo)
+    const bumperGeo = track(new THREE.BoxGeometry(0.14, 0.08, 0.07));
+    [-lidW / 2 + 0.08, lidW / 2 - 0.08].forEach((bx) => {
+      const bumper = new THREE.Mesh(bumperGeo, darkHardwareMat);
+      bumper.position.set(bx, 0.04, lidD - 0.03);
+      lidPivotGroup.add(bumper);
+    });
 
     // ----------------------------------------------------
-    // 5. ANIMATION LOOP & COLOR INTERPOLATION
+    // 10. RAYCASTER TAP TO CHANGE VINYL COLOR (DRAG SAFE)
     // ----------------------------------------------------
-    let animationFrameId = null;
-    let clock = new THREE.Clock();
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+
+    const triggerColorChange = () => {
+      const nextIndex = (colorIndexRef.current + 1) % VINYL_COLORS.length;
+      colorIndexRef.current = nextIndex;
+      const nextColor = VINYL_COLORS[nextIndex];
+
+      targetFaceColorRef.current.setHex(nextColor.color);
+      targetEdgeColorRef.current.setHex(nextColor.edgeColor);
+      targetRingColorRef.current.setHex(nextColor.ringColor);
+      shineProgressRef.current = 1.0;
+
+      if (onColorChangeRef.current) {
+        onColorChangeRef.current(nextColor);
+      }
+    };
+
+    const handlePointerDown = (e) => {
+      pointerStateRef.current.downX = e.clientX;
+      pointerStateRef.current.downY = e.clientY;
+      pointerStateRef.current.downTime = performance.now();
+    };
+
+    const handlePointerUp = (e) => {
+      const { downX, downY, downTime } = pointerStateRef.current;
+      const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+      const dt = performance.now() - downTime;
+
+      if (moveDist < 6 && dt < 350) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNdc.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+
+        raycaster.setFromCamera(pointerNdc, camera);
+        const hits = raycaster.intersectObjects([vinylMesh, frontLabelMesh], false);
+        if (hits.length > 0) {
+          triggerColorChange();
+        }
+      }
+    };
+
+    const domEl = renderer.domElement;
+    domEl.addEventListener('pointerdown', handlePointerDown);
+    domEl.addEventListener('pointerup', handlePointerUp);
+
+    // ----------------------------------------------------
+    // 11. ANIMATION LOOP + INTERSECTION OBSERVER
+    // ----------------------------------------------------
+    let animId = null;
+    const clock = new THREE.Clock();
     let isVisible = true;
+    let playElapsed = 0;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting;
-    }, { threshold: 0.1 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const nowVisible = entry.isIntersecting;
+        if (nowVisible && !isVisible) {
+          clock.getDelta(); // Reset elapsed delta gap when returning to viewport
+        }
+        isVisible = nowVisible;
+      },
+      { threshold: 0.08 }
+    );
     observer.observe(container);
 
-    const renderLoop = () => {
-      animationFrameId = requestAnimationFrame(renderLoop);
-
+    const animate = () => {
+      animId = requestAnimationFrame(animate);
       if (!isVisible) return;
 
-      const delta = clock.getDelta();
-      const time = clock.getElapsedTime();
+      const delta = Math.min(clock.getDelta(), 0.05);
 
-      const p = physicsRef.current;
+      // Smooth vinyl color lerp transition
+      const colorLerp = Math.min(1, delta * 10);
+      currentFaceColorRef.current.lerp(targetFaceColorRef.current, colorLerp);
+      currentEdgeColorRef.current.lerp(targetEdgeColorRef.current, colorLerp);
+      currentRingColorRef.current.lerp(targetRingColorRef.current, colorLerp);
 
-      // Smooth Color Lerp Transition (300-500ms)
-      const colorLerpSpeed = 10.0 * delta;
-      currentFaceColorRef.current.lerp(targetFaceColorRef.current, colorLerpSpeed);
-      currentEdgeColorRef.current.lerp(targetEdgeColorRef.current, colorLerpSpeed);
-      currentRingColorRef.current.lerp(targetRingColorRef.current, colorLerpSpeed);
+      vinylFaceMat.color.copy(currentFaceColorRef.current);
+      vinylEdgeMat.color.copy(currentEdgeColorRef.current);
+      primaryRingMat.color.copy(currentRingColorRef.current);
+      fineRingMat.color.copy(currentRingColorRef.current);
 
-      faceMaterial.color.copy(currentFaceColorRef.current);
-      edgeMaterial.color.copy(currentEdgeColorRef.current);
-      primaryRingMaterial.color.copy(currentRingColorRef.current);
-      fineGrooveMaterial.color.copy(currentRingColorRef.current);
-
-      // Glossy Reflection Shine Pulse during Transition
       if (shineProgressRef.current > 0) {
-        shineProgressRef.current = Math.max(0, shineProgressRef.current - delta * 2.2);
+        shineProgressRef.current = Math.max(0, shineProgressRef.current - delta * 2.4);
         const shine = Math.sin(shineProgressRef.current * Math.PI);
-
-        faceMaterial.roughness = THREE.MathUtils.lerp(0.18, 0.05, shine);
-        faceMaterial.metalness = THREE.MathUtils.lerp(0.45, 0.78, shine);
-        keyLight.intensity = THREE.MathUtils.lerp(2.6, 3.4, shine);
+        vinylFaceMat.roughness = THREE.MathUtils.lerp(0.22, 0.08, shine);
       } else {
-        faceMaterial.roughness = 0.18;
-        faceMaterial.metalness = 0.45;
-        keyLight.intensity = 2.6;
+        vinylFaceMat.roughness = 0.22;
       }
 
-      // Continuous Smooth Idle Spin
-      if (!p.isDragging && !isPausedRef.current) {
-        p.targetRotY += delta * 0.55;
+      // Spin platter + pink vinyl continuously at ~33 RPM and sway tonearm subtly
+      if (!isPausedRef.current) {
+        platterSpinGroup.rotation.y -= delta * SPIN_RAD_PER_SEC;
+        playElapsed += delta;
+        // Subtle 0.35° groove-tracking sway
+        tonearmPivotGroup.rotation.y = baseTonearmYaw + Math.sin(playElapsed * 1.4) * 0.006;
       }
 
-      // Floating Bobbing Effect
-      const idleBob = Math.sin(time * 1.4) * 0.08;
-      const targetY = p.targetPosY + idleBob;
-
-      // Smooth Interpolation (Lerp)
-      const lerpSpeed = 8.0 * delta;
-      p.currentRotX += (p.targetRotX - p.currentRotX) * lerpSpeed;
-      p.currentRotY += (p.targetRotY - p.currentRotY) * lerpSpeed;
-      p.currentRotZ += (p.targetRotZ - p.currentRotZ) * lerpSpeed;
-
-      p.currentPosX += (p.targetPosX - p.currentPosX) * lerpSpeed;
-      p.currentPosY += (targetY - p.currentPosY) * lerpSpeed;
-      p.currentPosZ += (p.targetPosZ - p.currentPosZ) * lerpSpeed;
-
-      p.currentScale += (p.targetScale - p.currentScale) * lerpSpeed;
-
-      // Apply transformations to Vinyl Mesh Group
-      vinylGroup.rotation.x = 0.35 + p.currentRotX;
-      vinylGroup.rotation.y = p.currentRotY;
-      vinylGroup.rotation.z = p.currentRotZ;
-
-      vinylGroup.position.set(p.currentPosX, p.currentPosY, p.currentPosZ);
-      vinylGroup.scale.setScalar(p.currentScale);
-
-      // Shadow Plane tracking
-      shadowPlane.position.x = p.currentPosX * 0.8;
-      shadowPlane.position.z = p.currentPosZ * 0.8;
-      shadowPlane.scale.setScalar(p.currentScale * (1 - p.currentPosY * 0.05));
-
-      // Dust particles subtle movement
-      particles.rotation.y = time * 0.02;
-
+      controls.update();
       renderer.render(scene, camera);
     };
 
-    renderLoop();
+    animate();
 
     // ----------------------------------------------------
-    // 6. RESIZE & CLEANUP
+    // 12. RESIZE HANDLER & RESOURCE CLEANUP
     // ----------------------------------------------------
     const handleResize = () => {
       if (!container) return;
@@ -485,7 +844,7 @@ const VinylScene = ({
       }
     };
 
-    const resizeObserver = new ResizeObserver(() => handleResize());
+    const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
     window.addEventListener('resize', handleResize);
 
@@ -493,215 +852,31 @@ const VinylScene = ({
       window.removeEventListener('resize', handleResize);
       resizeObserver.disconnect();
       observer.disconnect();
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      domEl.removeEventListener('pointerdown', handlePointerDown);
+      domEl.removeEventListener('pointerup', handlePointerUp);
+      controls.removeEventListener('change', updateCamDir);
+      controls.dispose();
+      if (animId) cancelAnimationFrame(animId);
 
-      vinylGeometry.dispose();
-      labelGeo.dispose();
-      ringDisposables.forEach((geo) => geo.dispose());
-      faceMaterial.dispose();
-      edgeMaterial.dispose();
-      labelMaterial.dispose();
-      primaryRingMaterial.dispose();
-      fineGrooveMaterial.dispose();
-      labelTexture.dispose();
-      bumpTexture.dispose();
-      roughnessTexture.dispose();
-      shadowTex.dispose();
-      shadowGeo.dispose();
-      shadowMat.dispose();
-      particleGeo.dispose();
-      particleMat.dispose();
+      disposables.forEach((d) => {
+        if (d && typeof d.dispose === 'function') d.dispose();
+      });
 
-      if (renderer.domElement && renderer.domElement.parentNode) {
-        renderer.domElement.parentNode.removeChild(renderer.domElement);
+      if (domEl && domEl.parentNode) {
+        domEl.parentNode.removeChild(domEl);
       }
       renderer.dispose();
     };
   }, []);
 
-  // Raycaster instance for precise mesh tap detection
-  const raycasterRef = useRef(new THREE.Raycaster());
-  const mouseVectorRef = useRef(new THREE.Vector2());
-
-  // ----------------------------------------------------
-  // 7. MOUSE & POINTER CONTROLS (TAP VS DRAG)
-  // ----------------------------------------------------
-  const handlePointerDown = (e) => {
-    const p = physicsRef.current;
-    const ptr = pointerStateRef.current;
-
-    ptr.isPointerDown = true;
-    ptr.startX = e.clientX;
-    ptr.startY = e.clientY;
-    ptr.startTime = Date.now();
-    ptr.hasDragged = false;
-
-    p.isDragging = true;
-    p.dragStart = { x: e.clientX, y: e.clientY };
-
-    if (onInteractionStart) onInteractionStart();
-  };
-
-  const handlePointerMove = (e) => {
-    const p = physicsRef.current;
-    const ptr = pointerStateRef.current;
-    const container = mountRef.current;
-    if (!container) return;
-
-    const rect = container.getBoundingClientRect();
-    const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const normY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-
-    if (ptr.isPointerDown) {
-      const dx = e.clientX - ptr.startX;
-      const dy = e.clientY - ptr.startY;
-      if (Math.sqrt(dx * dx + dy * dy) > 6) {
-        ptr.hasDragged = true;
-      }
-    }
-
-    if (p.isDragging) {
-      const dx = e.clientX - p.dragStart.x;
-      const dy = e.clientY - p.dragStart.y;
-      p.targetRotY += dx * 0.01;
-      p.targetRotX += dy * 0.01;
-      p.dragStart = { x: e.clientX, y: e.clientY };
-    } else {
-      p.targetRotX = normY * 0.45;
-      p.targetRotY += normX * 0.005;
-    }
-  };
-
-  const handlePointerUp = (e) => {
-    const p = physicsRef.current;
-    const ptr = pointerStateRef.current;
-    const container = mountRef.current;
-
-    if (ptr.isPointerDown && container && sceneObjectsRef.current) {
-      const dt = Date.now() - ptr.startTime;
-
-      if (!ptr.hasDragged && dt < 350) {
-        const rect = container.getBoundingClientRect();
-        mouseVectorRef.current.x = ((ptr.startX - rect.left) / rect.width) * 2 - 1;
-        mouseVectorRef.current.y = -(((ptr.startY - rect.top) / rect.height) * 2 - 1);
-
-        const { camera, vinylMesh, frontLabelMesh, backLabelMesh } = sceneObjectsRef.current;
-        raycasterRef.current.setFromCamera(mouseVectorRef.current, camera);
-        const intersects = raycasterRef.current.intersectObjects([vinylMesh, frontLabelMesh, backLabelMesh], true);
-
-        if (intersects.length > 0) {
-          triggerColorChange();
-        }
-      }
-    }
-
-    ptr.isPointerDown = false;
-    p.isDragging = false;
-    p.targetPosX = 0;
-    p.targetPosY = 0;
-
-    if (onInteractionEnd) onInteractionEnd();
-  };
-
-  const handleWheel = (e) => {
-    const p = physicsRef.current;
-    p.targetScale = Math.min(Math.max(p.targetScale - e.deltaY * 0.0015, 0.6), 1.8);
-  };
-
-  // ----------------------------------------------------
-  // 8. TOUCH CONTROLS (MOBILE)
-  // ----------------------------------------------------
-  const touchStateRef = useRef({ dist: 0 });
-
-  const handleTouchStart = (e) => {
-    const p = physicsRef.current;
-    const ptr = pointerStateRef.current;
-
-    if (e.touches.length === 1) {
-      const touch = e.touches[0];
-      ptr.isPointerDown = true;
-      ptr.startX = touch.clientX;
-      ptr.startY = touch.clientY;
-      ptr.startTime = Date.now();
-      ptr.hasDragged = false;
-
-      p.isDragging = true;
-      p.dragStart = { x: touch.clientX, y: touch.clientY };
-    } else if (e.touches.length === 2) {
-      ptr.isPointerDown = false;
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      touchStateRef.current.dist = Math.sqrt(dx * dx + dy * dy);
-    }
-    if (onInteractionStart) onInteractionStart();
-  };
-
-  const handleTouchMove = (e) => {
-    const p = physicsRef.current;
-    const ptr = pointerStateRef.current;
-
-    if (e.touches.length === 1 && p.isDragging) {
-      const touch = e.touches[0];
-      const dx = touch.clientX - ptr.startX;
-      const dy = touch.clientY - ptr.startY;
-      if (Math.sqrt(dx * dx + dy * dy) > 6) {
-        ptr.hasDragged = true;
-      }
-
-      const moveDx = touch.clientX - p.dragStart.x;
-      const moveDy = touch.clientY - p.dragStart.y;
-      p.targetRotY += moveDx * 0.012;
-      p.targetRotX += moveDy * 0.012;
-      p.dragStart = { x: touch.clientX, y: touch.clientY };
-    } else if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      const newDist = Math.sqrt(dx * dx + dy * dy);
-      const deltaDist = newDist - touchStateRef.current.dist;
-      p.targetScale = Math.min(Math.max(p.targetScale + deltaDist * 0.005, 0.5), 2.0);
-      touchStateRef.current.dist = newDist;
-    }
-  };
-
-  const handleTouchEnd = (e) => {
-    const p = physicsRef.current;
-    const ptr = pointerStateRef.current;
-    const container = mountRef.current;
-
-    if (ptr.isPointerDown && container && sceneObjectsRef.current) {
-      const dt = Date.now() - ptr.startTime;
-
-      if (!ptr.hasDragged && dt < 350) {
-        const rect = container.getBoundingClientRect();
-        mouseVectorRef.current.x = ((ptr.startX - rect.left) / rect.width) * 2 - 1;
-        mouseVectorRef.current.y = -(((ptr.startY - rect.top) / rect.height) * 2 - 1);
-
-        const { camera, vinylMesh, frontLabelMesh, backLabelMesh } = sceneObjectsRef.current;
-        raycasterRef.current.setFromCamera(mouseVectorRef.current, camera);
-        const intersects = raycasterRef.current.intersectObjects([vinylMesh, frontLabelMesh, backLabelMesh], true);
-
-        if (intersects.length > 0) {
-          triggerColorChange();
-        }
-      }
-    }
-
-    ptr.isPointerDown = false;
-    p.isDragging = false;
-    p.targetPosX = 0;
-    p.targetPosY = 0;
-
-    if (onInteractionEnd) onInteractionEnd();
-  };
-
   if (!isWebGlSupported) {
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-white text-[#0a0a0a] rounded-none border border-black/15 text-center space-y-4">
-        <div className="w-24 h-24 rounded-full border-4 border-black/20 bg-black flex items-center justify-center text-white font-bold text-xl animate-spin-slow">
+      <div className="w-full h-[340px] sm:h-[400px] lg:h-[420px] flex flex-col items-center justify-center p-8 bg-[#fafafa] text-[#0a0a0a] border border-black/15 text-center space-y-4">
+        <div className="w-24 h-24 rounded-full border-4 border-black/20 bg-[#f4b6c2] flex items-center justify-center text-[#0a0a0a] font-bold text-xl animate-spin-slow">
           AR
         </div>
         <p className="text-zinc-600 text-xs">
-          3D WebGL mode isn't supported on this device. Fallback audio player enabled.
+          3D WebGL mode isn&apos;t supported on this device.
         </p>
       </div>
     );
@@ -711,19 +886,10 @@ const VinylScene = ({
     <div
       ref={mountRef}
       role="region"
-      aria-label="Interactive 3D Vinyl Record. Tap vinyl to change color, drag to rotate."
-      onMouseDown={handlePointerDown}
-      onMouseMove={handlePointerMove}
-      onMouseUp={handlePointerUp}
-      onMouseLeave={handlePointerUp}
-      onWheel={handleWheel}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
+      aria-label="Interactive 3D Turntable. Tap vinyl to change color, drag to rotate."
       className="w-full h-[340px] sm:h-[400px] lg:h-[420px] relative cursor-grab active:cursor-grabbing select-none overflow-hidden touch-none"
     />
   );
 };
 
 export default VinylScene;
-

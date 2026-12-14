@@ -516,14 +516,34 @@ a.editorial-tag:hover {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   3D VINYL PLAYER CONTAINER (Protected Clean White Card)
+   3D VINYL PLAYER CONTAINER (Protected Clean Light Studio Card)
    ═══════════════════════════════════════════════════════════════ */
 .vinyl-player-card,
 .light .vinyl-player-card,
 .dark .vinyl-player-card {
-  background-color: #ffffff !important;
+  background-color: #fafafa !important;
   border-color: rgba(0, 0, 0, 0.18) !important;
   border-radius: var(--radius) !important;
+}
+
+.vinyl-player-card .editorial-tag,
+.light .vinyl-player-card .editorial-tag,
+.dark .vinyl-player-card .editorial-tag {
+  background-color: #ffffff !important;
+  color: #0a0a0a !important;
+  border-color: rgba(0, 0, 0, 0.24) !important;
+}
+.vinyl-player-card .vinyl-bottom-bar,
+.light .vinyl-player-card .vinyl-bottom-bar,
+.dark .vinyl-player-card .vinyl-bottom-bar {
+  background-color: #ffffff !important;
+  color: #0a0a0a !important;
+  border-color: rgba(0, 0, 0, 0.2) !important;
+}
+.vinyl-player-card .vinyl-bottom-bar *,
+.light .vinyl-player-card .vinyl-bottom-bar *,
+.dark .vinyl-player-card .vinyl-bottom-bar * {
+  color: #0a0a0a !important;
 }
 
 .vinyl-player-card .vinyl-badge-dark,
