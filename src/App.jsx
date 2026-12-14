@@ -6,7 +6,7 @@ import { CookieConsentProvider } from './context/CookieConsentContext';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import Waveform from './components/Waveform';
+import DotGridBackground from './components/DotGridBackground';
 import Chatbot from './components/Chatbot';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -77,16 +77,16 @@ function App() {
     <CookieConsentProvider>
     <Router>
       <ScrollToTop />
-      <div className="flex flex-col min-h-screen relative bg-white dark:bg-[#0a0a0a] font-outfit" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      <div className="flex flex-col min-h-screen relative bg-transparent font-outfit">
         
-        {/* Animated Waveform Background globally behind cards */}
-        <Waveform />
+        {/* Fixed Viewport-Locked Interactive Dot-Grid Background */}
+        <DotGridBackground />
 
         {/* Global Navigation Header */}
         <Navbar />
 
         {/* Main Routed Content with Accessibility Landmark & Suspense Fallback */}
-        <main id="main-content" tabIndex={-1} className="flex-grow outline-none">
+        <main id="main-content" tabIndex={-1} className="relative z-10 flex-grow outline-none bg-transparent">
           <ErrorBoundary>
             <Suspense fallback={<PageLoader />}>
 
