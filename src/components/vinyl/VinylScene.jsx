@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useImperativeHandle, useRef, useState, forwardRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
@@ -10,13 +10,21 @@ import {
 } from './vinylTexture';
 
 const SPIN_RAD_PER_SEC = (Math.PI * 2) / 1.8; // ~33 RPM (1 rotation every ~1.8s)
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-const VinylScene = ({
+const VinylScene = forwardRef(({
   isPaused,
   onColorChange
-}) => {
+}, ref) => {
   const mountRef = useRef(null);
   const [isWebGlSupported, setIsWebGlSupported] = useState(true);
+  const zoomApiRef = useRef(null);
+
+  useImperativeHandle(ref, () => ({
+    zoomIn: () => zoomApiRef.current?.zoomIn(),
+    zoomOut: () => zoomApiRef.current?.zoomOut(),
+    resetView: () => zoomApiRef.current?.resetView()
+  }), []);
 
   const colorIndexRef = useRef(0);
   const targetFaceColorRef = useRef(new THREE.Color(VINYL_COLORS[0].color));
@@ -76,8 +84,9 @@ const VinylScene = ({
     // ----------------------------------------------------
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
-    const lookTarget = new THREE.Vector3(0, 1.48, -0.38);
-    const camDir = new THREE.Vector3(2.85, 2.95, 5.95).normalize();
+    const lookTarget = new THREE.Vector3(-0.08, 1.15, -0.28);
+    const defaultCamDir = new THREE.Vector3(2.85, 2.95, 5.95).normalize();
+    const camDir = defaultCamDir.clone();
 
     // 8 bounding corners covering entire turntable cabinet, feet, & upright open dust cover
     const boundCorners = [];
@@ -93,18 +102,17 @@ const VinylScene = ({
     const camUp = new THREE.Vector3();
     const relCorner = new THREE.Vector3();
 
-    const fitCamera = (w, h) => {
+    const computeFitDistance = (w, h, dirVec) => {
       const safeW = Math.max(w, 1);
       const safeH = Math.max(h, 1);
       const aspect = safeW / safeH;
-      camera.aspect = aspect;
 
       const vFov = THREE.MathUtils.degToRad(camera.fov);
       const tanHalfV = Math.tan(vFov / 2);
       const tanHalfH = tanHalfV * aspect;
 
-      camRight.crossVectors(worldUp, camDir).normalize();
-      camUp.crossVectors(camDir, camRight).normalize();
+      camRight.crossVectors(worldUp, dirVec).normalize();
+      camUp.crossVectors(dirVec, camRight).normalize();
 
       const margin = aspect < 1.05 ? 1.16 : 1.12;
       let dist = 8.4;
@@ -112,19 +120,37 @@ const VinylScene = ({
         relCorner.subVectors(c, lookTarget);
         const dx = Math.abs(relCorner.dot(camRight));
         const dy = Math.abs(relCorner.dot(camUp));
-        const dz = relCorner.dot(camDir);
+        const dz = relCorner.dot(dirVec);
         dist = Math.max(
           dist,
           dz + (dy * margin) / tanHalfV,
           dz + (dx * margin) / tanHalfH
         );
       }
+      return { dist, aspect };
+    };
 
-      camera.position.copy(lookTarget).addScaledVector(camDir, dist);
+    let defaultDist = computeFitDistance(width, height, defaultCamDir).dist;
+    const fitCamera = (w, h, preserveCurrentZoom = false) => {
+      const { dist: fitDefaultDist, aspect } = computeFitDistance(w, h, defaultCamDir);
+      defaultDist = fitDefaultDist;
+      const { dist: fitCurrentDirDist } = computeFitDistance(w, h, camDir);
+
+      camera.aspect = aspect;
+      const minD = Math.max(3.8, fitDefaultDist * 0.42);
+      const maxD = fitDefaultDist * 1.5;
+
+      const targetD = preserveCurrentZoom
+        ? THREE.MathUtils.clamp(camera.position.distanceTo(lookTarget), minD, maxD)
+        : fitCurrentDirDist;
+
+      camera.position.copy(lookTarget).addScaledVector(camDir, targetD);
       camera.lookAt(lookTarget);
       camera.updateProjectionMatrix();
+
+      return { minD, maxD };
     };
-    fitCamera(width, height);
+    const initialLimits = fitCamera(width, height, false);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -142,23 +168,32 @@ const VinylScene = ({
     container.appendChild(renderer.domElement);
 
     // ----------------------------------------------------
-    // 2. ORBIT CONTROLS (Drag only, zoom & pan disabled, limited angles)
+    // 2. ORBIT CONTROLS (Zoom enabled via Ctrl+wheel / pinch, no pan, bounded angles & distance)
     // ----------------------------------------------------
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(lookTarget);
-    controls.enableZoom = false;
+    controls.enableZoom = true;
+    controls.zoomSpeed = 0.85;
     controls.enablePan = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.autoRotate = false;
     controls.rotateSpeed = 0.65;
+    controls.minDistance = initialLimits.minD;
+    controls.maxDistance = initialLimits.maxD;
     controls.minPolarAngle = Math.PI * 0.16;
     controls.maxPolarAngle = Math.PI * 0.44;
     controls.minAzimuthAngle = -Math.PI * 0.38;
     controls.maxAzimuthAngle = Math.PI * 0.38;
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_PAN
+    };
+    // Preserve vertical page scroll on mobile touch swipe while allowing horizontal drag rotate & 2-finger pinch
+    renderer.domElement.style.touchAction = 'pan-y';
     controls.update();
 
-    // Keep camera direction synced with user drag so resize preserves aspect framing
+    // Keep camera direction synced with user drag
     const updateCamDir = () => {
       camDir.copy(camera.position).sub(controls.target).normalize();
     };
@@ -724,10 +759,57 @@ const VinylScene = ({
     });
 
     // ----------------------------------------------------
-    // 10. RAYCASTER TAP TO CHANGE VINYL COLOR (DRAG SAFE)
+    // 10. ZOOM TWEEN CONTROLS, WHEEL GUARD & RAYCASTER TAP
     // ----------------------------------------------------
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
+    const tmpSphericalA = new THREE.Spherical();
+    const tmpSphericalB = new THREE.Spherical();
+    const tmpSphericalCur = new THREE.Spherical();
+    const tmpOffset = new THREE.Vector3();
+
+    // Active smooth camera animation tween (for +, -, Reset)
+    let activeTween = null;
+    const cancelTween = () => {
+      activeTween = null;
+    };
+
+    const startSphericalTween = (endRadius, endDir, durationMs) => {
+      tmpOffset.copy(camera.position).sub(controls.target);
+      tmpSphericalA.setFromVector3(tmpOffset);
+      tmpOffset.copy(endDir).normalize().multiplyScalar(endRadius);
+      tmpSphericalB.setFromVector3(tmpOffset);
+
+      activeTween = {
+        startTime: performance.now(),
+        duration: durationMs,
+        startRadius: tmpSphericalA.radius,
+        startPhi: tmpSphericalA.phi,
+        startTheta: tmpSphericalA.theta,
+        endRadius: tmpSphericalB.radius,
+        endPhi: tmpSphericalB.phi,
+        endTheta: tmpSphericalB.theta
+      };
+    };
+
+    const zoomByFactor = (factor) => {
+      const currentBaseRadius = activeTween
+        ? activeTween.endRadius
+        : camera.position.distanceTo(controls.target);
+      const nextRadius = THREE.MathUtils.clamp(
+        currentBaseRadius * factor,
+        controls.minDistance,
+        controls.maxDistance
+      );
+      const targetDir = camera.position.clone().sub(controls.target).normalize();
+      startSphericalTween(nextRadius, targetDir, 200);
+    };
+
+    zoomApiRef.current = {
+      zoomIn: () => zoomByFactor(0.85),
+      zoomOut: () => zoomByFactor(1 / 0.85),
+      resetView: () => startSphericalTween(defaultDist, defaultCamDir, 280)
+    };
 
     const triggerColorChange = () => {
       const nextIndex = (colorIndexRef.current + 1) % VINYL_COLORS.length;
@@ -744,18 +826,46 @@ const VinylScene = ({
       }
     };
 
+    const activePointers = new Set();
+    let activePointerId = null;
+    let pointerMoved = false;
+    let hadMultiTouch = false;
+
     const handlePointerDown = (e) => {
+      cancelTween();
+      activePointers.add(e.pointerId);
+
+      if (activePointers.size > 1) {
+        hadMultiTouch = true;
+        pointerMoved = true;
+        return;
+      }
+
+      activePointerId = e.pointerId;
+      pointerMoved = false;
       pointerStateRef.current.downX = e.clientX;
       pointerStateRef.current.downY = e.clientY;
       pointerStateRef.current.downTime = performance.now();
     };
 
+    const handlePointerMove = (e) => {
+      if (e.pointerId === activePointerId && !pointerMoved) {
+        const { downX, downY } = pointerStateRef.current;
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
+          pointerMoved = true;
+        }
+      }
+    };
+
     const handlePointerUp = (e) => {
+      const wasTracked = e.pointerId === activePointerId;
+      activePointers.delete(e.pointerId);
+
       const { downX, downY, downTime } = pointerStateRef.current;
       const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
       const dt = performance.now() - downTime;
 
-      if (moveDist < 6 && dt < 350) {
+      if (wasTracked && !hadMultiTouch && !pointerMoved && moveDist < 6 && dt < 350) {
         const rect = renderer.domElement.getBoundingClientRect();
         pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointerNdc.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
@@ -766,11 +876,57 @@ const VinylScene = ({
           triggerColorChange();
         }
       }
+
+      if (activePointers.size === 0) {
+        activePointerId = null;
+        hadMultiTouch = false;
+        pointerMoved = false;
+      }
+    };
+
+    const handlePointerCancel = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 0) {
+        activePointerId = null;
+        hadMultiTouch = false;
+        pointerMoved = false;
+      }
+    };
+
+    // Ctrl/Cmd + Wheel Zoom ONLY; normal wheel scrolls the page normally
+    const handleContainerWheelCapture = (e) => {
+      if (!(e.ctrlKey || e.metaKey)) {
+        // Prevent OrbitControls from intercepting normal page scrolling
+        e.stopPropagation();
+        return;
+      }
+      // Prevent browser viewport zoom and allow OrbitControls to smoothly zoom the turntable
+      e.preventDefault();
+      cancelTween();
+    };
+
+    const handleTouchStart = (e) => {
+      if (e.touches.length >= 2) {
+        hadMultiTouch = true;
+        cancelTween();
+      }
+    };
+
+    const handleTouchMove = (e) => {
+      if (e.touches.length >= 2) {
+        // Let OrbitControls handle two-finger pinch without zooming the browser page
+        e.preventDefault();
+      }
     };
 
     const domEl = renderer.domElement;
+    container.addEventListener('wheel', handleContainerWheelCapture, { capture: true, passive: false });
     domEl.addEventListener('pointerdown', handlePointerDown);
+    domEl.addEventListener('pointermove', handlePointerMove);
     domEl.addEventListener('pointerup', handlePointerUp);
+    domEl.addEventListener('pointercancel', handlePointerCancel);
+    domEl.addEventListener('touchstart', handleTouchStart, { passive: true });
+    domEl.addEventListener('touchmove', handleTouchMove, { passive: false });
 
     // ----------------------------------------------------
     // 11. ANIMATION LOOP + INTERSECTION OBSERVER
@@ -825,7 +981,34 @@ const VinylScene = ({
         tonearmPivotGroup.rotation.y = baseTonearmYaw + Math.sin(playElapsed * 1.4) * 0.006;
       }
 
-      controls.update();
+      // Active button zoom / reset camera tween
+      if (activeTween) {
+        const rawT = Math.min(1, (performance.now() - activeTween.startTime) / activeTween.duration);
+        const t = easeOutCubic(rawT);
+
+        // Shortest-angle delta around azimuth theta
+        let dTheta = activeTween.endTheta - activeTween.startTheta;
+        if (dTheta > Math.PI) dTheta -= Math.PI * 2;
+        if (dTheta < -Math.PI) dTheta += Math.PI * 2;
+
+        tmpSphericalCur.set(
+          THREE.MathUtils.lerp(activeTween.startRadius, activeTween.endRadius, t),
+          THREE.MathUtils.lerp(activeTween.startPhi, activeTween.endPhi, t),
+          activeTween.startTheta + dTheta * t
+        );
+        camera.position.copy(controls.target).add(tmpOffset.setFromSpherical(tmpSphericalCur));
+
+        controls.enableDamping = false;
+        controls.update();
+        controls.enableDamping = true;
+
+        if (rawT >= 1) {
+          activeTween = null;
+        }
+      } else {
+        controls.update();
+      }
+
       renderer.render(scene, camera);
     };
 
@@ -839,7 +1022,10 @@ const VinylScene = ({
       const w = container.clientWidth;
       const h = container.clientHeight;
       if (w > 0 && h > 0) {
-        fitCamera(w, h);
+        const limits = fitCamera(w, h, true);
+        controls.minDistance = limits.minD;
+        controls.maxDistance = limits.maxD;
+        controls.update();
         renderer.setSize(w, h);
       }
     };
@@ -852,10 +1038,16 @@ const VinylScene = ({
       window.removeEventListener('resize', handleResize);
       resizeObserver.disconnect();
       observer.disconnect();
+      container.removeEventListener('wheel', handleContainerWheelCapture, { capture: true });
       domEl.removeEventListener('pointerdown', handlePointerDown);
+      domEl.removeEventListener('pointermove', handlePointerMove);
       domEl.removeEventListener('pointerup', handlePointerUp);
+      domEl.removeEventListener('pointercancel', handlePointerCancel);
+      domEl.removeEventListener('touchstart', handleTouchStart);
+      domEl.removeEventListener('touchmove', handleTouchMove);
       controls.removeEventListener('change', updateCamDir);
       controls.dispose();
+      zoomApiRef.current = null;
       if (animId) cancelAnimationFrame(animId);
 
       disposables.forEach((d) => {
@@ -886,10 +1078,13 @@ const VinylScene = ({
     <div
       ref={mountRef}
       role="region"
-      aria-label="Interactive 3D Turntable. Tap vinyl to change color, drag to rotate."
-      className="w-full h-[340px] sm:h-[400px] lg:h-[420px] relative cursor-grab active:cursor-grabbing select-none overflow-hidden touch-none"
+      aria-label="Interactive 3D Turntable. Tap vinyl to change color, drag to rotate, pinch or Ctrl + scroll to zoom."
+      style={{ touchAction: 'pan-y' }}
+      className="w-full h-[340px] sm:h-[400px] lg:h-[420px] relative cursor-grab active:cursor-grabbing select-none overflow-hidden"
     />
   );
-};
+});
+
+VinylScene.displayName = 'VinylScene';
 
 export default VinylScene;

@@ -584,6 +584,46 @@ a.editorial-tag:hover {
 .dark .vinyl-player-card .editorial-btn-solid:hover * {
   color: #0a0a0a !important;
 }
+.vinyl-player-card:focus-visible {
+  outline: 1px solid #0a0a0a !important;
+  outline-offset: 2px;
+}
+.vinyl-player-card .vinyl-scroll-hint,
+.light .vinyl-player-card .vinyl-scroll-hint,
+.dark .vinyl-player-card .vinyl-scroll-hint {
+  color: #71717a !important;
+}
+.vinyl-player-card .vinyl-zoom-btn,
+.light .vinyl-player-card .vinyl-zoom-btn,
+.dark .vinyl-player-card .vinyl-zoom-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: var(--radius) !important;
+  border: 1px solid rgba(10, 10, 10, 0.25) !important;
+  background-color: transparent !important;
+  color: #0a0a0a !important;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.vinyl-player-card .vinyl-zoom-btn *,
+.light .vinyl-player-card .vinyl-zoom-btn *,
+.dark .vinyl-player-card .vinyl-zoom-btn * {
+  color: #0a0a0a !important;
+}
+.vinyl-player-card .vinyl-zoom-btn:hover,
+.light .vinyl-player-card .vinyl-zoom-btn:hover,
+.dark .vinyl-player-card .vinyl-zoom-btn:hover {
+  border-color: #0a0a0a !important;
+  background-color: rgba(10, 10, 10, 0.05) !important;
+}
+.vinyl-player-card .vinyl-zoom-btn:focus-visible,
+.light .vinyl-player-card .vinyl-zoom-btn:focus-visible,
+.dark .vinyl-player-card .vinyl-zoom-btn:focus-visible {
+  outline: 1px solid #0a0a0a !important;
+  outline-offset: 1px;
+}
 
 /* ═══════════════════════════════════════════════════════════════
    COMPACT PRIVACY POPUP (Theme-Aware Editorial Tokens)
