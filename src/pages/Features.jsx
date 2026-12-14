@@ -50,7 +50,7 @@ const pipeline = [
 
 const Features = () => {
   return (
-    <div className="relative pt-20 overflow-x-hidden min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-white font-outfit">
+    <div className="relative pt-20 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-white font-outfit">
 
       <SeoHead
         title="Distribution Features & Delivery Network | Adventure Records"

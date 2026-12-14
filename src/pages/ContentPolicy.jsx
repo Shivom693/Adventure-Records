@@ -2,7 +2,7 @@ import React from 'react';
 
 const ContentPolicy = () => {
   return (
-    <div className="relative pt-12 pb-24 min-h-screen bg-white dark:bg-[#0a0a0a] text-zinc-700 dark:text-zinc-300 font-outfit">
+    <div className="relative pt-12 pb-24 min-h-screen bg-transparent text-zinc-700 dark:text-zinc-300 font-outfit">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
         {/* Header */}

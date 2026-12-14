@@ -204,7 +204,7 @@ const SecuritySettings = () => {
   const securityScore = calcSecurityScore();
 
   return (
-    <div className="relative pt-12 pb-24 min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+    <div className="relative pt-12 pb-24 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         

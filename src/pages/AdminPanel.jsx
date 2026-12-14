@@ -302,7 +302,7 @@ const AdminPanel = () => {
 
   if (loading) {
     return (
-      <div className="pt-32 flex flex-col items-center justify-center min-h-[500px] bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+      <div className="pt-32 flex flex-col items-center justify-center min-h-[500px] bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
         <RefreshCw className="w-6 h-6 animate-spin text-[#0a0a0a] dark:text-white" />
       </div>
     );
@@ -311,7 +311,7 @@ const AdminPanel = () => {
   // Restrict access to Admin
   if (currentUser?.role !== 'Admin' && currentUser?.email !== 'adventureof693@gmail.com') {
     return (
-      <div className="pt-32 pb-24 min-h-screen bg-white dark:bg-[#0a0a0a] text-center font-outfit">
+      <div className="pt-32 pb-24 min-h-screen bg-transparent text-center font-outfit">
         <div className="max-w-md mx-auto px-4 space-y-6">
           <div className="w-12 h-12 rounded-none bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-500 flex items-center justify-center mx-auto">
             <ShieldAlert className="w-6 h-6" />
@@ -326,7 +326,7 @@ const AdminPanel = () => {
   }
 
   return (
-    <div className="relative pt-20 pb-16 min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+    <div className="relative pt-20 pb-16 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 relative z-10 space-y-8">
         

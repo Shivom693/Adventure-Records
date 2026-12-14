@@ -125,7 +125,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="relative pt-20 overflow-x-hidden min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+    <div className="relative pt-20 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
       {/* Header (Left-aligned Editorial) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">

@@ -133,7 +133,7 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="relative pt-20 flex items-center justify-center min-h-[calc(100vh-80px)] overflow-hidden bg-white dark:bg-[#0a0a0a]">
+    <div className="relative pt-20 flex items-center justify-center min-h-[calc(100vh-80px)] overflow-hidden bg-transparent">
 
       <div className="w-full max-w-md px-4 py-8 z-10">
         <div className="minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/20 relative">

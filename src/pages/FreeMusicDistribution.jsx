@@ -71,7 +71,7 @@ const FreeMusicDistribution = () => {
   };
 
   return (
-    <div className="relative pt-12 pb-24 min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+    <div className="relative pt-12 pb-24 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
       <SeoHead
         title="Free Music Distribution Guide for Independent Artists | Adventure Records"

@@ -60,7 +60,7 @@ const IndiaDistributionGuide = () => {
   };
 
   return (
-    <div className="relative pt-12 pb-24 min-h-screen bg-white dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+    <div className="relative pt-12 pb-24 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
       <SeoHead
         title="Music Distribution India | Release Music to JioSaavn, Wynk & Spotify | Adventure Records"
