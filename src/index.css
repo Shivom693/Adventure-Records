@@ -17,7 +17,7 @@
   --bg-elevated: #f4f4f5;
   --bg-footer: rgba(250, 250, 250, 0.45);
   --dot-grid-rgb: 0, 0, 0;
-  --dot-grid-alpha: 0.18;
+  --dot-grid-alpha: 0.32;
   --bg-nav: #ffffff;
   --bg-input: #fafafa;
   --bg-surface: rgba(0, 0, 0, 0.04);
@@ -82,7 +82,7 @@
   --bg-elevated: #1c1c1c;
   --bg-footer: rgba(12, 12, 14, 0.58);
   --dot-grid-rgb: 255, 255, 255;
-  --dot-grid-alpha: 0.22;
+  --dot-grid-alpha: 0.38;
   --bg-nav: #0a0a0a;
   --bg-input: #141414;
   --bg-surface: rgba(255, 255, 255, 0.05);

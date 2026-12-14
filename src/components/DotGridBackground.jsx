@@ -2,16 +2,28 @@ import React, { useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
 /**
- * Tunable configuration for the viewport-locked dot-grid background.
- * Adjust spacing, dot diameters, interaction radii, or timings here.
+ * Tunable size & opacity constants for the viewport-locked dot-grid background.
+ * Primary resting colors/alphas come from CSS vars (--dot-grid-rgb / --dot-grid-alpha)
+ * in src/index.css; DOT_OPACITY serves as the matching theme fallback.
+ */
+export const DOT_SIZE = 2;             // px resting dot diameter (sharp, zero blur/glow)
+export const DOT_SIZE_HOVER = 3.5;     // px highlighted dot diameter near pointer/touch
+export const DOT_OPACITY = {
+  light: 0.32,                         // resting opacity in light mode (~0.30–0.35)
+  dark: 0.38,                          // resting opacity in dark mode (~0.35–0.40)
+};
+export const DOT_OPACITY_HOVER = 1.0;  // peak opacity near cursor/touch (~1.0)
+
+/**
+ * Full configuration for spacing, interaction radii, and animation timings.
  */
 export const DOT_GRID_CONFIG = {
   desktopSpacing: 64,       // px on desktop (>= 768px; within 56–72px range)
   mobileSpacing: 48,        // px on mobile (< 768px)
   mobileBreakpoint: 768,    // px
-  baseDiameter: 1.5,        // px resting dot diameter (sharp, zero blur/glow)
-  hoverMaxDiameter: 3.0,    // px max diameter near pointer/touch
-  hoverMaxAlpha: 0.8,       // peak opacity at pointer/touch center
+  baseDiameter: DOT_SIZE,
+  hoverMaxDiameter: DOT_SIZE_HOVER,
+  hoverMaxAlpha: DOT_OPACITY_HOVER,
   hoverRadius: 140,         // px interaction radius (~140px)
   hoverReturnTauMs: 95,     // exponential decay constant (~300ms full smooth return)
   rippleDurationMs: 600,    // click/tap ripple duration (~600ms)
@@ -38,14 +50,16 @@ function readThemeDotTokens() {
   const rawAlpha = parseFloat(styles.getPropertyValue('--dot-grid-alpha').trim());
 
   const rgb = rawRgb || (isDarkClass ? '255, 255, 255' : '0, 0, 0');
-  const alpha = Number.isFinite(rawAlpha) ? clamp01(rawAlpha) : (isDarkClass ? 0.22 : 0.18);
+  const alpha = Number.isFinite(rawAlpha)
+    ? clamp01(rawAlpha)
+    : (isDarkClass ? DOT_OPACITY.dark : DOT_OPACITY.light);
   return { rgb, alpha };
 }
 
 const DotGridBackground = () => {
   const canvasRef = useRef(null);
   const { isDark } = useTheme();
-  const themeTokensRef = useRef({ rgb: '0, 0, 0', alpha: 0.18 });
+  const themeTokensRef = useRef({ rgb: '0, 0, 0', alpha: DOT_OPACITY.light });
 
   // Sync CSS variable tokens immediately whenever ThemeContext switches
   useEffect(() => {
@@ -237,7 +251,7 @@ const DotGridBackground = () => {
 
         const hoverAlpha = idleAlpha + (DOT_GRID_CONFIG.hoverMaxAlpha - idleAlpha) * currentHover;
         const finalAlpha = Math.min(
-          0.85,
+          DOT_OPACITY_HOVER,
           Math.max(0.08, hoverAlpha + rippleStrength * DOT_GRID_CONFIG.rippleAlphaBoost)
         );
         const finalRadius =
