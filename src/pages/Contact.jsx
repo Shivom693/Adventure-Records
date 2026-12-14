@@ -131,13 +131,13 @@ const Contact = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
           <p className="editorial-eyebrow">
-            01 / Helpdesk &amp; Support
+            01 / Support
           </p>
           <h1 className="font-heading font-extrabold text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Contact Our Distribution Team
+            Talk to our team
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Need help registering your Official Artist Channel, checking catalog releases, resolving payment questions, or submitting takedowns? Get in touch with our operations desk.
+            Questions about release checks, Official Artist Channels, UPI payments, or takedowns? Write to us below.
           </p>
         </div>
       </section>
@@ -150,11 +150,11 @@ const Contact = () => {
           <div className="lg:col-span-5 space-y-8">
             <div className="minimal-card rounded-none p-8 border-black/15 dark:border-white/15 space-y-6">
               <div className="space-y-2">
-                <p className="editorial-eyebrow">02 / Direct Channels</p>
-                <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Support Channels</h3>
+                <p className="editorial-eyebrow">02 / Direct Contact</p>
+                <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Reach us directly</h3>
               </div>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-                Our operations team operates 9 AM to 6 PM (IST), Monday through Saturday. Support tickets receive automated email tracking and are answered within 12 hours.
+                Support hours are 9 AM to 6 PM IST, Monday through Saturday. Ticket replies go out by email within 12 hours.
               </p>
 
               <div className="space-y-6 pt-4 border-t border-black/10 dark:border-white/10">
@@ -164,8 +164,8 @@ const Contact = () => {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-semibold text-[#0a0a0a] dark:text-white text-sm">Direct Phone Hotline</h5>
-                    <p className="text-zinc-500 text-xs mt-0.5">Call or WhatsApp Support</p>
+                    <h5 className="font-semibold text-[#0a0a0a] dark:text-white text-sm">Phone &amp; WhatsApp</h5>
+                    <p className="text-zinc-500 text-xs mt-0.5">Direct support line</p>
                     <a
                       href="tel:+919691546208"
                       className="text-lg font-bold text-[#0a0a0a] dark:text-white hover:underline mt-1 block"
@@ -181,8 +181,8 @@ const Contact = () => {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-semibold text-[#0a0a0a] dark:text-white text-sm">Email Helpdesk</h5>
-                    <p className="text-zinc-500 text-xs mt-0.5">Official Ingestion &amp; Billing Desk</p>
+                    <h5 className="font-semibold text-[#0a0a0a] dark:text-white text-sm">Email Support</h5>
+                    <p className="text-zinc-500 text-xs mt-0.5">Releases &amp; billing help</p>
                     <a
                       href="mailto:adventureof693@gmail.com"
                       className="text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white font-semibold mt-1 block"
@@ -198,8 +198,8 @@ const Contact = () => {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-semibold text-[#0a0a0a] dark:text-white text-sm">Operations Office</h5>
-                    <p className="text-zinc-500 text-xs mt-0.5">Distribution Headquarters</p>
+                    <h5 className="font-semibold text-[#0a0a0a] dark:text-white text-sm">Office</h5>
+                    <p className="text-zinc-500 text-xs mt-0.5">Adventure Records</p>
                     <p className="text-zinc-600 dark:text-zinc-300 text-xs mt-1 leading-relaxed">
                       Adventure Records, Rode Bus Stand Complex, Satna, MP, 485005, India
                     </p>
@@ -213,9 +213,9 @@ const Contact = () => {
           {/* Contact form */}
           <div className="lg:col-span-7">
             <div className="minimal-card rounded-none p-8 sm:p-10 border-black/15 dark:border-white/15 relative">
-              <p className="editorial-eyebrow mb-2">03 / Support Form</p>
-              <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white mb-2">Open Support Ticket</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 text-xs mb-6">Submit your inquiry with optional documents or payment receipts for fast resolution.</p>
+              <p className="editorial-eyebrow mb-2">03 / Ticket Form</p>
+              <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white mb-2">Send a support ticket</h3>
+              <p className="text-zinc-600 dark:text-zinc-400 text-xs mb-6">Add your question and attach screenshots or payment receipts if needed.</p>
 
               {status.error && (
                 <div className="p-4 mb-6 rounded-none bg-red-500/10 border border-red-500/25 text-red-600 dark:text-red-400 text-xs flex items-center gap-2.5">
@@ -227,7 +227,7 @@ const Contact = () => {
               {status.submitted ? (
                 <div className="p-8 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-center space-y-4">
                   <CheckCircle2 className="w-12 h-12 text-emerald-600 dark:text-emerald-400 mx-auto" />
-                  <h4 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Ticket Logged Successfully</h4>
+                  <h4 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Ticket received</h4>
 
                   <div className="editorial-tag editorial-tag-success font-mono my-2">
                     <span>Ticket ID: {status.ticketId}</span>
@@ -235,12 +235,12 @@ const Contact = () => {
 
                   {status.emailDelivery?.customerSent ? (
                     <p className="text-zinc-700 dark:text-zinc-300 text-xs max-w-md mx-auto leading-relaxed">
-                      A confirmation email has been dispatched to your inbox. Our curation team will review your inquiry within <strong className="text-[#0a0a0a] dark:text-white">12 hours</strong>.
+                      We sent a confirmation email to your inbox and will reply within <strong className="text-[#0a0a0a] dark:text-white">12 hours</strong>.
                     </p>
                   ) : (
                     <div className="max-w-md mx-auto p-3 rounded-none bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs leading-relaxed">
-                      Your ticket was saved in our support queue, but the confirmation email could not be delivered right now
-                      {status.emailDelivery?.customerError ? ` (${status.emailDelivery.customerError})` : ''}. Please keep your Ticket ID for reference.
+                      Your ticket is saved, but we could not send the confirmation email right now
+                      {status.emailDelivery?.customerError ? ` (${status.emailDelivery.customerError})` : ''}. Save your Ticket ID above.
                     </div>
                   )}
 
@@ -248,7 +248,7 @@ const Contact = () => {
                     onClick={() => setStatus({ submitted: false, error: null, ticketId: null, emailDelivery: null })}
                     className="btn-secondary text-xs mt-4"
                   >
-                    Open Another Support Ticket
+                    Send another ticket
                   </button>
                 </div>
               ) : (
@@ -277,7 +277,7 @@ const Contact = () => {
                         id="name"
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder="e.g. Alex Vance"
+                        placeholder="Your full name"
                         className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                       />
                     </div>
@@ -291,7 +291,7 @@ const Contact = () => {
                         id="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="artist@domain.com"
+                        placeholder="you@example.com"
                         className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                       />
                     </div>
@@ -345,7 +345,7 @@ const Contact = () => {
                       rows={5}
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Please provide full details about your request, issue, or question..."
+                      placeholder="Describe your question, release ID, or payment issue..."
                       className="w-full bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-none px-4 py-3 text-xs text-[#0a0a0a] dark:text-white placeholder-zinc-500 focus:outline-none focus:border-black dark:focus:border-white transition-colors resize-none"
                     />
                   </div>
@@ -432,12 +432,12 @@ const Contact = () => {
                     {loading ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Submitting Ticket...</span>
+                        <span>Sending ticket...</span>
                       </>
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        <span>Submit Support Ticket</span>
+                        <span>Send ticket</span>
                       </>
                     )}
                   </button>

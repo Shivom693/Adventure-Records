@@ -5,37 +5,35 @@ import { Check } from 'lucide-react';
 export const PRICING_PLANS = [
   {
     name: 'SINGLE',
-    badge: 'Debut Release',
+    badge: 'Single Track',
     price: '₹100',
     period: 'Per Release',
-    subtitle: 'For 1-track releases',
+    subtitle: 'For 1 song',
     features: [
-      'Worldwide digital distribution',
-      'Release delivery to 150+ platforms',
-      'Free ISRC & UPC/EAN codes',
-      'Release metadata management',
-      '100% royalty retention',
-      'Basic release analytics'
+      'Delivery to 150+ stores',
+      'Free ISRC & UPC codes',
+      'Track metadata management',
+      '100% royalty payout',
+      'Release analytics'
     ],
     cta: 'Release a Single',
     popular: false
   },
   {
     name: 'EP',
-    badge: 'Most Popular',
+    badge: 'Popular',
     price: '₹500',
     period: 'Per Release',
-    subtitle: 'For 2–6 track releases',
+    subtitle: 'For 2 to 6 songs',
     features: [
-      'Worldwide digital distribution',
-      'Priority express DSP delivery',
-      'Free ISRC & UPC/EAN codes',
-      'Complete metadata management',
-      '100% royalty retention',
-      'Release analytics & catalog tools',
+      'Delivery to 150+ stores',
+      '24-48 hour express delivery',
+      'Free ISRC & UPC codes',
+      'Track metadata management',
+      '100% royalty payout',
       'Multi-track EP sequencing'
     ],
-    cta: 'Distribute Your EP',
+    cta: 'Release an EP',
     popular: true
   },
   {
@@ -43,17 +41,16 @@ export const PRICING_PLANS = [
     badge: 'Full Catalog',
     price: '₹1,000',
     period: 'Per Release',
-    subtitle: 'For 7+ track releases',
+    subtitle: 'For 7 or more songs',
     features: [
-      'Worldwide digital distribution',
-      'Priority express DSP delivery',
-      'Free ISRC & UPC/EAN codes',
-      'Complete metadata management',
-      '100% royalty retention',
-      'Release analytics & catalog tools',
-      'Full album tracklist & splits'
+      'Delivery to 150+ stores',
+      '24-48 hour express delivery',
+      'Free ISRC & UPC codes',
+      'Track metadata management',
+      '100% royalty payout',
+      'Full tracklist & royalty splits'
     ],
-    cta: 'Distribute Your Album',
+    cta: 'Release an Album',
     popular: false
   }
 ];
@@ -67,8 +64,8 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
       {/* Editorial Platform Guarantees Strip */}
       <div className="platform-strip justify-start md:justify-center max-w-4xl mx-auto">
         <span className="platform-strip-item">100% Artist Royalties</span>
-        <span className="platform-strip-item">Zero Annual Renewal Fees</span>
-        <span className="platform-strip-item">Instant Razorpay UPI &amp; Card Unlock</span>
+        <span className="platform-strip-item">No Annual Fees</span>
+        <span className="platform-strip-item">UPI &amp; Card Payment via Razorpay</span>
       </div>
 
       {/* 3-Column Square Card Grid */}

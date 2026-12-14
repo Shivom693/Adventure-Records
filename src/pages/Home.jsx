@@ -24,49 +24,49 @@ const coreValues = [
   {
     icon: <Globe className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
     code: "01",
-    title: "Global Distribution",
-    description: "Reach major streaming and digital music platforms worldwide with direct API pipeline ingestion."
+    title: "150+ Stores",
+    description: "Send your music directly to Spotify, Apple Music, YouTube Music, and 150+ stores."
   },
   {
     icon: <ShieldCheck className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
     code: "02",
     title: "Keep Your Rights",
-    description: "Maintain 100% ownership and control of your master recordings, compositions, and catalog."
+    description: "You keep 100% ownership of your master recordings and song copyrights."
   },
   {
     icon: <BarChart3 className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
     code: "03",
-    title: "Royalty Management",
-    description: "Track your stream performance and manage transparent music revenue payouts directly to your bank account."
+    title: "Clear Royalty Payouts",
+    description: "Check stream numbers by platform and withdraw earnings straight to your bank."
   },
   {
     icon: <Layers className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
     code: "04",
-    title: "Release Management",
-    description: "Manage metadata, artwork, ISRCs, UPCs and release scheduling in one centralized creator dashboard."
+    title: "Simple Release Tools",
+    description: "Manage artwork, credits, ISRCs, UPCs, and release dates in one place."
   }
 ];
 
 const processSteps = [
   {
     step: "01",
-    title: "Create Your Release",
-    desc: "Upload your high-fidelity audio WAV files, artwork, and release metadata."
+    title: "Upload your track",
+    desc: "Add your WAV or FLAC audio file, cover art, and track info."
   },
   {
     step: "02",
-    title: "Review Your Music",
-    desc: "Verify your release information, rights ownership, and automated ISRC/UPC barcodes."
+    title: "Check your codes",
+    desc: "Confirm artist credits, ownership rights, and free ISRC or UPC barcodes."
   },
   {
     step: "03",
-    title: "We Distribute",
-    desc: "Your release is delivered rapidly to supported digital platforms worldwide."
+    title: "Deliver to stores",
+    desc: "We verify formatting and send your release out to digital stores worldwide."
   },
   {
     step: "04",
-    title: "Track & Earn",
-    desc: "Monitor streaming analytics and collect 100% of your earned royalties."
+    title: "Keep what you earn",
+    desc: "Track streams in your dashboard and keep 100% of every royalty."
   }
 ];
 
@@ -86,24 +86,24 @@ const testimonials = [
 ];
 
 const resourcesList = [
-  { title: "How Music Distribution Works", desc: "A complete guide to digital ingestion, store delivery, and streaming stores.", link: "/resources" },
-  { title: "ISRC vs UPC: What's the Difference?", desc: "Learn how track ISRCs and product UPCs identify your music globally.", link: "/upc-isrc-rules" },
-  { title: "How to Prepare Your Release", desc: "Audio format specifications, artwork guidelines, and submission checklists.", link: "/resources" },
-  { title: "Understanding Music Royalties", desc: "How streaming revenue, mechanical royalties, and sync earnings are collected.", link: "/resources" },
-  { title: "Music Distribution Checklist", desc: "Step-by-step checklist to ensure your release is approved without delays.", link: "/resources" }
+  { title: "How Music Distribution Works", desc: "How songs move from your hard drive into streaming stores.", link: "/resources" },
+  { title: "ISRC vs UPC: What Is the Difference?", desc: "How track ISRCs differ from release UPC barcodes.", link: "/upc-isrc-rules" },
+  { title: "How to Prepare Your Release", desc: "Audio file formats, cover art specs, and metadata checks.", link: "/resources" },
+  { title: "Understanding Music Royalties", desc: "How streaming payouts, mechanicals, and Content ID work.", link: "/resources" },
+  { title: "Music Distribution Checklist", desc: "A quick checklist before submitting your track.", link: "/resources" }
 ];
 
 const faqs = [
-  { q: "What is music distribution?", a: "Music distribution is the process of getting your recorded music onto digital platforms like Spotify, Apple Music, YouTube Music, and Amazon Music so fans worldwide can stream and buy your tracks." },
-  { q: "How long does distribution take?", a: "Standard ingestion takes 3 to 5 business days. Our priority express engine delivers releases to major digital service providers in 24 to 48 hours." },
-  { q: "Do I keep ownership of my music?", a: "Yes, 100%! Adventure Records never takes ownership of your master recordings or publishing rights. You retain 100% control of your catalog." },
-  { q: "What is an ISRC?", a: "An ISRC (International Standard Recording Code) is a unique 12-character identifier assigned to individual audio tracks to track sound recording plays and royalties worldwide." },
-  { q: "What is a UPC?", a: "A UPC (Universal Product Code) is a unique barcode number assigned to an entire album, EP, or single release product." },
-  { q: "Can I move my catalog from another distributor?", a: "Yes. Upload your tracks using the exact same ISRC and UPC barcodes and metadata to preserve stream counts and playlist placements." },
-  { q: "How do royalties work?", a: "Earnings collected from digital streaming stores are credited directly to your account. You can request payouts directly to your bank account with zero commission cuts." },
-  { q: "Can labels use Adventure Records?", a: "Yes! Our Label Plan supports multi-artist rosters, custom record label branding, automated revenue splits, and team access permissions." },
-  { q: "What happens if my release is rejected?", a: "Our curation team reviews metadata to ensure store compliance. If any issue arises (such as low artwork resolution or missing rights), you will receive exact guidance to fix and resubmit." },
-  { q: "Can I remove my release?", a: "Yes, you can request a release takedown at any time from your Artist Dashboard." }
+  { q: "What is music distribution?", a: "Music distribution delivers your recorded tracks to Spotify, Apple Music, YouTube Music, and Amazon Music so fans worldwide can listen." },
+  { q: "How long does delivery take?", a: "Standard review and store delivery takes 24 to 48 hours after payment and metadata checks, though scheduling 3 to 5 days ahead helps." },
+  { q: "Do I keep ownership of my music?", a: "Yes. You retain 100% ownership of your masters and publishing rights. We act strictly as your non-exclusive distributor." },
+  { q: "What is an ISRC?", a: "An ISRC is a 12-character code assigned to each individual audio track to track plays and royalties across stores." },
+  { q: "What is a UPC?", a: "A UPC is a single product barcode assigned to your entire Single, EP, or Album package." },
+  { q: "Can I move my catalog from another distributor?", a: "Yes. Submit the same audio files, existing ISRC codes, UPC, and metadata to keep stream counts and playlist links." },
+  { q: "How do royalties work?", a: "Earnings collected from streaming stores go directly into your dashboard balance. Request withdrawals to your bank or UPI with 0% commission cut." },
+  { q: "Can labels use Adventure Records?", a: "Yes. Independent labels can manage multi-artist catalogs, contributor splits, and scheduled releases from one account." },
+  { q: "What happens if my release is rejected?", a: "Our review team tells you exactly what failed store rules, such as low-res cover art or uncredited samples, so you can fix and resubmit." },
+  { q: "Can I remove a release later?", a: "Yes. You can submit a takedown request for any release directly from your dashboard." }
 ];
 
 const Home = () => {
@@ -156,8 +156,8 @@ const Home = () => {
     <div className="relative pt-8 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-white font-outfit">
 
       <SeoHead
-        title="Adventure Records – Official Music Distribution Platform"
-        description="Music distribution and release management for independent artists. Distribute your singles, EPs, and albums to Spotify, Apple Music, JioSaavn, Wynk & 150+ stores."
+        title="Adventure Records | Music Distribution for Independent Artists"
+        description="Release your singles, EPs, and albums to Spotify, Apple Music, JioSaavn, Wynk, and 150+ stores. Pay once per release and keep 100% of royalties."
         canonicalUrl="https://adventurerecords.web.app/"
         structuredData={[orgSchema, websiteSchema, faqSchema]}
       />
@@ -169,7 +169,7 @@ const Home = () => {
           {/* Left Content */}
           <div className="lg:col-span-7 space-y-7 text-left z-10">
             <p className="editorial-eyebrow">
-              01 / Adventure Records — Music Distribution
+              01 / Adventure Records
             </p>
 
             <h1 className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[1.02] text-[#0a0a0a] dark:text-white">
@@ -177,7 +177,7 @@ const Home = () => {
             </h1>
 
             <p className="text-zinc-600 dark:text-zinc-300 text-base sm:text-xl max-w-xl leading-relaxed font-normal">
-              Music distribution and release management for independent artists and labels. Deliver to 150+ platforms and keep 100% of your royalties.
+              Your music on Spotify, Apple Music, YouTube Music, and 150+ stores. Pay once per release and keep 100% of your royalties.
             </p>
 
             <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
@@ -185,13 +185,13 @@ const Home = () => {
                 to="/signup"
                 className="btn-primary text-sm sm:text-base"
               >
-                Start Distributing <ArrowRight className="w-4 h-4" />
+                Start distributing <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/distribution"
                 className="btn-secondary text-sm sm:text-base"
               >
-                Explore Distribution
+                See how it works
               </Link>
             </div>
           </div>
@@ -228,13 +228,13 @@ const Home = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-3 text-left">
             <p className="editorial-eyebrow">
-              03 / Platform Architecture
+              03 / What You Get
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
-              Everything you need to release music.
+              Release your music on your terms.
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-              Direct store delivery, verified catalog identifiers, and full earnings transparency under one roof.
+              Direct store delivery, free track barcodes, and clear royalty reporting.
             </p>
           </div>
 
@@ -268,14 +268,14 @@ const Home = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black/15 dark:border-white/15 pb-8">
             <div className="space-y-2 text-left">
               <p className="editorial-eyebrow">
-                04 / Workflow
+                04 / How It Works
               </p>
               <h2 className="font-heading font-bold text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white">
-                From upload to worldwide release.
+                Upload once, release everywhere.
               </h2>
             </div>
             <Link to="/upload" className="btn-secondary text-xs w-fit">
-              Submit a Release
+              Upload a release
             </Link>
           </div>
 
@@ -329,23 +329,23 @@ const Home = () => {
           {/* Right Content */}
           <div className="lg:col-span-6 space-y-6 text-left">
             <p className="editorial-eyebrow">
-              05 / Infrastructure
+              05 / Audio Delivery
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
-              Built around your music.
+              Built for independent releases.
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-              Adventure Records gives independent artists the tools to distribute music professionally without unnecessary complexity.
+              Send studio-grade audio to digital platforms without annual contracts or percentage cuts.
             </p>
 
             <ul className="grid grid-cols-1 sm:grid-cols-2 border-t border-black/15 dark:border-white/15 text-xs text-[#0a0a0a] dark:text-zinc-200 font-medium">
               {[
-                "Worldwide digital distribution",
-                "ISRC & UPC support",
-                "Release management",
-                "Royalty reporting",
-                "Artist and label tools",
-                "Catalog management"
+                "150+ digital stores",
+                "Free ISRC & UPC codes",
+                "Release date scheduling",
+                "Clear royalty reports",
+                "Artist & label tools",
+                "Direct bank payouts"
               ].map((feat, fIdx) => (
                 <li key={fIdx} className="flex items-center gap-2.5 py-3.5 pr-4 border-b border-black/10 dark:border-white/10">
                   <Check className="w-4 h-4 text-[#0a0a0a] dark:text-white shrink-0" />
@@ -356,7 +356,7 @@ const Home = () => {
 
             <div className="pt-2">
               <Link to="/distribution" className="btn-secondary text-sm">
-                Learn More <ArrowRight className="w-4 h-4" />
+                See all features <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -369,33 +369,33 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="max-w-3xl text-left space-y-3">
             <p className="editorial-eyebrow">
-              06 / Artist Ownership
+              06 / Ownership
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white">
-              Your catalog. Your identity. Your career.
+              Your catalog stays yours.
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-              Adventure Records is built to give independent artists and labels full control over how their music is released, managed and monetized.
+              You pick the release dates, keep full rights, and take down tracks whenever you choose.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="border-t-2 border-black dark:border-white pt-6 space-y-2.5">
-              <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Control</h3>
+              <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Full Control</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-                Manage your releases, custom release dates, and master catalog with full independence.
+                Set your own release dates and manage your tracks without lock-in contracts.
               </p>
             </div>
             <div className="border-t-2 border-black dark:border-white pt-6 space-y-2.5">
-              <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Transparency</h3>
+              <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Clear Stats</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-                Understand your distribution status, geographic listener data, and clear royalty statements.
+                Check stream counts by country and platform with honest payout logs.
               </p>
             </div>
             <div className="border-t-2 border-black dark:border-white pt-6 space-y-2.5">
-              <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Growth</h3>
+              <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Store Protection</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-                Build a sustainable music career with professional distribution tools and YouTube Content ID protection.
+                Collect monetization through YouTube Content ID when others use your tracks.
               </p>
             </div>
           </div>
@@ -410,13 +410,13 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
             <p className="editorial-eyebrow">
-              07 / Simple Pricing — 100% Royalties
+              07 / Pricing &amp; Royalties
             </p>
             <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
-              Simple distribution. Clear pricing.
+              Pay once per release.
             </h2>
             <p className="text-zinc-600 dark:text-zinc-300 text-sm sm:text-base max-w-xl mx-auto">
-              Pay once per release with zero annual fees. Keep 100% of every stream and download.
+              Zero annual fees. You keep 100% of every stream and download.
             </p>
           </div>
 
@@ -429,13 +429,13 @@ const Home = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] p-8 sm:p-12">
           <div className="lg:col-span-6 space-y-3 text-left">
             <p className="editorial-eyebrow">
-              08 / Global Network
+              08 / Global Stores
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
-              One release. A world of listeners.
+              One upload reaches stores worldwide.
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
-              Our delivery system routes your metadata and masters directly to global streaming stores, social apps, and monetization outlets.
+              Your audio and credits go straight to streaming apps, social feeds, and Indian platforms.
             </p>
           </div>
 
@@ -455,34 +455,34 @@ const Home = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 text-left">
               <p className="editorial-eyebrow">
-                09 / Metadata Infrastructure
+                09 / Track Codes
               </p>
               <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
-                Professional metadata, handled properly.
+                ISRC &amp; UPC codes included.
               </h2>
             </div>
             <Link to="/upc-isrc-rules" className="btn-secondary text-xs w-fit">
-              Learn About ISRC &amp; UPC <ArrowRight className="w-4 h-4" />
+              Read code rules <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="divide-y divide-black/15 dark:divide-white/15 border-y border-black/15 dark:border-white/15">
             <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-              <h3 className="md:col-span-4 font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">ISRC Identification</h3>
+              <h3 className="md:col-span-4 font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">ISRC Codes</h3>
               <p className="md:col-span-8 text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
-                Identify individual sound recordings with standard ISRC codes to track plays and collect royalties worldwide.
+                Each song gets a standard ISRC code so streams and payouts count properly.
               </p>
             </div>
             <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-              <h3 className="md:col-span-4 font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">UPC / EAN Barcodes</h3>
+              <h3 className="md:col-span-4 font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">UPC Barcodes</h3>
               <p className="md:col-span-8 text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
-                Identify complete release products (singles, EPs, albums) for global commercial store indexing.
+                Every Single, EP, or Album gets a release barcode for store indexing.
               </p>
             </div>
             <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-              <h3 className="md:col-span-4 font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Clean Metadata Hierarchy</h3>
+              <h3 className="md:col-span-4 font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Clean Track Credits</h3>
               <p className="md:col-span-8 text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
-                Keep artist names, track roles, contributors, copyright lines, and release information organized across stores.
+                List artists, producers, featured vocalists, and copyright lines cleanly across platforms.
               </p>
             </div>
           </div>
@@ -494,10 +494,10 @@ const Home = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-3 text-left">
             <p className="editorial-eyebrow">
-              10 / Creator Feedback
+              10 / Artists
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
-              Made for independent music.
+              Artists using Adventure Records.
             </h2>
           </div>
 
@@ -536,14 +536,14 @@ const Home = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="text-left">
               <p className="editorial-eyebrow">
-                11 / Knowledge Hub
+                11 / Guides
               </p>
               <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white mt-2">
-                Resources for independent artists.
+                Guides for your next release.
               </h2>
             </div>
             <Link to="/resources" className="btn-secondary text-xs w-fit">
-              View All Resources
+              All guides
             </Link>
           </div>
 
@@ -572,7 +572,7 @@ const Home = () => {
         <div className="mb-12 space-y-2 text-left">
           <p className="editorial-eyebrow">12 / FAQ</p>
           <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
-            Frequently Asked Questions
+            Common questions
           </h2>
         </div>
 
@@ -601,18 +601,18 @@ const Home = () => {
         <div className="minimal-card p-10 sm:p-14 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl text-left">
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
-              Ready to release your next record?
+              Ready to release your track?
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-              Get your music onto global streaming services with 100% ownership.
+              Deliver your music to 150+ platforms and keep 100% ownership.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link to="/signup" className="btn-primary text-sm">
-              Start Distributing
+              Start distributing
             </Link>
             <Link to="/contact" className="btn-secondary text-sm">
-              Talk to Us
+              Talk to us
             </Link>
           </div>
         </div>

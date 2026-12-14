@@ -6,49 +6,49 @@ import SeoHead from '../components/SeoHead';
 const resourcesList = [
   {
     title: 'Free Music Distribution Guide',
-    description: 'Comprehensive guide explaining how free distribution works, metadata, audio specs, royalties, and transparent pricing.',
+    description: 'How zero-commission vs fee-per-release pricing works, plus audio and artwork specs.',
     link: '/free-music-distribution',
     badge: 'Guide'
   },
   {
     title: 'Worldwide Music Distribution',
-    description: 'Learn how Adventure Records delivers tracks to Spotify, Apple Music, JioSaavn, Wynk and 150+ stores globally.',
+    description: 'How songs go out to Spotify, Apple Music, JioSaavn, Wynk, and 150+ platforms.',
     link: '/music-distribution',
     badge: 'Overview'
   },
   {
     title: 'Independent Artist Guide',
-    description: 'Everything DIY artists, solo musicians, and bands need to know to release music with 100% royalty retention.',
+    description: 'What solo musicians and bands need before scheduling a release without a label.',
     link: '/music-distribution-for-artists',
     badge: 'Artist'
   },
   {
     title: 'Music Distribution in India',
-    description: 'Tailored distribution guide for Indian artists with JioSaavn, Wynk, Gaana coverage and INR UPI payments.',
+    description: 'Release songs to JioSaavn, Wynk, and Gaana with local INR pricing and UPI payment.',
     link: '/music-distribution-india',
     badge: 'India Focus'
   },
   {
     title: 'ISRC Code Guide',
-    description: 'Learn how International Standard Recording Codes (ISRC) identify audio recordings and track play royalties.',
+    description: 'How 12-character ISRC track codes count plays and keep stream stats on transfers.',
     link: '/isrc',
     badge: 'Technical'
   },
   {
     title: 'UPC Barcode Guide',
-    description: 'Understand Universal Product Codes (UPC/EAN) for single, EP, and album release packages.',
+    description: 'How UPC and EAN barcodes identify your Single, EP, or Album package.',
     link: '/upc',
     badge: 'Technical'
   },
   {
     title: 'Music Copyright & Ownership',
-    description: 'Protect your sound recordings, master rights, composition copyrights, and understand non-exclusive agreements.',
+    description: 'The difference between master rights and composition rights, plus artwork rules.',
     link: '/copyright',
     badge: 'Legal'
   },
   {
-    title: 'Single, EP & Album Release Options',
-    description: 'Explore one-time release options: Single (₹100), EP (₹500), and Album (₹1,000) with zero recurring fees.',
+    title: 'Single, EP & Album Pricing',
+    description: 'Compare one-time release fees: Single (₹100), EP (₹500), and Album (₹1,000).',
     link: '/pricing',
     badge: 'Pricing'
   }
@@ -65,7 +65,7 @@ const Resources = () => {
 
       <SeoHead
         title="Music Distribution Resources & Guides | Adventure Records"
-        description="Comprehensive guides on music distribution, ISRC codes, UPC barcodes, music copyright, and release strategies for independent artists."
+        description="Practical guides on music distribution, ISRC codes, UPC barcodes, copyright, and release preparation for independent artists."
         canonicalUrl="https://adventurerecords.web.app/resources"
         breadcrumbs={breadcrumbs}
       />
@@ -74,13 +74,13 @@ const Resources = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
           <p className="editorial-eyebrow">
-            01 / Knowledge Center &amp; Guides
+            01 / Guides &amp; Answers
           </p>
           <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Creator Resources &amp; Guides
+            Release guides
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-base leading-relaxed">
-            Everything you need to know about releasing music, audio formats, copyright guidelines, barcode rules, and transparent distribution.
+            Clear answers on audio specs, copyright rules, ISRC barcodes, and royalties.
           </p>
         </div>
       </section>
@@ -123,9 +123,9 @@ const Resources = () => {
           <div className="flex items-start gap-4 text-left max-w-xl">
             <HelpCircle className="w-7 h-7 text-[#0a0a0a] dark:text-white shrink-0 mt-1" />
             <div className="space-y-1">
-              <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Need Direct Support?</h2>
+              <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Still have a question?</h2>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm">
-                Our support desk and help assistant are available to answer your distribution questions.
+                Message our team directly for help with a release or payment.
               </p>
             </div>
           </div>
@@ -133,7 +133,7 @@ const Resources = () => {
             to="/contact"
             className="btn-primary text-sm shrink-0"
           >
-            Contact Support Team
+            Contact support
           </Link>
         </div>
       </section>

@@ -31,7 +31,7 @@ const Footer = () => {
           <div className="lg:col-span-1 space-y-4">
             <BrandLogo variant="footer" onClick={scrollToTop} />
             <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-              Independent music distribution platform helping artists and labels release, manage, and monetize their music globally.
+              Send your music to 150+ streaming platforms and keep 100% of your royalties.
             </p>
           </div>
 
@@ -114,10 +114,10 @@ const Footer = () => {
                 <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">Digital Personal Data Protection Act, India</span>
               </div>
               <h3 className="text-sm font-bold text-[#0a0a0a] dark:text-white tracking-wide">
-                Your Data Protection &amp; Digital Rights Guaranteed
+                Data Protection &amp; Rights (DPDP Act 2023)
               </h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Adventure Records strictly complies with India's DPDP Act, 2023. You have full rights as a Data Principal to access, correct, erase your data, or revoke consent at any time. For privacy queries or Data Protection Officer contact: <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white hover:underline font-bold">adventureof693@gmail.com</a>.
+                Adventure Records follows India's DPDP Act, 2023. You can review, update, or erase your personal data anytime by writing to <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white hover:underline font-bold">adventureof693@gmail.com</a>.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -126,14 +126,14 @@ const Footer = () => {
                 onClick={triggerCookieSettingsModal}
                 className="btn-secondary text-xs"
               >
-                <Settings className="w-3.5 h-3.5" /> Cookie Settings
+                <Settings className="w-3.5 h-3.5" /> Cookie settings
               </button>
               <Link 
                 to="/privacy-policy" 
                 onClick={scrollToTop} 
                 className="btn-primary text-xs"
               >
-                <ShieldCheck className="w-3.5 h-3.5" /> Read Data Rights Policy
+                <ShieldCheck className="w-3.5 h-3.5" /> Privacy policy
               </Link>
             </div>
           </div>

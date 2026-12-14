@@ -36,10 +36,10 @@ const resolveClientKnowledge = (promptText) => {
     return AI_CONFIG.KNOWLEDGE_BASE.ROYALTIES;
   }
   if (q.includes('hello') || q.includes('hi') || q.includes('hey') || q === 'help') {
-    return "Hello! I am the Adventure Records AI Assistant. How can I help you with your music distribution, pricing (Single ₹100 / EP ₹500 / Album ₹1,000), metadata, or release status today?";
+    return "Hello, I am the Adventure Records Assistant. Ask me about release pricing (Single ₹100 / EP ₹500 / Album ₹1,000), audio requirements, or your release status.";
   }
 
-  return "Adventure Records distributes your music to Spotify, Apple Music, YouTube Music, Instagram, TikTok, and 150+ stores. Pricing is ₹100 for Singles, ₹500 for EPs, and ₹1,000 for Albums with 100% royalty retention. How else can I assist you with your release?";
+  return "Adventure Records sends tracks to Spotify, Apple Music, YouTube Music, Instagram, TikTok, and 150+ stores. One-time fees are ₹100 for Singles, ₹500 for EPs, and ₹1,000 for Albums with 100% royalties. What would you like to know?";
 };
 
 /**

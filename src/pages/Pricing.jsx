@@ -6,19 +6,19 @@ import PricingCardsGrid from '../components/PricingCardsGrid';
 const faqs = [
   {
     question: "Do I keep 100% of my music royalties?",
-    answer: "Yes, absolutely! Adventure Records takes 0% commission on your digital sales and streams. All royalties collected from Spotify, Apple, and other platforms are passed directly to your account balance."
+    answer: "Yes. Adventure Records takes 0% commission on streams and sales. Every rupee from Spotify, Apple Music, and other stores goes into your account balance."
   },
   {
     question: "Are these one-time payments per release?",
-    answer: "Yes! There are no annual recurring fees or hidden account charges. Pay once per release (₹100 for Single, ₹500 for EP, ₹1,000 for Album) and your music stays online."
+    answer: "Yes. Pay once per release (₹100 Single, ₹500 EP, ₹1,000 Album) with zero monthly or yearly renewal fees."
   },
   {
     question: "Are ISRC and UPC codes included?",
-    answer: "Yes, Adventure Records automatically generates GS1-compliant UPC barcodes and ISRC codes for all your releases completely free."
+    answer: "Yes. We assign official UPC barcodes and ISRC track codes for every release at no extra cost."
   },
   {
-    question: "How long does distribution delivery take?",
-    answer: "Our priority express ingestion engine delivers tracks to major digital service providers in 24 to 48 hours."
+    question: "How long does delivery take?",
+    answer: "Once payment and release details are checked, tracks go to major streaming platforms within 24 to 48 hours."
   }
 ];
 
@@ -35,7 +35,7 @@ const Pricing = () => {
 
       <SeoHead
         title="Music Distribution Pricing | Single ₹100, EP ₹500, Album ₹1,000 | Adventure Records"
-        description="Transparent one-time release pricing for independent music distribution. Single ₹100, EP ₹500, Album ₹1,000 with 0% royalty commission and zero annual fees."
+        description="One-time music distribution pricing: Single ₹100, EP ₹500, Album ₹1,000. Free ISRC and UPC codes, zero annual fees, and 100% royalties."
         canonicalUrl="https://adventurerecords.web.app/pricing"
         breadcrumbs={breadcrumbs}
       />
@@ -49,10 +49,10 @@ const Pricing = () => {
           Distribution Pricing
         </h1>
         <p className="text-zinc-700 dark:text-zinc-200 text-lg sm:text-xl font-medium max-w-xl sm:mx-auto">
-          Release your music. Keep 100% of royalties.
+          Pay once per release. Keep 100% of royalties.
         </p>
         <p className="text-zinc-600 dark:text-zinc-400 text-sm max-w-2xl sm:mx-auto leading-relaxed">
-          Transparent pricing with a single payment per release and zero annual renewal fees.
+          No annual subscription fees or percentage cuts.
         </p>
       </section>
 
@@ -70,11 +70,11 @@ const Pricing = () => {
             <div className="space-y-1">
               <p className="editorial-eyebrow">02 / Pricing Summary</p>
               <h2 className="text-[#0a0a0a] dark:text-white font-extrabold text-lg sm:text-xl">
-                Simple Pricing. No Confusion.
+                Pay once per release
               </h2>
             </div>
             <span className="editorial-tag">
-              0% Royalty Commission
+              0% Commission
             </span>
           </div>
 

@@ -155,8 +155,8 @@ const Navbar = () => {
                 <button
                   onClick={handleLogout}
                   className="editorial-icon-btn hover:border-red-500/40 hover:text-red-600"
-                  title="Logout Account"
-                  aria-label="Logout Account"
+                  title="Log out"
+                  aria-label="Log out"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -167,13 +167,13 @@ const Navbar = () => {
                   to="/login"
                   className="btn-secondary font-outfit text-sm"
                 >
-                  Login
+                  Log in
                 </Link>
                 <Link
                   to="/signup"
                   className="btn-primary font-outfit text-sm"
                 >
-                  Get Started
+                  Start distributing
                 </Link>
               </>
             )}
@@ -317,7 +317,7 @@ const Navbar = () => {
                       className="btn-secondary w-full !border-red-500/40 !text-red-600 text-sm"
                     >
                       <LogOut className="w-4 h-4" />
-                      Logout Account
+                      Log out
                     </button>
                   </>
                 ) : (
@@ -327,14 +327,14 @@ const Navbar = () => {
                       onClick={() => setIsOpen(false)}
                       className="btn-secondary w-full text-sm"
                     >
-                      Login
+                      Log in
                     </Link>
                     <Link
                       to="/signup"
                       onClick={() => setIsOpen(false)}
                       className="btn-primary w-full text-sm"
                     >
-                      Get Started
+                      Start distributing
                     </Link>
                   </div>
                 )}

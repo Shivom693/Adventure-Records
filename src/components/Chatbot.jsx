@@ -7,7 +7,7 @@ const Chatbot = () => {
   const [messages, setMessages] = useState([
     { 
       role: 'assistant', 
-      text: "Hi! I'm the Adventure Records Assistant. How can I help you with your music releases, pricing, or metadata today?" 
+      text: "Hello, I am the Adventure Records Assistant. Ask me about release pricing, audio specs, or ISRC and UPC codes." 
     }
   ]);
   const [input, setInput] = useState('');
@@ -65,7 +65,7 @@ const Chatbot = () => {
     setMessages([
       { 
         role: 'assistant', 
-        text: "Hi! I'm the Adventure Records Assistant. How can I help you with your music releases, pricing, or metadata today?" 
+        text: "Hello, I am the Adventure Records Assistant. Ask me about release pricing, audio specs, or ISRC and UPC codes." 
       }
     ]);
     setErrorState(null);

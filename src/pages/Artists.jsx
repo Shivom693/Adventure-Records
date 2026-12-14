@@ -6,7 +6,7 @@ import misfitImg from '../assets/misfit-arya.jpg';
 
 const featuredArtists = [
   {
-    name: 'SHIVOM TRIPATHI',
+    name: 'Shivom Tripathi',
     genre: 'Singer & Vocalist',
     streams: '18.5K+',
     image: shivomImg,
@@ -15,8 +15,8 @@ const featuredArtists = [
     quote: 'Adventure Records gave me full control to distribute my original tracks while keeping 100% of my royalties.'
   },
   {
-    name: 'MISFIT ARYA',
-    genre: 'AFRO/HIP HOP',
+    name: 'Misfit Arya',
+    genre: 'Afro / Hip Hop',
     streams: '8.9K+',
     image: misfitImg,
     fallbackImage: '/misfit-arya.jpg',
@@ -27,20 +27,20 @@ const featuredArtists = [
 
 const artistTools = [
   {
-    title: 'Instant Spotify & Apple Artist Verification',
-    description: 'Claim your official profile checkmark on Spotify for Artists and Apple Music for Artists.'
+    title: 'Artist Profile Verification',
+    description: 'Connect your official profiles on Spotify for Artists and Apple Music for Artists.'
   },
   {
-    title: '100% Royalty Retention',
-    description: 'Keep every rupee and cent earned from your streams, downloads, and sync licensing.'
+    title: '100% Royalty Payouts',
+    description: 'Keep every rupee earned from streaming stores and download sales.'
   },
   {
-    title: 'Release Scheduling',
-    description: 'Set custom release dates, pre-save links, and submit store pitch notes in advance.'
+    title: 'Scheduled Release Dates',
+    description: 'Pick custom release dates ahead of time so stores have time to review your pitch.'
   },
   {
-    title: 'Automated Split Pay',
-    description: 'Divide earnings directly across producers, featured vocalists, and songwriters.'
+    title: 'Royalty Splits',
+    description: 'Split track earnings directly across producers, featured vocalists, and songwriters.'
   }
 ];
 
@@ -52,13 +52,13 @@ const Artists = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
           <p className="editorial-eyebrow">
-            01 / Independent Artists Roster
+            01 / Artists
           </p>
           <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Built for Independent Artists
+            For independent artists
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-base leading-relaxed">
-            From home studio producers to touring acts, Adventure Records delivers direct store distribution without taking a cut of your royalties.
+            Whether you produce in a bedroom studio or tour full-time, keep 100% of your royalties.
           </p>
         </div>
       </section>
@@ -67,8 +67,8 @@ const Artists = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="mb-8 text-left">
           <p className="editorial-eyebrow mb-2">02 / Featured Roster</p>
-          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Releasing on Adventure Records</h2>
-          <p className="text-zinc-600 dark:text-zinc-400 text-xs mt-1">Independent artists reaching global streaming audiences.</p>
+          <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Releasing with us</h2>
+          <p className="text-zinc-600 dark:text-zinc-400 text-xs mt-1">Independent artists sharing tracks on global streaming stores.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -150,8 +150,8 @@ const Artists = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-2 text-left">
             <p className="editorial-eyebrow">03 / Artist Toolkit</p>
-            <h2 className="font-heading font-bold text-3xl text-[#0a0a0a] dark:text-white">Everything an Artist Needs</h2>
-            <p className="text-zinc-600 dark:text-zinc-400 text-sm">Practical release tools tailored for solo acts and bands.</p>
+            <h2 className="font-heading font-bold text-3xl text-[#0a0a0a] dark:text-white">Tools built for solo acts</h2>
+            <p className="text-zinc-600 dark:text-zinc-400 text-sm">Practical controls for solo artists and bands.</p>
           </div>
 
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -172,16 +172,16 @@ const Artists = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="minimal-card p-8 sm:p-12 rounded-none bg-zinc-50 dark:bg-[#141414] border border-black dark:border-white flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 text-left max-w-xl">
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white">Ready to Release Your Music?</h2>
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white">Ready to release your music?</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm">
-              Upload your tracks today and deliver to Spotify, Apple Music, JioSaavn, and Wynk.
+              Upload your tracks today for Spotify, Apple Music, JioSaavn, and Wynk.
             </p>
           </div>
           <Link
             to="/signup"
             className="btn-primary text-sm shrink-0"
           >
-            Get Started Now <ArrowRight className="w-4 h-4" />
+            Start distributing <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

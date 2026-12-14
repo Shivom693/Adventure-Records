@@ -7,37 +7,37 @@ const features = [
   {
     icon: <Globe className="w-6 h-6 text-[#0a0a0a] dark:text-white" />,
     code: "01",
-    title: "Worldwide Ingestion",
-    description: "Submit once and reach 150+ music services globally. Your tracks are delivered directly to Spotify, Apple Music, Tidal, Amazon, and domestic outlets such as JioSaavn and Wynk.",
-    highlights: ["Delivery in 24-48 Hours", "JioSaavn & Wynk Included", "TikTok & Instagram Feeds"]
+    title: "150+ Digital Stores",
+    description: "Upload once to reach Spotify, Apple Music, Tidal, Amazon, JioSaavn, and Wynk.",
+    highlights: ["Delivery in 24 to 48 hours", "JioSaavn & Wynk included", "TikTok & Instagram audio"]
   },
   {
     icon: <Activity className="w-6 h-6 text-[#0a0a0a] dark:text-white" />,
     code: "02",
-    title: "Live Analytical Console",
-    description: "Receive daily stream statistics, demographic breakdowns, listener ages, and country performance. View stats directly in your console without waiting months for spreadsheets.",
-    highlights: ["Daily Stream Logs", "Geographic Breakdowns", "Playlist Placement Alerts"]
+    title: "Stream Analytics",
+    description: "Check daily stream counts, listener countries, and platform breakdowns inside your dashboard.",
+    highlights: ["Daily stream logs", "Country breakdown", "Playlist placement tracking"]
   },
   {
     icon: null,
     code: "03",
-    title: "Loudness & Format Verification",
-    description: "Prepare your tracks for streaming stores properly. Built-in audio format validation checks sample rate, bit depth, and LUFS loudness standards for Spotify and Apple Music.",
-    highlights: ["LUFS Loudness Checks", "Audio Quality Verification", "Format Support (24-bit WAV/FLAC)"]
+    title: "Audio & Format Checks",
+    description: "Verify sample rate, bit depth, and LUFS loudness so files match Spotify and Apple Music specs.",
+    highlights: ["LUFS loudness checks", "Format checks", "24-bit WAV & FLAC"]
   },
   {
     icon: <Share2 className="w-6 h-6 text-[#0a0a0a] dark:text-white" />,
     code: "04",
-    title: "Collaborator Split Shares",
-    description: "Automatically track royalty splits across producers, featured artists, and writers so contributors receive accurate payout shares.",
-    highlights: ["Direct Payout Splits", "Writers Credit Registry", "Clear Contributor Accounting"]
+    title: "Royalty Splits",
+    description: "Set exact payout shares for producers, songwriters, and featured artists on a release.",
+    highlights: ["Automatic payout splits", "Writer credits registry", "Clear contributor accounting"]
   },
   {
     icon: <Shield className="w-6 h-6 text-[#0a0a0a] dark:text-white" />,
     code: "05",
-    title: "Official Content ID Protection",
-    description: "Collect monetization royalties from user-uploaded videos containing your tracks across YouTube Content ID, TikTok audio tracking, and Meta Rights Manager.",
-    highlights: ["YouTube Content ID Claims", "TikTok Audio Protection", "Copyright Registry Safeguard"]
+    title: "Content ID Protection",
+    description: "Collect ad earnings when people use your music in videos on YouTube, TikTok, or Meta.",
+    highlights: ["YouTube Content ID claims", "TikTok audio tracking", "Rights claim protection"]
   }
 ];
 
@@ -53,8 +53,8 @@ const Features = () => {
     <div className="relative pt-20 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-white font-outfit">
 
       <SeoHead
-        title="Distribution Features & Delivery Network | Adventure Records"
-        description="Explore Adventure Records distribution tools: 150+ store ingestion, analytics, royalty splits, ISRC/UPC management, and YouTube Content ID."
+        title="Distribution Features | Adventure Records Music Distribution"
+        description="Deliver songs to 150+ stores, track daily stream counts, split royalties, get free ISRC and UPC codes, and claim YouTube Content ID."
         canonicalUrl="https://adventurerecords.web.app/distribution"
       />
 
@@ -62,13 +62,13 @@ const Features = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
           <p className="editorial-eyebrow">
-            01 / Platform Capabilities
+            01 / Features
           </p>
           <h1 className="font-heading font-extrabold text-4xl sm:text-6xl tracking-tight text-[#0a0a0a] dark:text-white">
-            Distribution Infrastructure for Independent Creators
+            How we deliver your music
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-            From solo recording artists to multi-artist labels, Adventure Records provides practical tools to deliver, protect, and monetize your catalog.
+            Built for solo artists and independent labels. Upload your audio, track streams, and collect 100% of your royalties.
           </p>
         </div>
       </section>
@@ -122,21 +122,21 @@ const Features = () => {
           {/* Left — Copy */}
           <div className="space-y-6 text-left">
             <p className="editorial-eyebrow !text-zinc-400">
-              02 / Store Ingestion
+              02 / Store Delivery
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white">
-              Direct Store Delivery
+              Direct to digital stores
             </h2>
 
             <p className="text-sm leading-relaxed text-zinc-300">
-              When you submit a release on Adventure Records, our system checks audio formatting and metadata compliance immediately, assigns standard UPC and ISRC identifiers, and queues store delivery.
+              When you upload a track, we check the audio files and credits, assign free UPC and ISRC codes, and send it out to stores.
             </p>
 
             <div className="flex flex-col gap-3">
               {[
-                'Compliant UPC and ISRC Codes Included',
-                'High-Fidelity WAV/FLAC Audio Ingestion',
-                'Store Editorial Pitching Metadata Support',
+                'Free UPC and ISRC codes',
+                '24-bit WAV and FLAC audio checks',
+                'Store pitch notes support',
               ].map((item, idx) => (
                 <div
                   key={idx}
@@ -153,7 +153,7 @@ const Features = () => {
                 to="/upload"
                 className="btn-primary text-xs uppercase tracking-wider"
               >
-                Upload a Release <ArrowRight className="w-4 h-4" />
+                Upload a release <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

@@ -5,41 +5,41 @@ import SeoHead from '../components/SeoHead';
 const pillars = [
   {
     icon: <ShieldCheck className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
-    title: "Artist Autonomy First",
-    description: "We believe creators should keep their rights and master tapes. We claim 0% of publishing or copyrights."
+    title: "Rights stay with the artist",
+    description: "You keep your masters and compositions. We claim 0% of publishing or copyrights."
   },
   {
     icon: <Cpu className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
-    title: "Direct Delivery Infrastructure",
-    description: "We maintain direct store pipelines, bypassing outdated middleware queues for faster catalog updates."
+    title: "Direct store delivery",
+    description: "Releases go straight from review to 150+ platforms in 24 to 48 hours."
   },
   {
     icon: <TrendingUp className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
-    title: "Transparent Catalog Reporting",
-    description: "Access clear figures on where tracks are streamed and credited across regions and platforms."
+    title: "Clear royalty tracking",
+    description: "See where tracks play across regions and withdraw 100% of earnings."
   }
 ];
 
 const roadmapMilestones = [
   {
     year: "Q1 2025",
-    title: "Startup Ingestion Pipeline Beta",
-    desc: "Beta version launched for independent Indian artists with automated UPC and ISRC assignment."
+    title: "Initial platform beta",
+    desc: "Launched release uploads for independent artists in India with free ISRC and UPC codes."
   },
   {
     year: "Q3 2025",
-    title: "Global Store Extensions",
-    desc: "Expanded delivery across 150+ stores, Content ID claims support, and contributor payout splits."
+    title: "150+ stores & splits",
+    desc: "Added delivery across 150+ stores, Content ID claims, and collaborator royalty splits."
   },
   {
     year: "Q1 2026",
-    title: "High-Reliability Storage Architecture",
-    desc: "Re-engineered catalog persistence and payment verification to guarantee dependable release availability."
+    title: "Razorpay & storage updates",
+    desc: "Upgraded release storage and automated Razorpay UPI and card verification."
   },
   {
     year: "Q4 2026 (Planned)",
-    title: "Audio Verification & Release Links",
-    desc: "Expanding automated mastering validation, lossless format checks, and release landing links."
+    title: "Audio checks & release links",
+    desc: "Adding automated lossless file checks and shareable release pages."
   }
 ];
 
@@ -53,8 +53,8 @@ const About = () => {
     <div className="relative pt-20 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-white font-outfit">
 
       <SeoHead
-        title="About Adventure Records | Music Distribution & Release Management"
-        description="Learn about Adventure Records: our mission to support independent music creators with fast store delivery, 100% royalty payouts, and transparent pricing."
+        title="About Adventure Records | Music Distribution"
+        description="Started in India, Adventure Records helps independent artists release songs to 150+ platforms for a one-time fee while keeping 100% royalties."
         canonicalUrl="https://adventurerecords.web.app/about"
         breadcrumbs={breadcrumbs}
       />
@@ -63,13 +63,13 @@ const About = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">
         <div className="max-w-3xl space-y-4 text-left">
           <p className="editorial-eyebrow">
-            01 / About Our Platform
+            01 / About Adventure Records
           </p>
           <h1 className="font-heading font-extrabold text-4xl sm:text-6xl text-[#0a0a0a] dark:text-white tracking-tight">
-            Built for Independent Music Creators &amp; Labels
+            Direct music distribution from India
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Founded in India, Adventure Records provides a straightforward music distribution bridge between independent artists and global streaming services.
+            Started in 2025, we help independent artists send tracks to 150+ streaming stores without giving up rights or royalties.
           </p>
         </div>
       </section>
@@ -78,13 +78,13 @@ const About = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="minimal-card rounded-none p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
-            <p className="editorial-eyebrow">02 / Mission</p>
-            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Our Mission</h2>
+            <p className="editorial-eyebrow">02 / Why we built this</p>
+            <h2 className="font-heading font-bold text-2xl text-[#0a0a0a] dark:text-white">Why it works differently</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-              Legacy distribution platforms take weeks to process releases, obscure earnings statements, and take recurring percentages of your income.
+              Many distributors take weeks to review songs, hide payout statements, and charge recurring yearly fees or percentage cuts.
             </p>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-              Adventure Records takes a direct approach: clear one-time release pricing, fast uploads, clear analytics, and 100% of your earnings paid back to you.
+              We charge once per release in INR (Single ₹100, EP ₹500, Album ₹1,000) and pass 100% of your royalties back to you.
             </p>
           </div>
           <div className="lg:col-span-4 flex lg:justify-end">
