@@ -112,31 +112,16 @@ const Home = () => {
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    '@id': 'https://adventurerecords.web.app/#organization',
     'name': 'Adventure Records',
-    'alternateName': 'Adventure Records Music Distribution',
     'url': 'https://adventurerecords.web.app/',
-    'logo': 'https://adventurerecords.web.app/logo.png',
-    'sameAs': [
-      'https://www.instagram.com/adventurerecods693/',
-      'https://www.linkedin.com/in/shiv-om-tripathi-4219ba414/',
-      'https://www.youtube.com/@AdventureRecord693',
-      'https://x.com/51274Shivom'
-    ]
+    'logo': 'https://adventurerecords.web.app/logo.png'
   };
 
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': 'https://adventurerecords.web.app/#website',
     'name': 'Adventure Records',
-    'alternateName': 'Adventure Records Music Distribution',
-    'url': 'https://adventurerecords.web.app/',
-    'potentialAction': {
-      '@type': 'SearchAction',
-      'target': 'https://adventurerecords.web.app/resources?q={search_term_string}',
-      'query-input': 'required name=search_term_string'
-    }
+    'url': 'https://adventurerecords.web.app/'
   };
 
   const faqSchema = {
