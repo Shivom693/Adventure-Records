@@ -12,6 +12,7 @@ import CookieConsentBanner from './components/CookieConsentBanner';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
 import ErrorBoundary from './components/ErrorBoundary';
+import SeoHead from './components/SeoHead';
 
 // Immediate Load for Instant Home Page Rendering
 import Home from './pages/Home';
@@ -121,9 +122,45 @@ function App() {
               <Route path="/upc-isrc-rules" element={<IsrcRules />} />
               <Route path="/isrc-rules" element={<IsrcRules />} />
               <Route path="/upc-rules" element={<IsrcRules />} />
-              <Route path="/copyright-policy" element={<CopyrightPolicy />} />
-              <Route path="/refund-policy" element={<RefundPolicy />} />
-              <Route path="/content-policy" element={<ContentPolicy />} />
+              <Route
+                path="/copyright-policy"
+                element={
+                  <>
+                    <SeoHead
+                      title="Copyright Policy | Adventure Records"
+                      description="Copyright ownership, licensing, sample clearance, and infringement takedown policy for Adventure Records."
+                      canonicalUrl="https://adventurerecords.web.app/copyright-policy"
+                    />
+                    <CopyrightPolicy />
+                  </>
+                }
+              />
+              <Route
+                path="/refund-policy"
+                element={
+                  <>
+                    <SeoHead
+                      title="Refund Policy | Adventure Records"
+                      description="Refund eligibility, duplicate charge resolution, and release submission payment terms at Adventure Records."
+                      canonicalUrl="https://adventurerecords.web.app/refund-policy"
+                    />
+                    <RefundPolicy />
+                  </>
+                }
+              />
+              <Route
+                path="/content-policy"
+                element={
+                  <>
+                    <SeoHead
+                      title="Content Policy | Adventure Records"
+                      description="Acceptable and prohibited music, metadata, artwork, and streaming guidelines for Adventure Records releases."
+                      canonicalUrl="https://adventurerecords.web.app/content-policy"
+                    />
+                    <ContentPolicy />
+                  </>
+                }
+              />
 
               {/* Auth & Verification Routes */}
               <Route path="/login" element={<Login />} />
@@ -139,6 +176,12 @@ function App() {
                 path="/dashboard" 
                 element={
                   <ProtectedRoute>
+                    <SeoHead
+                      title="Artist Dashboard | Adventure Records"
+                      description="Manage your releases, streams, and royalty payouts on Adventure Records."
+                      canonicalUrl="https://adventurerecords.web.app/dashboard"
+                      robots="noindex, nofollow"
+                    />
                     <Dashboard />
                   </ProtectedRoute>
                 } 
@@ -147,6 +190,12 @@ function App() {
                 path="/upload" 
                 element={
                   <ProtectedRoute>
+                    <SeoHead
+                      title="Upload Release | Adventure Records"
+                      description="Submit a new Single, EP, or Album for distribution on Adventure Records."
+                      canonicalUrl="https://adventurerecords.web.app/upload"
+                      robots="noindex, nofollow"
+                    />
                     <UploadRelease />
                   </ProtectedRoute>
                 } 
@@ -155,6 +204,12 @@ function App() {
                 path="/settings/security" 
                 element={
                   <ProtectedRoute>
+                    <SeoHead
+                      title="Security Settings | Adventure Records"
+                      description="Manage password, two-factor verification, and active sessions for your Adventure Records account."
+                      canonicalUrl="https://adventurerecords.web.app/settings/security"
+                      robots="noindex, nofollow"
+                    />
                     <SecuritySettings />
                   </ProtectedRoute>
                 } 
@@ -163,6 +218,12 @@ function App() {
                 path="/admin" 
                 element={
                   <ProtectedRoute adminOnly={true}>
+                    <SeoHead
+                      title="Admin Panel | Adventure Records"
+                      description="Restricted administration console for Adventure Records."
+                      canonicalUrl="https://adventurerecords.web.app/admin"
+                      robots="noindex, nofollow"
+                    />
                     <AdminPanel />
                   </ProtectedRoute>
                 } 

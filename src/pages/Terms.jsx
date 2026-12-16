@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { FileText, Shield, Search, ArrowUp, CheckCircle, Scale, Mail, MapPin, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SeoHead from '../components/SeoHead';
 
 const termsSections = [
   {
@@ -795,6 +796,11 @@ const Terms = () => {
       </section>
 
       {/* Search and Navigation Bar */}
+      <SeoHead
+        title="Terms of Use | Adventure Records"
+        description="Terms of Use governing music distribution, royalty payouts, ownership, and platform rules at Adventure Records."
+        canonicalUrl="https://adventurerecords.web.app/terms-of-use"
+      />
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <div className="minimal-card p-4 rounded-none border-black/15 dark:border-white/15 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="relative w-full md:w-80">

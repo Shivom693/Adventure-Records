@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, LogIn, AlertCircle, RefreshCw, Eye, EyeOff, ShieldAlert } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
+import SeoHead from '../components/SeoHead';
 import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../config';
 
@@ -96,6 +97,13 @@ const Login = () => {
 
   return (
     <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+
+      <SeoHead
+        title="Log In | Adventure Records"
+        description="Sign in to your Adventure Records artist dashboard to manage tracks, analytics, and royalty payouts."
+        canonicalUrl="https://adventurerecords.web.app/login"
+        robots="noindex, nofollow"
+      />
 
       <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 space-y-8 relative">
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import SeoHead from '../components/SeoHead';
 import shivomImg from '../assets/shivom-tripathi.jpg';
 import misfitImg from '../assets/misfit-arya.jpg';
 
@@ -64,6 +65,15 @@ const Artists = () => {
       </section>
 
       {/* Featured Artists Roster (Clean 2-Column Match) */}
+      <SeoHead
+        title="Independent Artists | Adventure Records Music Distribution"
+        description="See independent artists releasing singles, EPs, and albums on Spotify, Apple Music, and 150+ platforms with Adventure Records while keeping 100% royalties."
+        canonicalUrl="https://adventurerecords.web.app/artists"
+        breadcrumbs={[
+          { name: 'Home', url: 'https://adventurerecords.web.app/' },
+          { name: 'Artists', url: 'https://adventurerecords.web.app/artists' }
+        ]}
+      />
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="mb-8 text-left">
           <p className="editorial-eyebrow mb-2">02 / Featured Roster</p>

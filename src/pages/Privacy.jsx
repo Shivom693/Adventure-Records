@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Shield, Lock, Search, ArrowUp, FileText, Mail, MapPin, Globe, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SeoHead from '../components/SeoHead';
 
 const privacySections = [
   {
@@ -450,6 +451,11 @@ const Privacy = () => {
       </section>
 
       {/* Search and Bar */}
+      <SeoHead
+        title="Privacy Policy | Adventure Records"
+        description="Privacy Policy detailing how Adventure Records collects, uses, stores, and protects artist and label account data under India's DPDP Act."
+        canonicalUrl="https://adventurerecords.web.app/privacy-policy"
+      />
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <div className="minimal-card p-4 rounded-none border-black/15 dark:border-white/15 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="relative w-full md:w-80">

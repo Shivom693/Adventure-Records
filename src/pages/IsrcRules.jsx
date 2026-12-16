@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { FileText, Search, ArrowUp, CheckCircle, Mail, MapPin, Globe, AlertTriangle, ListChecks, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SeoHead from '../components/SeoHead';
 
 const isrcSections = [
   {
@@ -430,6 +431,11 @@ const IsrcRules = () => {
       </section>
 
       {/* Search Bar */}
+      <SeoHead
+        title="UPC & ISRC Code Rules | Adventure Records"
+        description="Official rules and usage standards for ISRC track codes and UPC release barcodes distributed through Adventure Records."
+        canonicalUrl="https://adventurerecords.web.app/upc-isrc-rules"
+      />
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <div className="minimal-card p-4 rounded-none border-black/15 dark:border-white/15 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="relative w-full md:w-80">

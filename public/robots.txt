@@ -1,13 +1,19 @@
 User-agent: *
 Allow: /
+
+# Disallow private, authentication, and administration routes
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-otp
+Disallow: /forgot-password
 Disallow: /admin
 Disallow: /admin-login
 Disallow: /dashboard
 Disallow: /upload
 Disallow: /settings/
 
-# Explicitly Allow AI Search Engine Crawlers (Google AI Overview, ChatGPT, Perplexity, Claude, Bing Copilot)
-User-agent: GPTBot
+# AI Answer Engine Crawlers (AEO / GEO)
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
@@ -16,19 +22,10 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: Anthropic-ai
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Bytespider
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://adventurerecords.web.app/sitemap.xml

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Layers, ShieldCheck, PieChart, ArrowRight } from 'lucide-react';
+import SeoHead from '../components/SeoHead';
 
 const labelFeatures = [
   {
@@ -28,6 +29,16 @@ const labelFeatures = [
 const Labels = () => {
   return (
     <div className="relative pt-12 pb-24 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-white font-outfit">
+
+      <SeoHead
+        title="For Record Labels | Adventure Records Music Distribution"
+        description="Manage multiple artist rosters, track delivery schedules, claim YouTube Content ID, and configure royalty splits from one record label account."
+        canonicalUrl="https://adventurerecords.web.app/labels"
+        breadcrumbs={[
+          { name: 'Home', url: 'https://adventurerecords.web.app/' },
+          { name: 'Labels', url: 'https://adventurerecords.web.app/labels' }
+        ]}
+      />
 
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">

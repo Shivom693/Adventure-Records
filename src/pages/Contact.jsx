@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { submitSupportTicket } from '../services/dataService';
 import { auth } from '../firebase';
+import SeoHead from '../components/SeoHead';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -126,6 +127,16 @@ const Contact = () => {
 
   return (
     <div className="relative pt-20 overflow-x-hidden min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+
+      <SeoHead
+        title="Contact & Artist Support | Adventure Records"
+        description="Contact Adventure Records for help with music release checks, Official Artist Channels, Razorpay payments, ISRC or UPC codes, and takedowns."
+        canonicalUrl="https://adventurerecords.web.app/contact"
+        breadcrumbs={[
+          { name: 'Home', url: 'https://adventurerecords.web.app/' },
+          { name: 'Contact', url: 'https://adventurerecords.web.app/contact' }
+        ]}
+      />
 
       {/* Header (Left-aligned Editorial) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 border-b border-black/15 dark:border-white/15">

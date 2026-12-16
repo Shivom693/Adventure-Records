@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, RefreshCw, AlertCircle, Mail } from 'lucide-react';
 import { verifyOtpCode, resendOtpCode, maskEmail } from '../services/authService';
+import SeoHead from '../components/SeoHead';
 
 const VerifyOtp = () => {
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
@@ -198,6 +199,13 @@ const VerifyOtp = () => {
 
   return (
     <div className="relative min-h-[85vh] flex items-center justify-center pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
+
+      <SeoHead
+        title="Verify Email | Adventure Records"
+        description="Verify your email address with a 6-digit code to access your Adventure Records account."
+        canonicalUrl="https://adventurerecords.web.app/verify-otp"
+        robots="noindex, nofollow"
+      />
 
       <div className="max-w-md w-full minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/15 relative space-y-7">
 

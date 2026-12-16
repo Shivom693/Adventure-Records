@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, Mail, Lock, AlertCircle, RefreshCw, Key, Eye, EyeOff, CheckCircle2, Wifi } from 'lucide-react';
 import { API_URL } from '../config';
+import SeoHead from '../components/SeoHead';
 
 // Fetch with a custom timeout (ms)
 const fetchWithTimeout = (url, options, timeoutMs = 25000) => {
@@ -134,6 +135,13 @@ const AdminLogin = () => {
 
   return (
     <div className="relative pt-20 flex items-center justify-center min-h-[calc(100vh-80px)] overflow-hidden bg-transparent">
+
+      <SeoHead
+        title="Admin Login | Adventure Records"
+        description="Restricted administrator login portal for Adventure Records."
+        canonicalUrl="https://adventurerecords.web.app/admin-login"
+        robots="noindex, nofollow"
+      />
 
       <div className="w-full max-w-md px-4 py-8 z-10">
         <div className="minimal-card rounded-none p-8 sm:p-10 bg-white dark:bg-[#141414] border border-black/20 dark:border-white/20 relative">

@@ -3,6 +3,8 @@
     {
       "target": "old-site",
       "public": "dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
       "ignore": [
         "firebase.json",
         "**/.*",
@@ -151,6 +153,8 @@
     {
       "target": "adventure-records",
       "public": "dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
       "ignore": [
         "firebase.json",
         "**/.*",
