@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, ArrowRight, MapPin, Radio, CreditCard } from 'lucide-react';
+import { ChevronDown, MapPin, Radio, CreditCard } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const faqs = [
   {
     question: "Which Indian streaming platforms does Adventure Records cover?",
-    answer: "Adventure Records delivers your music to major Indian platforms including JioSaavn, Wynk Music, Gaana, Spotify India, Amazon Music India, YouTube Music, as well as global platforms like Apple Music."
+    answer: "Adventure Records delivers your music to major Indian platforms including JioSaavn, Gaana, Spotify India, Amazon Music India, YouTube Music, as well as global platforms like Apple Music."
   },
   {
     question: "Can I pay for distribution using Indian UPI?",
@@ -43,7 +43,7 @@ const IndiaDistributionGuide = () => {
     '@context': 'https://schema.org',
     '@type': 'Article',
     'headline': 'Music Distribution in India for Independent Artists | Adventure Records',
-    'description': 'Distribute Hindi, Punjabi, Tamil, Telugu and regional Indian music to JioSaavn, Wynk, Gaana, Spotify and Apple Music with easy UPI payment.',
+    'description': 'Distribute Hindi, Punjabi, Tamil, Telugu and regional Indian music to JioSaavn, Gaana, Spotify and Apple Music with easy UPI payment.',
     'author': {
       '@type': 'Organization',
       'name': 'Adventure Records'
@@ -62,9 +62,10 @@ const IndiaDistributionGuide = () => {
   return (
     <div className="relative pt-12 pb-24 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
 
+      {/* [TODO: verify] "direct delivery" claim */}
       <SeoHead
-        title="Music Distribution India | JioSaavn, Wynk & Spotify | Adventure Records"
-        description="Music distribution for Indian artists with direct delivery to JioSaavn, Wynk, Gaana, Spotify, and Apple Music. Pay in INR via UPI."
+        title="Music Distribution India | JioSaavn & Spotify | Adventure Records"
+        description="Music distribution for Indian artists with direct delivery to JioSaavn, Gaana, Spotify, and Apple Music. Pay in INR via UPI."
         canonicalUrl="https://adventurerecords.web.app/music-distribution-india"
         structuredData={[articleSchema, faqSchema]}
         breadcrumbs={breadcrumbs}
@@ -91,7 +92,7 @@ const IndiaDistributionGuide = () => {
             <Radio className="w-6 h-6 text-[#0a0a0a] dark:text-white" />
             <h2 className="font-bold text-[#0a0a0a] dark:text-white text-lg">Top Indian DSPs</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-              Full coverage across JioSaavn, Wynk Music, Gaana, Spotify India, Amazon Music India, and YouTube Music.
+              Full coverage across JioSaavn, Gaana, Spotify India, Amazon Music India, and YouTube Music.
             </p>
           </div>
           <div className="minimal-card rounded-none p-6 space-y-3">
@@ -145,16 +146,16 @@ const IndiaDistributionGuide = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-medium">
             <Link to="/pricing" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>UPI Payment Pricing</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>UPI Payment Pricing</span>
             </Link>
             <Link to="/free-music-distribution" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>Free Distribution Guide</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>Free Distribution Guide</span>
             </Link>
             <Link to="/isrc" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>ISRC Codes</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>ISRC Codes</span>
             </Link>
             <Link to="/copyright" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>Copyright in India</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>Copyright in India</span>
             </Link>
           </div>
         </div>

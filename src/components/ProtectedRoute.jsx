@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { ADMIN_EMAIL } from '../config';
 
 const FullPageSpinner = () => (
   <div className="pt-32 flex flex-col items-center justify-center min-h-[70vh] text-zinc-900 dark:text-zinc-100 font-outfit">
@@ -41,7 +42,7 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
   }
 
   // 3. Admin Route Check (allow role Admin or owner email)
-  if (adminOnly && activeUser?.role !== 'Admin' && activeUser?.email?.toLowerCase().trim() !== 'adventureof693@gmail.com') {
+  if (adminOnly && activeUser?.role !== 'Admin' && activeUser?.email?.toLowerCase().trim() !== ADMIN_EMAIL) {
     return <Navigate to="/dashboard" replace />;
   }
 

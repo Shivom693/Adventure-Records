@@ -1,40 +1,38 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Globe, Shield, Activity, Share2, Check, ArrowRight } from 'lucide-react';
+import { Globe, Shield, Activity, Share2, Check } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const features = [
   {
     icon: <Globe className="w-6 h-6 text-[#0a0a0a] dark:text-white" />,
-    code: "01",
+    // [TODO: verify] "150+ stores" and "24 to 48 hours" delivery claims
     title: "150+ Digital Stores",
-    description: "Upload once to reach Spotify, Apple Music, Tidal, Amazon, JioSaavn, and Wynk.",
-    highlights: ["Delivery in 24 to 48 hours", "JioSaavn & Wynk included", "TikTok & Instagram audio"]
+    description: "Upload once to reach Spotify, Apple Music, Tidal, Amazon, and JioSaavn.",
+    highlights: ["Delivery in 24 to 48 hours", "JioSaavn distribution included", "TikTok & Instagram audio"]
   },
   {
     icon: <Activity className="w-6 h-6 text-[#0a0a0a] dark:text-white" />,
-    code: "02",
     title: "Stream Analytics",
     description: "Check daily stream counts, listener countries, and platform breakdowns inside your dashboard.",
     highlights: ["Daily stream logs", "Country breakdown", "Playlist placement tracking"]
   },
   {
     icon: null,
-    code: "03",
+    // [TODO: verify] Audio format consistency across pages ("24-bit WAV & FLAC" vs 16-bit/MP3 on /upload)
     title: "Audio & Format Checks",
     description: "Verify sample rate, bit depth, and LUFS loudness so files match Spotify and Apple Music specs.",
     highlights: ["LUFS loudness checks", "Format checks", "24-bit WAV & FLAC"]
   },
   {
     icon: <Share2 className="w-6 h-6 text-[#0a0a0a] dark:text-white" />,
-    code: "04",
     title: "Royalty Splits",
     description: "Set exact payout shares for producers, songwriters, and featured artists on a release.",
     highlights: ["Automatic payout splits", "Writer credits registry", "Clear contributor accounting"]
   },
   {
     icon: <Shield className="w-6 h-6 text-[#0a0a0a] dark:text-white" />,
-    code: "05",
+    // [TODO: verify] YouTube Content ID claim
     title: "Content ID Protection",
     description: "Collect ad earnings when people use your music in videos on YouTube, TikTok, or Meta.",
     highlights: ["YouTube Content ID claims", "TikTok audio tracking", "Rights claim protection"]
@@ -45,7 +43,7 @@ const pipeline = [
   { name: 'Spotify Catalog Ingestion',  status: 'Distributed',    progress: 100 },
   { name: 'Apple Music Audio Sync',     status: 'Distributed',    progress: 100 },
   { name: 'YouTube Content ID Matching',status: 'Processing',     progress: 65 },
-  { name: 'JioSaavn / Wynk Audio Feed', status: 'Pending Review', progress: 20 },
+  { name: 'JioSaavn Audio Feed',        status: 'Pending Review', progress: 20 },
 ];
 
 const Features = () => {
@@ -85,7 +83,6 @@ const Features = () => {
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <span className="editorial-step-num">{feat.code}</span>
                   {feat.icon ? (
                     feat.icon
                   ) : (
@@ -124,6 +121,7 @@ const Features = () => {
             <p className="editorial-eyebrow !text-zinc-400">
               02 / Store Delivery
             </p>
+            {/* [TODO: verify] "Direct to digital stores" claim */}
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white">
               Direct to digital stores
             </h2>
@@ -153,7 +151,7 @@ const Features = () => {
                 to="/upload"
                 className="btn-primary text-xs uppercase tracking-wider"
               >
-                Upload a release <ArrowRight className="w-4 h-4" />
+                Upload a release
               </Link>
             </div>
           </div>

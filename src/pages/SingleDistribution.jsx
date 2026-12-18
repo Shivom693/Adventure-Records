@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ChevronDown, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ChevronDown } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const SingleDistribution = () => {
@@ -62,7 +62,7 @@ const SingleDistribution = () => {
 
       <SeoHead
         title="Single Music Distribution | ₹100 One-Time Fee | Adventure Records"
-        description="Release your single track to Spotify, Apple Music, JioSaavn, Wynk & 150+ stores for a one-time ₹100 fee. Keep 100% of royalties and master rights."
+        description="Release your single track to Spotify, Apple Music, JioSaavn & 150+ stores for a one-time ₹100 fee. Keep 100% of royalties and master rights."
         canonicalUrl="https://adventurerecords.web.app/single-distribution"
         structuredData={[productSchema, faqSchema]}
         breadcrumbs={breadcrumbs}
@@ -96,7 +96,7 @@ const SingleDistribution = () => {
             </p>
           </div>
           <Link to="/pricing" className="btn-primary text-sm shrink-0">
-            Release a Single &rarr;
+            Release a Single
           </Link>
         </div>
 
@@ -146,21 +146,18 @@ const SingleDistribution = () => {
                 <p className="font-bold">EP Distribution</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">2–6 tracks • ₹500</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/album-distribution" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">Album Distribution</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">7+ tracks • ₹1,000</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/pricing" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">Full Pricing Table</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">All options compared</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

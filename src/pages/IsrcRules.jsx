@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { FileText, Search, ArrowUp, CheckCircle, Mail, MapPin, Globe, AlertTriangle, ListChecks, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { CONTACT_EMAIL } from '../config';
 
 const isrcSections = [
   {
@@ -364,8 +365,8 @@ const isrcSections = [
               <Mail className="w-5 h-5 text-[#0a0a0a] dark:text-white shrink-0" />
               <div>
                 <p className="text-zinc-600 dark:text-zinc-400">Email Support</p>
-                <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white font-semibold hover:underline">
-                  adventureof693@gmail.com
+                <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#0a0a0a] dark:text-white font-semibold hover:underline">
+                  {CONTACT_EMAIL}
                 </a>
               </div>
             </div>

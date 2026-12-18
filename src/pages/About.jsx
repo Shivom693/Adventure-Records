@@ -10,6 +10,7 @@ const pillars = [
   },
   {
     icon: <Cpu className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
+    // [TODO: verify] "Direct store delivery", "150+ platforms", and "24 to 48 hours" claims
     title: "Direct store delivery",
     description: "Releases go straight from review to 150+ platforms in 24 to 48 hours."
   },
@@ -110,7 +111,6 @@ const About = () => {
             <div key={idx} className="minimal-card rounded-none p-8 space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <span>{p.icon}</span>
-                <span className="editorial-step-num text-xl">0{idx + 1}</span>
               </div>
               <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">{p.title}</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">{p.description}</p>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { HelpCircle, ArrowRight } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const resourcesList = [
@@ -12,7 +12,7 @@ const resourcesList = [
   },
   {
     title: 'Worldwide Music Distribution',
-    description: 'How songs go out to Spotify, Apple Music, JioSaavn, Wynk, and 150+ platforms.',
+    description: 'How songs go out to Spotify, Apple Music, JioSaavn, and 150+ platforms.',
     link: '/music-distribution',
     badge: 'Overview'
   },
@@ -24,7 +24,7 @@ const resourcesList = [
   },
   {
     title: 'Music Distribution in India',
-    description: 'Release songs to JioSaavn, Wynk, and Gaana with local INR pricing and UPI payment.',
+    description: 'Release songs to JioSaavn and Gaana with local INR pricing and UPI payment.',
     link: '/music-distribution-india',
     badge: 'India Focus'
   },
@@ -109,7 +109,7 @@ const Resources = () => {
                   to={res.link}
                   className="inline-flex items-center gap-2 text-[#0a0a0a] dark:text-white hover:underline font-semibold text-xs tracking-wide"
                 >
-                  Read Guide <ArrowRight className="w-3.5 h-3.5" />
+                  Read Guide
                 </Link>
               </div>
             </div>

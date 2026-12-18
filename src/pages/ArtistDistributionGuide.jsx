@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ChevronDown, ArrowRight, UserCheck, Award, Globe } from 'lucide-react';
+import { CheckCircle2, ChevronDown, UserCheck, Award, Globe } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const faqs = [
@@ -163,21 +163,18 @@ const ArtistDistributionGuide = () => {
                 <p className="font-bold">Single Release</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">₹100 one-time fee</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/ep-distribution" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">EP Release</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">₹500 one-time fee</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/album-distribution" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">Album Release</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">₹1,000 one-time fee</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

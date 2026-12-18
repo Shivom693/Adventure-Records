@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
+import { CONTACT_EMAIL } from '../config';
 import { useAuth } from '../context/AuthContext';
 import { 
   fetchUserReleases, fetchUserRoyalties, fetchUserPayouts, 
@@ -200,7 +201,7 @@ const Dashboard = () => {
     setSubmittingTicket(false);
 
     if (res.success) {
-      setTicketSuccess('Support ticket sent. We notified adventureof693@gmail.com.');
+      setTicketSuccess(`Support ticket sent. We notified ${CONTACT_EMAIL}.`);
       setTicketSubject('');
       setTicketMessage('');
       loadDashboardData();
@@ -372,7 +373,7 @@ const Dashboard = () => {
               onClick={() => setPayoutModal(true)}
               className="text-[11px] text-[#0a0a0a] dark:text-zinc-200 font-semibold hover:underline block text-left"
             >
-              Withdraw Funds →
+              Withdraw Funds
             </button>
           </div>
 
@@ -574,7 +575,7 @@ const Dashboard = () => {
                 <MessageSquare className="w-5 h-5 text-[#0a0a0a] dark:text-white" /> Open Support Ticket
               </h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-                Need help with release metadata, ISRCs, or store status? Submitting a ticket notifies our curation desk at <span className="text-[#0a0a0a] dark:text-white font-semibold">adventureof693@gmail.com</span>.
+                Need help with release metadata, ISRCs, or store status? Submitting a ticket notifies our curation desk at <span className="text-[#0a0a0a] dark:text-white font-semibold">{CONTACT_EMAIL}</span>.
               </p>
 
               {ticketSuccess && (

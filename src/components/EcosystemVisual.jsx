@@ -4,10 +4,11 @@ import { Globe } from 'lucide-react';
 const platformNodes = [
   { name: 'Spotify', sub: 'Streams & Editorial Pitching', code: 'DSP-01' },
   { name: 'Apple Music', sub: 'Lossless & Spatial Audio', code: 'DSP-02' },
+  // [TODO: verify] YouTube Content ID claim
   { name: 'YouTube Music', sub: 'Content ID & Official Channel', code: 'DSP-03' },
   { name: 'Amazon Music', sub: 'HD Streaming Catalog', code: 'DSP-04' },
   { name: 'Instagram & Facebook', sub: 'Reels Audio & Stories Sync', code: 'SOC-05' },
-  { name: 'JioSaavn & Wynk', sub: 'India Regional Distribution', code: 'IND-06' }
+  { name: 'JioSaavn', sub: 'India Regional Distribution', code: 'IND-06' }
 ];
 
 const EcosystemVisual = () => {
@@ -19,6 +20,7 @@ const EcosystemVisual = () => {
           <p className="editorial-eyebrow !text-[11px]">
             Adventure Records
           </p>
+          {/* [TODO: verify] Direct Store Delivery Network claim */}
           <h3 className="font-heading font-bold text-sm text-[#0a0a0a] dark:text-white mt-0.5">
             Direct Store Delivery Network
           </h3>

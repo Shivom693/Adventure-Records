@@ -1,4 +1,5 @@
 import React from 'react';
+import { CONTACT_EMAIL } from '../config';
 
 const CopyrightPolicy = () => {
   return (
@@ -90,7 +91,7 @@ const CopyrightPolicy = () => {
             </ul>
             <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 mt-3 space-y-1">
               <p className="font-semibold text-[#0a0a0a] dark:text-white">Send copyright complaints to:</p>
-              <p className="text-zinc-700 dark:text-zinc-300">Email: <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white underline font-semibold">adventureof693@gmail.com</a></p>
+              <p className="text-zinc-700 dark:text-zinc-300">Email: <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#0a0a0a] dark:text-white underline font-semibold">{CONTACT_EMAIL}</a></p>
             </div>
           </section>
 
@@ -159,7 +160,7 @@ const CopyrightPolicy = () => {
             <p>For copyright-related matters:</p>
             <div className="p-5 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 space-y-2">
               <p className="font-bold text-[#0a0a0a] dark:text-white">Adventure Records</p>
-              <p className="text-zinc-700 dark:text-zinc-300">Email: <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white underline">adventureof693@gmail.com</a></p>
+              <p className="text-zinc-700 dark:text-zinc-300">Email: <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#0a0a0a] dark:text-white underline">{CONTACT_EMAIL}</a></p>
               <p className="text-zinc-700 dark:text-zinc-300">Website: <a href="https://adventurerecords.web.app" className="text-[#0a0a0a] dark:text-white underline">https://adventurerecords.web.app</a></p>
             </div>
           </section>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, ChevronDown, ArrowRight, Globe, Clock } from 'lucide-react';
+import { ShieldCheck, ChevronDown, Globe, Clock } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const faqs = [
@@ -10,7 +10,7 @@ const faqs = [
   },
   {
     question: "Which platforms does Adventure Records deliver to?",
-    answer: "Adventure Records delivers to major international and regional DSPs including Spotify, Apple Music, Amazon Music, YouTube Music, JioSaavn, Wynk Music, Gaana, Shazam, TikTok, and Instagram Audio."
+    answer: "Adventure Records delivers to major international and regional DSPs including Spotify, Apple Music, Amazon Music, YouTube Music, JioSaavn, Gaana, Shazam, TikTok, and Instagram Audio."
   },
   {
     question: "Do I keep the copyright to my music?",
@@ -47,7 +47,7 @@ const MusicDistribution = () => {
     '@context': 'https://schema.org',
     '@type': 'Article',
     'headline': 'Worldwide Music Distribution for Independent Artists',
-    'description': 'Deliver your tracks to Spotify, Apple Music, JioSaavn, Wynk and 150+ global stores with Adventure Records.',
+    'description': 'Deliver your tracks to Spotify, Apple Music, JioSaavn and 150+ global stores with Adventure Records.',
     'author': {
       '@type': 'Organization',
       'name': 'Adventure Records'
@@ -68,7 +68,7 @@ const MusicDistribution = () => {
 
       <SeoHead
         title="Music Distribution to 150+ Stores | Adventure Records"
-        description="Send your music to Spotify, Apple Music, JioSaavn, Wynk, and 150+ digital stores. Pay once per release and keep 100% of royalties."
+        description="Send your music to Spotify, Apple Music, JioSaavn, and 150+ digital stores. Pay once per release and keep 100% of royalties."
         canonicalUrl="https://adventurerecords.web.app/music-distribution"
         structuredData={[articleSchema, faqSchema]}
         breadcrumbs={breadcrumbs}
@@ -95,7 +95,7 @@ const MusicDistribution = () => {
             <Globe className="w-6 h-6 text-[#0a0a0a] dark:text-white" />
             <h2 className="font-bold text-[#0a0a0a] dark:text-white text-lg">150+ Digital Stores</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-              Reach listeners globally across Spotify, Apple Music, Amazon Music, YouTube Music, JioSaavn, Wynk, and international platforms.
+              Reach listeners globally across Spotify, Apple Music, Amazon Music, YouTube Music, JioSaavn, and international platforms.
             </p>
           </div>
           <div className="minimal-card rounded-none p-6 space-y-3">
@@ -126,6 +126,7 @@ const MusicDistribution = () => {
             <div className="space-y-2 p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
               <span className="editorial-step-num text-xl block">01</span>
               <h3 className="font-bold text-[#0a0a0a] dark:text-white text-sm">Prepare Master</h3>
+              {/* [TODO: verify] Audio format consistency (WAV only vs WAV/FLAC/MP3 elsewhere) */}
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">High quality WAV file (16/24 bit) and 3000x3000px JPG artwork.</p>
             </div>
             <div className="space-y-2 p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15">
@@ -154,7 +155,7 @@ const MusicDistribution = () => {
               <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm">Single ₹100, EP ₹500, Album ₹1,000. Pay once and keep 100% of royalties.</p>
             </div>
             <Link to="/pricing" className="btn-primary shrink-0 text-xs">
-              See pricing &rarr;
+              See pricing
             </Link>
           </div>
         </div>
@@ -164,16 +165,16 @@ const MusicDistribution = () => {
           <h2 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">Related Distribution Guides</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-medium">
             <Link to="/free-music-distribution" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>Free Distribution Guide</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>Free Distribution Guide</span>
             </Link>
             <Link to="/music-distribution-for-artists" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>Artist Distribution Guide</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>Artist Distribution Guide</span>
             </Link>
             <Link to="/music-distribution-india" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>India Music Distribution</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>India Music Distribution</span>
             </Link>
             <Link to="/copyright" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>Copyright Guide</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>Copyright Guide</span>
             </Link>
           </div>
         </div>

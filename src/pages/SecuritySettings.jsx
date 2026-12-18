@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { updatePassword, signOut } from 'firebase/auth';
 import { auth, isConfigured } from '../firebase';
+import { CONTACT_EMAIL } from '../config';
 import { 
   changePasswordBackend, fetchActiveSessions, revokeOtherSessions, 
   toggle2FABackend, deleteAccountBackend 
@@ -482,7 +483,7 @@ const SecuritySettings = () => {
 
             <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-black/10 dark:border-white/10 space-y-2">
               <h3 className="font-semibold text-[#0a0a0a] dark:text-white">Data Protection Officer (DPO)</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 text-[11px]">Grievance Officer Email: <code className="text-[#0a0a0a] dark:text-zinc-200 font-semibold">adventureof693@gmail.com</code></p>
+              <p className="text-zinc-600 dark:text-zinc-400 text-[11px]">Grievance Officer Email: <code className="text-[#0a0a0a] dark:text-zinc-200 font-semibold">{CONTACT_EMAIL}</code></p>
               <span className="editorial-tag">
                 72h Grievance SLA (Sec 13)
               </span>

@@ -10,6 +10,7 @@ export const PRICING_PLANS = [
     period: 'Per Release',
     subtitle: 'For 1 song',
     features: [
+      // [TODO: verify] "150+ stores" claim
       'Delivery to 150+ stores',
       'Free ISRC & UPC codes',
       'Track metadata management',
@@ -27,6 +28,7 @@ export const PRICING_PLANS = [
     subtitle: 'For 2 to 6 songs',
     features: [
       'Delivery to 150+ stores',
+      // [TODO: verify] "24-48 hour express delivery" appears on EP & Album but missing on Single
       '24-48 hour express delivery',
       'Free ISRC & UPC codes',
       'Track metadata management',
@@ -44,6 +46,7 @@ export const PRICING_PLANS = [
     subtitle: 'For 7 or more songs',
     features: [
       'Delivery to 150+ stores',
+      // [TODO: verify] "24-48 hour express delivery" appears on EP & Album but missing on Single
       '24-48 hour express delivery',
       'Free ISRC & UPC codes',
       'Track metadata management',
@@ -125,7 +128,7 @@ const PricingCardsGrid = ({ ctaTarget = '/upload' }) => {
                   plan.popular ? 'btn-primary' : 'btn-secondary'
                 }`}
               >
-                {plan.cta} &rarr;
+                {plan.cta}
               </Link>
             </div>
           </div>

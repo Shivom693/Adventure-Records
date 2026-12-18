@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { auth, db } from '../firebase';
 import { doc, updateDoc } from 'firebase/firestore';
-import { API_URL } from '../config';
+import { API_URL, ADMIN_EMAIL } from '../config';
 import { 
   fetchAllReleasesAdmin, fetchAllTicketsAdmin, fetchAllPaymentsAdmin,
   updateReleaseStatusAdmin, verifyPaymentAdmin, retryTicketEmailAdmin,
@@ -141,13 +141,13 @@ const AdminPanel = () => {
           uid: authUser.uid,
           email: authUser.email,
           artistName: authUser.displayName || 'Owner Console',
-          role: authUser.email?.toLowerCase().trim() === 'adventureof693@gmail.com' ? 'Admin' : 'Artist'
+          role: authUser.email?.toLowerCase().trim() === ADMIN_EMAIL ? 'Admin' : 'Artist'
         };
       }
 
       setCurrentUser(parsedUser);
 
-      if (!parsedUser || (parsedUser.role !== 'Admin' && parsedUser.email !== 'adventureof693@gmail.com')) {
+      if (!parsedUser || (parsedUser.role !== 'Admin' && parsedUser.email !== ADMIN_EMAIL)) {
         setError('Access Denied. Owner credentials required.');
         setLoading(false);
         return;
@@ -309,7 +309,7 @@ const AdminPanel = () => {
   }
 
   // Restrict access to Admin
-  if (currentUser?.role !== 'Admin' && currentUser?.email !== 'adventureof693@gmail.com') {
+  if (currentUser?.role !== 'Admin' && currentUser?.email !== ADMIN_EMAIL) {
     return (
       <div className="pt-32 pb-24 min-h-screen bg-transparent text-center font-outfit">
         <div className="max-w-md mx-auto px-4 space-y-6">
@@ -318,7 +318,7 @@ const AdminPanel = () => {
           </div>
           <h2 className="font-heading font-extrabold text-2xl text-[#0a0a0a] dark:text-white">Access Violation</h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-            Access Denied. This terminal is strictly restricted to platform owner (<span className="text-[#0a0a0a] dark:text-white font-semibold">adventureof693@gmail.com</span>).
+            Access Denied. This terminal is strictly restricted to platform owner (<span className="text-[#0a0a0a] dark:text-white font-semibold">{ADMIN_EMAIL}</span>).
           </p>
         </div>
       </div>
@@ -854,7 +854,7 @@ const AdminPanel = () => {
                           {retryingTicketId === (tic.ticketId || tic.id) ? 'Retrying Email...' : 'Retry Email Notice'}
                         </button>
                         <a href={`mailto:${tic.email}?subject=RE: [${tic.ticketId || tic.id}] ${encodeURIComponent(tic.subject)}`} className="text-[#0a0a0a] dark:text-white font-semibold hover:underline">
-                          Reply via Email →
+                          Reply via Email
                         </a>
                       </div>
                     </div>

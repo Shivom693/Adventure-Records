@@ -10,7 +10,7 @@ import {
   browserLocalPersistence
 } from 'firebase/auth';
 import { auth, googleProvider, isConfigured } from '../firebase';
-import { API_URL } from '../config';
+import { API_URL, ADMIN_EMAIL } from '../config';
 
 const AuthContext = createContext({
   user: null,
@@ -100,7 +100,7 @@ export const AuthProvider = ({ children }) => {
     const email = fbUser.email ? fbUser.email.toLowerCase().trim() : '';
     const displayName = fbUser.displayName || storedUser?.artistName || storedUser?.name || (email ? email.split('@')[0] : 'Artist');
     // Role is strictly determined: only official owner email gets Admin role
-    const role = (email === 'adventureof693@gmail.com') ? 'Admin' : 'Artist';
+    const role = (email === ADMIN_EMAIL) ? 'Admin' : 'Artist';
 
     let token = `firebase-${fbUser.uid}`;
     const existingToken = storedUser ? localStorage.getItem('token') : null;

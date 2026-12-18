@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { submitSupportTicket } from '../services/dataService';
 import { auth } from '../firebase';
+import { CONTACT_EMAIL } from '../config';
 import SeoHead from '../components/SeoHead';
 
 const Contact = () => {
@@ -195,10 +196,10 @@ const Contact = () => {
                     <h5 className="font-semibold text-[#0a0a0a] dark:text-white text-sm">Email Support</h5>
                     <p className="text-zinc-500 text-xs mt-0.5">Releases &amp; billing help</p>
                     <a
-                      href="mailto:adventureof693@gmail.com"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white font-semibold mt-1 block"
                     >
-                      adventureof693@gmail.com
+                      {CONTACT_EMAIL}
                     </a>
                   </div>
                 </div>

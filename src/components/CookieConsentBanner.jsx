@@ -17,13 +17,11 @@ const CookieConsentBanner = () => {
   } = useCookieConsent();
 
   const [localAnalytics, setLocalAnalytics] = useState(false);
-  const [localMarketing, setLocalMarketing] = useState(false);
   const [localPreferences, setLocalPreferences] = useState(false);
 
   useEffect(() => {
     if (consent) {
       setLocalAnalytics(Boolean(consent.analytics));
-      setLocalMarketing(Boolean(consent.marketing));
       setLocalPreferences(Boolean(consent.preferences));
     }
   }, [consent, showSettings]);
@@ -31,7 +29,7 @@ const CookieConsentBanner = () => {
   const handleSavePreferences = () => {
     saveConsent({
       analytics: localAnalytics,
-      marketing: localMarketing,
+      marketing: false,
       preferences: localPreferences
     });
   };
@@ -113,7 +111,7 @@ const CookieConsentBanner = () => {
                 className="text-[12px] sm:text-[12.5px] leading-relaxed my-2.5 font-normal"
                 style={{ color: 'var(--text-secondary)' }}
               >
-                We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services.
+                We use essential cookies and browser storage for sign-in, security, and Razorpay payments, plus optional theme preferences. We do not run ads or share data with advertising networks.
               </p>
 
               {/* Action buttons row */}
@@ -251,27 +249,21 @@ const CookieConsentBanner = () => {
               {/* Modal Body: Toggles */}
               <div className="flex-1 overflow-y-auto space-y-3 pr-1">
                 <SettingsCard
-                  title="Necessary Cookies"
-                  desc="Required for user authentication, session persistence, and API security."
+                  title="Necessary Storage & Cookies"
+                  desc="Required for account sign-in, session security, cookie choice storage, and Razorpay checkout."
                   alwaysOn
                 />
                 <SettingsCard
-                  title="Analytics Cookies"
-                  desc="Helps us understand platform usage patterns to optimize performance."
-                  checked={localAnalytics}
-                  onChange={setLocalAnalytics}
-                />
-                <SettingsCard
-                  title="Marketing Cookies"
-                  desc="Used to announce feature updates and evaluate distribution campaigns."
-                  checked={localMarketing}
-                  onChange={setLocalMarketing}
-                />
-                <SettingsCard
-                  title="Preferences Cookies"
-                  desc="Remembers your language, theme, and audio playback settings."
+                  title="Preferences Storage"
+                  desc="Remembers your light or dark theme preference."
                   checked={localPreferences}
                   onChange={setLocalPreferences}
+                />
+                <SettingsCard
+                  title="Analytics Cookies"
+                  desc="Optional usage metrics (currently inactive on this site; stays off unless enabled and consented)."
+                  checked={localAnalytics}
+                  onChange={setLocalAnalytics}
                 />
               </div>
 

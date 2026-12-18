@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Music, ShieldCheck, ChevronDown,
-  ArrowRight, AlertCircle, FileText
+  AlertCircle, FileText
 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
@@ -117,7 +117,7 @@ const FreeMusicDistribution = () => {
           </div>
           <div className="space-y-4 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
             <p>
-              In today's digital music industry, independent musicians have multiple pathways to deliver their songs to platforms like Spotify, Apple Music, Amazon Music, Wynk, and JioSaavn. When searching for <em>free music distribution</em>, artists usually encounter two main business models:
+              In today's digital music industry, independent musicians have multiple pathways to deliver their songs to platforms like Spotify, Apple Music, Amazon Music, and JioSaavn. When searching for <em>free music distribution</em>, artists usually encounter two main business models:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
               <div className="p-5 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 space-y-2">
@@ -194,7 +194,7 @@ const FreeMusicDistribution = () => {
               <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹100</p>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">One-time payment • 1 Track</p>
               <Link to="/single-distribution" className="btn-secondary w-full text-xs">
-                Single Details &rarr;
+                Single Details
               </Link>
             </div>
             <div className="p-6 rounded-none bg-zinc-100 dark:bg-[#1c1c1c] border border-black dark:border-white space-y-3">
@@ -202,7 +202,7 @@ const FreeMusicDistribution = () => {
               <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹500</p>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">One-time payment • 2–6 Tracks</p>
               <Link to="/ep-distribution" className="btn-primary w-full text-xs">
-                EP Details &rarr;
+                EP Details
               </Link>
             </div>
             <div className="p-6 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 space-y-3">
@@ -210,7 +210,7 @@ const FreeMusicDistribution = () => {
               <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹1,000</p>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs">One-time payment • 7+ Tracks</p>
               <Link to="/album-distribution" className="btn-secondary w-full text-xs">
-                Album Details &rarr;
+                Album Details
               </Link>
             </div>
           </div>
@@ -224,16 +224,16 @@ const FreeMusicDistribution = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-medium">
             <Link to="/music-distribution" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>Music Distribution</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>Music Distribution</span>
             </Link>
             <Link to="/pricing" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>Transparent Pricing</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>Transparent Pricing</span>
             </Link>
             <Link to="/isrc" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>ISRC Guide</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>ISRC Guide</span>
             </Link>
             <Link to="/upc" className="p-3 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
-              <span>UPC Barcode Guide</span> <ArrowRight className="w-3.5 h-3.5" />
+              <span>UPC Barcode Guide</span>
             </Link>
           </div>
         </div>

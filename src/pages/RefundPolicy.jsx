@@ -1,4 +1,5 @@
 import React from 'react';
+import { CONTACT_EMAIL } from '../config';
 
 const RefundPolicy = () => {
   return (
@@ -93,7 +94,7 @@ const RefundPolicy = () => {
             <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">7. REFUND REQUEST</h2>
             <p>To request a refund, contact:</p>
             <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 mt-3 space-y-1">
-              <p className="font-semibold text-[#0a0a0a] dark:text-white">Email: <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white underline">adventureof693@gmail.com</a></p>
+              <p className="font-semibold text-[#0a0a0a] dark:text-white">Email: <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#0a0a0a] dark:text-white underline">{CONTACT_EMAIL}</a></p>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-2">Include:</p>
               <ul className="list-disc pl-5 text-xs text-zinc-600 dark:text-zinc-400 space-y-1">
                 <li>Full name</li>
@@ -136,7 +137,7 @@ const RefundPolicy = () => {
             <h2 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">12. CONTACT</h2>
             <div className="p-5 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 space-y-2">
               <p className="font-bold text-[#0a0a0a] dark:text-white">Adventure Records</p>
-              <p className="text-zinc-700 dark:text-zinc-300">Email: <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white underline">adventureof693@gmail.com</a></p>
+              <p className="text-zinc-700 dark:text-zinc-300">Email: <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#0a0a0a] dark:text-white underline">{CONTACT_EMAIL}</a></p>
               <p className="text-zinc-700 dark:text-zinc-300">Website: <a href="https://adventurerecords.web.app" className="text-[#0a0a0a] dark:text-white underline">https://adventurerecords.web.app</a></p>
             </div>
           </section>

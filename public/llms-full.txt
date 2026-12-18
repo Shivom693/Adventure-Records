@@ -11,7 +11,7 @@ Adventure Records (https://adventurerecords.web.app/) is a modern digital music 
 - Fast Turnaround: Store submission completed within 24-48 hours.
 
 # Streaming Partners
-Adventure Records delivers audio masters and metadata to Spotify, Apple Music, YouTube Music, Amazon Music, Wynk, JioSaavn, Shazam, Instagram Audio Library, TikTok, Deezer, Tidal, and international telecom carriers.
+Adventure Records delivers audio masters and metadata to Spotify, Apple Music, YouTube Music, Amazon Music, JioSaavn, Shazam, Instagram Audio Library, TikTok, Deezer, Tidal, and international telecom carriers.
 
 # Contact & Official Channels
 - Website: https://adventurerecords.web.app/

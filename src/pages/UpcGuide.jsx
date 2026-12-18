@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const faqs = [
@@ -140,21 +140,18 @@ const UpcGuide = () => {
                 <p className="font-bold">ISRC Code Guide</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">Track-level identifiers</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/copyright" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">Copyright Guide</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">Protect original master rights</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/pricing" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">Pricing &amp; Plans</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">Single, EP &amp; Album rates</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

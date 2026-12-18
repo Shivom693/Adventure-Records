@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import shivomImg from '../assets/shivom-tripathi.jpg';
 import misfitImg from '../assets/misfit-arya.jpg';
@@ -15,6 +15,7 @@ const featuredArtists = [
     spotifyUrl: 'https://open.spotify.com/artist/439G7qeiwPOXymD0TKanAv',
     quote: 'Adventure Records gave me full control to distribute my original tracks while keeping 100% of my royalties.'
   },
+  // [TODO: verify real testimonial, permission, and stream counts]
   {
     name: 'Misfit Arya',
     genre: 'Afro / Hip Hop',
@@ -144,7 +145,7 @@ const Artists = () => {
                         style={{ color: '#ffffff' }}
                         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider group-hover:underline"
                       >
-                        Listen on Spotify ↗
+                        Listen on Spotify
                       </span>
                     </div>
                   )}
@@ -184,14 +185,14 @@ const Artists = () => {
           <div className="space-y-2 text-left max-w-xl">
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0a0a0a] dark:text-white">Ready to release your music?</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm">
-              Upload your tracks today for Spotify, Apple Music, JioSaavn, and Wynk.
+              Upload your tracks today for Spotify, Apple Music, and JioSaavn.
             </p>
           </div>
           <Link
             to="/signup"
             className="btn-primary text-sm shrink-0"
           >
-            Start distributing <ArrowRight className="w-4 h-4" />
+            Start distributing
           </Link>
         </div>
       </section>

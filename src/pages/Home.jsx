@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Globe, ShieldCheck, BarChart3, Layers, ArrowRight, ChevronDown,
-  Check, ArrowUpRight
+  Globe, ShieldCheck, BarChart3, Layers, ChevronDown
 } from 'lucide-react';
 import InteractiveVinyl from '../components/vinyl/InteractiveVinyl';
 import SeoHead from '../components/SeoHead';
@@ -15,35 +14,32 @@ const trustPlatforms = [
   'Apple Music',
   'YouTube Music',
   'Amazon Music',
+  'JioSaavn',
   'Instagram',
-  'TikTok',
-  '150+ Digital Stores'
+  'TikTok'
 ];
 
 const coreValues = [
   {
     icon: <Globe className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
-    code: "01",
+    // [TODO: verify] "150+ stores" and "Send your music directly to..." claim
     title: "150+ Stores",
-    description: "Send your music directly to Spotify, Apple Music, YouTube Music, and 150+ stores."
+    description: "Send your music directly to Spotify, Apple Music, and YouTube Music."
   },
   {
     icon: <ShieldCheck className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
-    code: "02",
     title: "Keep Your Rights",
-    description: "You keep 100% ownership of your master recordings and song copyrights."
+    description: "Keep full ownership of your master recordings and song copyrights."
   },
   {
     icon: <BarChart3 className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
-    code: "03",
     title: "Clear Royalty Payouts",
-    description: "Check stream numbers by platform and withdraw earnings straight to your bank."
+    description: "Check stream numbers by platform and withdraw straight to your bank or UPI."
   },
   {
     icon: <Layers className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
-    code: "04",
     title: "Simple Release Tools",
-    description: "Manage artwork, credits, ISRCs, UPCs, and release dates in one place."
+    description: "Manage cover art, release dates, free ISRCs, UPCs, and label rosters in one place."
   }
 ];
 
@@ -51,6 +47,7 @@ const processSteps = [
   {
     step: "01",
     title: "Upload your track",
+    // [TODO: verify] Audio format consistency across pages (WAV/FLAC vs MP3 accepted on /upload)
     desc: "Add your WAV or FLAC audio file, cover art, and track info."
   },
   {
@@ -66,7 +63,7 @@ const processSteps = [
   {
     step: "04",
     title: "Keep what you earn",
-    desc: "Track streams in your dashboard and keep 100% of every royalty."
+    desc: "Track streams in your dashboard and withdraw your full balance anytime."
   }
 ];
 
@@ -74,9 +71,10 @@ const testimonials = [
   {
     quote: "Adventure Records made releasing my debut album straightforward, transparent, and completely stress-free.",
     author: "Shivom Tripathi",
-    role: "Singer & Vocalist",
+    role: "Founder, Adventure Records",
     image: shivomImg
   },
+  // [TODO: verify real testimonial and permission]
   {
     quote: "Keeping 100% of my royalties while accessing daily streaming analytics changed how I manage my independent catalog.",
     author: "Misfit Arya",
@@ -86,9 +84,9 @@ const testimonials = [
 ];
 
 const resourcesList = [
-  { title: "How Music Distribution Works", desc: "How songs move from your hard drive into streaming stores.", link: "/resources" },
+  { title: "How Music Distribution Works", desc: "How songs move from your hard drive into streaming stores.", link: "/music-distribution" },
   { title: "ISRC vs UPC: What Is the Difference?", desc: "How track ISRCs differ from release UPC barcodes.", link: "/upc-isrc-rules" },
-  { title: "How to Prepare Your Release", desc: "Audio file formats, cover art specs, and metadata checks.", link: "/resources" },
+  { title: "How to Prepare Your Release", desc: "Audio file formats, cover art specs, and metadata checks.", link: "/music-distribution-for-artists" },
   { title: "Understanding Music Royalties", desc: "How streaming payouts, mechanicals, and Content ID work.", link: "/resources" },
   { title: "Music Distribution Checklist", desc: "A quick checklist before submitting your track.", link: "/resources" }
 ];
@@ -96,7 +94,7 @@ const resourcesList = [
 const faqs = [
   { q: "What is music distribution?", a: "Music distribution delivers your recorded tracks to Spotify, Apple Music, YouTube Music, and Amazon Music so fans worldwide can listen." },
   { q: "How long does delivery take?", a: "Standard review and store delivery takes 24 to 48 hours after payment and metadata checks, though scheduling 3 to 5 days ahead helps." },
-  { q: "Do I keep ownership of my music?", a: "Yes. You retain 100% ownership of your masters and publishing rights. We act strictly as your non-exclusive distributor." },
+  { q: "Do I keep ownership of my music?", a: "Yes. You retain full ownership of your masters and publishing rights. We act strictly as your non-exclusive distributor." },
   { q: "What is an ISRC?", a: "An ISRC is a 12-character code assigned to each individual audio track to track plays and royalties across stores." },
   { q: "What is a UPC?", a: "A UPC is a single product barcode assigned to your entire Single, EP, or Album package." },
   { q: "Can I move my catalog from another distributor?", a: "Yes. Submit the same audio files, existing ISRC codes, UPC, and metadata to keep stream counts and playlist links." },
@@ -142,7 +140,7 @@ const Home = () => {
 
       <SeoHead
         title="Adventure Records | Music Distribution for Independent Artists"
-        description="Release your singles, EPs, and albums to Spotify, Apple Music, JioSaavn, Wynk, and 150+ stores. Pay once per release and keep 100% of royalties."
+        description="Release your singles, EPs, and albums to Spotify, Apple Music, JioSaavn, and 150+ stores. Pay once per release and keep 100% of royalties."
         canonicalUrl="https://adventurerecords.web.app/"
         structuredData={[orgSchema, websiteSchema, faqSchema]}
       />
@@ -154,15 +152,15 @@ const Home = () => {
           {/* Left Content */}
           <div className="lg:col-span-7 space-y-7 text-left z-10">
             <p className="editorial-eyebrow">
-              01 / Adventure Records
+              01 / Music Distribution
             </p>
 
             <h1 className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[1.02] text-[#0a0a0a] dark:text-white">
-              Adventure Records
+              Release your music everywhere. Keep what you earn.
             </h1>
 
             <p className="text-zinc-600 dark:text-zinc-300 text-base sm:text-xl max-w-xl leading-relaxed font-normal">
-              Your music on Spotify, Apple Music, YouTube Music, and 150+ stores. Pay once per release and keep 100% of your royalties.
+              Your music on Spotify, Apple Music, YouTube Music, and 150+ stores. Pay once per release.
             </p>
 
             <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
@@ -170,7 +168,7 @@ const Home = () => {
                 to="/signup"
                 className="btn-primary text-sm sm:text-base"
               >
-                Start distributing <ArrowRight className="w-4 h-4" />
+                Start distributing
               </Link>
               <Link
                 to="/distribution"
@@ -219,6 +217,7 @@ const Home = () => {
               Release your music on your terms.
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+              {/* [TODO: verify] "Direct store delivery" claim */}
               Direct store delivery, free track barcodes, and clear royalty reporting.
             </p>
           </div>
@@ -226,12 +225,11 @@ const Home = () => {
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-black/15 dark:bg-white/15 border border-black/15 dark:border-white/15">
             {coreValues.map((val) => (
               <div
-                key={val.code}
+                key={val.title}
                 className="bg-white dark:bg-[#111111] p-7 sm:p-8 flex flex-col justify-between space-y-5"
               >
                 <div className="flex items-center justify-between">
                   {val.icon}
-                  <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">{val.code}</span>
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-heading font-bold text-lg text-[#0a0a0a] dark:text-white">
@@ -282,86 +280,24 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 5. FEATURE SECTION (SPLIT LAYOUT) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-black/15 dark:border-white/15">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-          {/* Left Technical Panel */}
-          <div className="lg:col-span-6 rounded-none bg-zinc-50 dark:bg-[#141414] border border-black/15 dark:border-white/15 p-8 sm:p-10 flex flex-col justify-center min-h-[340px]">
-            <div className="space-y-6">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span className="text-xs font-bold text-[#0a0a0a] dark:text-white uppercase tracking-wider">Audio Processing Pipeline</span>
-                </div>
-                <span className="editorial-tag font-mono">24-BIT WAV</span>
-              </div>
-              <div className="h-24 flex items-center justify-between gap-1.5 border-y border-black/15 dark:border-white/15 py-4">
-                {[40, 70, 30, 85, 50, 95, 60, 45, 80, 100, 75, 55, 90, 65, 35, 80].map((h, i) => (
-                  <div
-                    key={i}
-                    className="w-2 bg-[#0a0a0a] dark:bg-white rounded-none"
-                    style={{ height: `${h}%` }}
-                  />
-                ))}
-              </div>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 font-medium font-mono">
-                Standard ISRC &amp; UPC Code Assignment / 44.1kHz Stereo Ingestion
+      {/* 5. OWNERSHIP SECTION */}
+      <section className="border-t border-black/15 dark:border-white/15 bg-transparent py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-3xl text-left space-y-3">
+              <p className="editorial-eyebrow">
+                05 / Ownership
+              </p>
+              <h2 className="font-heading font-bold text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white">
+                Your catalog stays yours.
+              </h2>
+              <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                Pick release dates, keep full rights, manage artist or label catalogs, and take down tracks anytime.
               </p>
             </div>
-          </div>
-
-          {/* Right Content */}
-          <div className="lg:col-span-6 space-y-6 text-left">
-            <p className="editorial-eyebrow">
-              05 / Audio Delivery
-            </p>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
-              Built for independent releases.
-            </h2>
-            <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-              Send studio-grade audio to digital platforms without annual contracts or percentage cuts.
-            </p>
-
-            <ul className="grid grid-cols-1 sm:grid-cols-2 border-t border-black/15 dark:border-white/15 text-xs text-[#0a0a0a] dark:text-zinc-200 font-medium">
-              {[
-                "150+ digital stores",
-                "Free ISRC & UPC codes",
-                "Release date scheduling",
-                "Clear royalty reports",
-                "Artist & label tools",
-                "Direct bank payouts"
-              ].map((feat, fIdx) => (
-                <li key={fIdx} className="flex items-center gap-2.5 py-3.5 pr-4 border-b border-black/10 dark:border-white/10">
-                  <Check className="w-4 h-4 text-[#0a0a0a] dark:text-white shrink-0" />
-                  <span className="font-semibold text-[#0a0a0a] dark:text-white">{feat}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-2">
-              <Link to="/distribution" className="btn-secondary text-sm">
-                See all features <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 6. ARTIST-FIRST SECTION */}
-      <section className="border-t border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025] py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-          <div className="max-w-3xl text-left space-y-3">
-            <p className="editorial-eyebrow">
-              06 / Ownership
-            </p>
-            <h2 className="font-heading font-bold text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white">
-              Your catalog stays yours.
-            </h2>
-            <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-              You pick the release dates, keep full rights, and take down tracks whenever you choose.
-            </p>
+            <Link to="/distribution" className="btn-secondary text-xs w-fit shrink-0">
+              See all features
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -380,6 +316,7 @@ const Home = () => {
             <div className="border-t-2 border-black dark:border-white pt-6 space-y-2.5">
               <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">Store Protection</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
+                {/* [TODO: verify] YouTube Content ID claim */}
                 Collect monetization through YouTube Content ID when others use your tracks.
               </p>
             </div>
@@ -387,15 +324,15 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 7. PRICING SECTION */}
+      {/* 6. PRICING SECTION */}
       <section
         id="pricing"
-        className="relative py-24 border-t border-b border-black/15 dark:border-white/15 bg-transparent"
+        className="relative py-24 border-t border-b border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
             <p className="editorial-eyebrow">
-              07 / Pricing &amp; Royalties
+              06 / Pricing &amp; Royalties
             </p>
             <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#0a0a0a] dark:text-white tracking-tight">
               Pay once per release.
@@ -409,12 +346,12 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 9. DISTRIBUTION NETWORK — Asymmetric Two-Column */}
+      {/* 7. DISTRIBUTION NETWORK — Asymmetric Two-Column */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#111111] p-8 sm:p-12">
           <div className="lg:col-span-6 space-y-3 text-left">
             <p className="editorial-eyebrow">
-              08 / Global Stores
+              07 / Global Stores
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
               One upload reaches stores worldwide.
@@ -425,6 +362,7 @@ const Home = () => {
           </div>
 
           <div className="lg:col-span-6 flex flex-wrap gap-2.5">
+            {/* [TODO: verify] Content ID Fingerprinting claim */}
             {['Streaming', 'Social Platforms', 'Download Stores', 'Content ID Fingerprinting', 'Digital Outlets', 'India DSPs'].map((cat, idx) => (
               <span key={idx} className="editorial-tag">
                 {cat}
@@ -434,20 +372,20 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 10. ISRC / UPC SECTION — Editorial Spec Rows */}
+      {/* 8. ISRC / UPC SECTION — Editorial Spec Rows */}
       <section className="border-t border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 text-left">
               <p className="editorial-eyebrow">
-                09 / Track Codes
+                08 / Track Codes
               </p>
               <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
                 ISRC &amp; UPC codes included.
               </h2>
             </div>
             <Link to="/upc-isrc-rules" className="btn-secondary text-xs w-fit">
-              Read code rules <ArrowRight className="w-4 h-4" />
+              Read code rules
             </Link>
           </div>
 
@@ -474,15 +412,15 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 11. ARTIST TESTIMONIALS — 2-Column Editorial Quotes */}
+      {/* 9. FEEDBACK — 2-Column Editorial Quotes */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-black/15 dark:border-white/15">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-3 text-left">
             <p className="editorial-eyebrow">
-              10 / Artists
+              09 / Feedback
             </p>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
-              Artists using Adventure Records.
+              Feedback
             </h2>
           </div>
 
@@ -515,13 +453,13 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 12. RESOURCES SECTION */}
+      {/* 10. RESOURCES SECTION */}
       <section className="border-t border-black/15 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.025] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="text-left">
               <p className="editorial-eyebrow">
-                11 / Guides
+                10 / Guides
               </p>
               <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white mt-2">
                 Guides for your next release.
@@ -545,17 +483,16 @@ const Home = () => {
                   </h3>
                   <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">{res.desc}</p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-black dark:group-hover:text-white shrink-0 transition-colors" />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 13. FAQ SECTION */}
+      {/* 11. FAQ SECTION */}
       <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="mb-12 space-y-2 text-left">
-          <p className="editorial-eyebrow">12 / FAQ</p>
+          <p className="editorial-eyebrow">11 / FAQ</p>
           <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0a0a0a] dark:text-white">
             Common questions
           </h2>
@@ -581,7 +518,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 14. FINAL CTA */}
+      {/* 12. FINAL CTA */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-28">
         <div className="minimal-card p-10 sm:p-14 border border-black dark:border-white bg-zinc-50 dark:bg-[#141414] flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl text-left">
@@ -589,7 +526,7 @@ const Home = () => {
               Ready to release your track?
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-              Deliver your music to 150+ platforms and keep 100% ownership.
+              Pay once per release and keep 100% of your royalties.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

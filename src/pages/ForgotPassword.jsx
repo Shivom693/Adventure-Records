@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { sendPasswordResetEmail, confirmPasswordReset, verifyPasswordResetCode } from 'firebase/auth';
 import { auth, isConfigured } from '../firebase';
 import { mapFirebaseAuthError } from '../context/AuthContext';
-import { ArrowRight, CheckCircle2, AlertCircle, Mail, Lock, RefreshCw, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Mail, Lock, RefreshCw, ShieldCheck } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
 import SeoHead from '../components/SeoHead';
 
@@ -179,7 +179,7 @@ const ForgotPassword = () => {
                 </>
               ) : (
                 <>
-                  Send Password Reset Link <ArrowRight className="w-4 h-4" />
+                  Send Password Reset Link
                 </>
               )}
             </button>
@@ -284,7 +284,7 @@ const ForgotPassword = () => {
             </p>
             <div className="pt-2 flex justify-center">
               <Link to="/login" className="btn-primary text-xs uppercase tracking-wider">
-                Sign In Now &rarr;
+                Sign In Now
               </Link>
             </div>
           </div>

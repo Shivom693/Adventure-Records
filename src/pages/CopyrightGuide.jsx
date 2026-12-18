@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Lock, CheckCircle2, ChevronDown, ArrowRight, FileText } from 'lucide-react';
+import { ShieldCheck, Lock, CheckCircle2, ChevronDown, FileText } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const faqs = [
@@ -99,8 +99,8 @@ const CopyrightGuide = () => {
                 <div className="flex items-center gap-2">
                   <Lock className="w-4 h-4" /> <span>Sound Recording Copyright (P)</span>
                 </div>
-                <span className="editorial-step-num text-xl">01</span>
               </div>
+              {/* [TODO: verify] Audio format wording ("WAV/MP3") vs WAV/FLAC across pages */}
               <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
                 Also known as the <strong>Master Right</strong>. This protects the specific audio recording performance (the actual WAV/MP3 file audio). Independent artists retain 100% of master rights when distributing through Adventure Records.
               </p>
@@ -110,7 +110,6 @@ const CopyrightGuide = () => {
                 <div className="flex items-center gap-2">
                   <FileText className="w-4 h-4" /> <span>Composition Copyright (C)</span>
                 </div>
-                <span className="editorial-step-num text-xl">02</span>
               </div>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
                 Also known as <strong>Publishing Right</strong>. This protects the underlying melody, chord progression, and lyrics composed by songwriters and lyricists.
@@ -179,21 +178,18 @@ const CopyrightGuide = () => {
                 <p className="font-bold">ISRC Guide</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">Track tracking code</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/upc" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">UPC Guide</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">Release barcodes</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/free-music-distribution" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">Distribution Guide</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">Transparent pricing guide</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

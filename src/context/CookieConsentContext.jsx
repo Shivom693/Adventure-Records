@@ -56,7 +56,7 @@ export const CookieConsentProvider = ({ children }) => {
       timestamp: new Date().toISOString(),
       necessary: true,
       analytics: Boolean(updatedPreferences.analytics),
-      marketing: Boolean(updatedPreferences.marketing),
+      marketing: false,
       preferences: Boolean(updatedPreferences.preferences)
     };
 
@@ -78,7 +78,7 @@ export const CookieConsentProvider = ({ children }) => {
   const acceptAll = () => {
     saveConsent({
       analytics: true,
-      marketing: true,
+      marketing: false,
       preferences: true
     });
   };

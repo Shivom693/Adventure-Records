@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Cookie, Settings } from 'lucide-react';
+import { ShieldCheck, Cookie } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { triggerCookieSettingsModal } from '../context/CookieConsentContext';
+import { CONTACT_EMAIL } from '../config';
 
 const Footer = () => {
 
@@ -73,7 +74,6 @@ const Footer = () => {
             <ul className="space-y-2.5 text-xs">
               <li><Link to="/about" onClick={scrollToTop} className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/contact" onClick={scrollToTop} className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">Contact</Link></li>
-              <li><Link to="/admin-login" onClick={scrollToTop} className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 font-bold transition-colors">Admin Console</Link></li>
             </ul>
           </div>
 
@@ -117,17 +117,10 @@ const Footer = () => {
                 Data Protection &amp; Rights (DPDP Act 2023)
               </h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Adventure Records follows India's DPDP Act, 2023. You can review, update, or erase your personal data anytime by writing to <a href="mailto:adventureof693@gmail.com" className="text-[#0a0a0a] dark:text-white hover:underline font-bold">adventureof693@gmail.com</a>.
+                Adventure Records follows India's DPDP Act, 2023. You can review, update, or erase your personal data anytime by writing to <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#0a0a0a] dark:text-white hover:underline font-bold">{CONTACT_EMAIL}</a>.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button 
-                type="button"
-                onClick={triggerCookieSettingsModal}
-                className="btn-secondary text-xs"
-              >
-                <Settings className="w-3.5 h-3.5" /> Cookie settings
-              </button>
               <Link 
                 to="/privacy-policy" 
                 onClick={scrollToTop} 
@@ -144,13 +137,10 @@ const Footer = () => {
 
           <div className="flex items-center gap-3 flex-wrap">
             <p>© 2026 Adventure Records. All rights reserved.</p>
-            <span className="editorial-tag editorial-tag-success">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Live Sync Active
-            </span>
           </div>
           
           <div className="flex items-center gap-2">
+            {/* [TODO: verify] Footer social link handles (Instagram spelling "adventurerecods693", YouTube, X, LinkedIn) */}
             <a 
               href="https://www.instagram.com/adventurerecods693/" 
               target="_blank" 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Music, Image, CheckCircle2, AlertCircle, ArrowRight, RefreshCw, Lock, Link2, ExternalLink } from 'lucide-react';
+import { Music, Image, CheckCircle2, AlertCircle, RefreshCw, Lock, Link2, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { auth } from '../firebase';
 import { createFirestoreRelease, fetchUserPayments, subscribeUserPayments } from '../services/dataService';
@@ -499,6 +499,7 @@ const UploadRelease = () => {
                     </span>
                   )}
                 </div>
+                {/* [TODO: verify] Format mismatch: mentions MP3 here vs WAV/FLAC only elsewhere, and accepts Drive URL */}
                 <p className="text-[11px] text-zinc-600 dark:text-zinc-400">Supported formats: WAV, FLAC, MP3 (16-bit / 24-bit 44.1kHz)</p>
 
                 {!paymentVerified ? (
@@ -654,7 +655,7 @@ const UploadRelease = () => {
                   </>
                 ) : (
                   <>
-                    Submit release <ArrowRight className="w-4 h-4" />
+                    Submit release
                   </>
                 )}
               </button>

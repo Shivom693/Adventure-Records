@@ -28,3 +28,7 @@ const getApiUrl = () => {
 };
 
 export const API_URL = getApiUrl();
+
+// [TODO: verify] Centralized contact/support email (update here when switching to a custom domain email)
+export const CONTACT_EMAIL = 'adventureof693@gmail.com';
+export const ADMIN_EMAIL = 'adventureof693@gmail.com';

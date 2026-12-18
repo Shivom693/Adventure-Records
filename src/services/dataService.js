@@ -3,7 +3,7 @@ import {
   collection, doc, getDoc, setDoc, updateDoc, query, where, getDocs, addDoc, orderBy, serverTimestamp, onSnapshot 
 } from 'firebase/firestore';
 import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
-import { API_URL } from '../config';
+import { API_URL, ADMIN_EMAIL } from '../config';
 
 /**
  * Adventure Records Real Data Service Module
@@ -1291,7 +1291,7 @@ export async function verifyPaymentAdmin(paymentId, action, reasonNotes) {
       await updateDoc(payRef, {
         status: newStatus,
         verifiedAt: new Date().toISOString(),
-        verifiedBy: 'adventureof693@gmail.com',
+        verifiedBy: ADMIN_EMAIL,
         rejectedReason: isVerified ? null : (reasonNotes || 'UTR could not be matched.')
       });
 
@@ -1320,7 +1320,7 @@ export async function verifyPaymentAdmin(paymentId, action, reasonNotes) {
                 subscriptionStatus: 'active',
                 plan: paymentData.planName || 'Pro Subscription',
                 verifiedAt: new Date().toISOString(),
-                verifiedBy: 'adventureof693@gmail.com',
+                verifiedBy: ADMIN_EMAIL,
                 expiryDate
               });
             });

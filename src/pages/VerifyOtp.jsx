@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight, RefreshCw, AlertCircle, Mail } from 'lucide-react';
+import { CheckCircle2, RefreshCw, AlertCircle, Mail } from 'lucide-react';
 import { verifyOtpCode, resendOtpCode, maskEmail } from '../services/authService';
 import SeoHead from '../components/SeoHead';
 
@@ -289,7 +289,7 @@ const VerifyOtp = () => {
                 </>
               ) : (
                 <>
-                  Verify Code <ArrowRight className="w-4 h-4" />
+                  Verify Code
                 </>
               )}
             </button>

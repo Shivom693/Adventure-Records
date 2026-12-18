@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Users, Layers, ShieldCheck, PieChart, ArrowRight } from 'lucide-react';
+import { Users, Layers, ShieldCheck, PieChart } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const labelFeatures = [
@@ -16,6 +16,7 @@ const labelFeatures = [
   },
   {
     icon: <ShieldCheck className="w-5 h-5 text-[#0a0a0a] dark:text-white" />,
+    // [TODO: verify] YouTube Content ID claim
     title: 'YouTube Content ID',
     description: 'Collect earnings when users upload videos containing your label catalog.'
   },
@@ -68,7 +69,6 @@ const Labels = () => {
             >
               <div className="flex items-center justify-between gap-4">
                 <span className="text-[#0a0a0a] dark:text-white">{feat.icon}</span>
-                <span className="editorial-step-num text-xl">0{idx + 1}</span>
               </div>
               <h3 className="font-heading font-bold text-xl text-[#0a0a0a] dark:text-white">{feat.title}</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">{feat.description}</p>
@@ -87,6 +87,7 @@ const Labels = () => {
               <p className="text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-semibold">Independent Labels Onboarded</p>
             </div>
             <div className="space-y-1 border-l-2 border-black dark:border-white pl-5">
+              {/* [TODO: verify] Delivery SLA wording ("24h" vs "24 to 48 hours") */}
               <p className="font-heading font-black text-4xl text-[#0a0a0a] dark:text-white">24h</p>
               <p className="text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-semibold">Fast-Track Ingestion Speed</p>
             </div>
@@ -111,7 +112,7 @@ const Labels = () => {
             to="/signup"
             className="btn-primary text-sm shrink-0"
           >
-            Start a label account <ArrowRight className="w-4 h-4" />
+            Start a label account
           </Link>
         </div>
       </section>

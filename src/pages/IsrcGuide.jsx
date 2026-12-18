@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ChevronDown, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ChevronDown } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 
 const faqs = [
@@ -156,21 +156,18 @@ const IsrcGuide = () => {
                 <p className="font-bold">UPC Barcode Guide</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">Product code tracking</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/copyright" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">Copyright Guide</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">Protect original master rights</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/free-music-distribution" className="p-4 rounded-none bg-zinc-50 dark:bg-white/5 border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white text-[#0a0a0a] dark:text-white flex items-center justify-between">
               <div>
                 <p className="font-bold">Distribution Overview</p>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs">How metadata works</p>
               </div>
-              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
