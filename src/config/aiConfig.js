@@ -1,29 +1,30 @@
 /**
- * Adventure Records AI Centralized Configuration
- * Defines Gemini AI model settings, timeouts, system instructions, and deterministic knowledge rules.
+ * Adventure Records AI Chatbot Client Configuration
+ * Mirror of server-side model & limit constants. No API keys ever belong here.
  */
 
 export const AI_CONFIG = {
-  // Configured Gemini AI Models
-  PRIMARY_MODEL: 'gemini-2.0-flash',
-  FALLBACK_MODEL: 'gemini-1.5-flash',
+  // Official current Gemini models (server executes actual calls using GEMINI_API_KEY)
+  PRIMARY_MODEL: 'gemini-3.5-flash-lite',
+  FALLBACK_MODEL: 'gemini-3.8-flash',
 
-  // Request & Retry Limits
-  REQUEST_TIMEOUT_MS: 15000, // 15 Seconds timeout
-  MAX_RETRY_ATTEMPTS: 3,
+  // Optional Google Search Grounding status flag (default OFF on server)
+  ENABLE_SEARCH_GROUNDING: false,
 
-  // Platform Knowledge Base for Instant Fallback Resolution
-  KNOWLEDGE_BASE: {
-    PRICING: {
-      SINGLE: 'A Single release (1 track) costs ₹100 (one-time fee) with 100% royalty retention and zero recurring annual fees.',
-      EP: 'An EP release (2–6 tracks) costs ₹500 (one-time fee) with 100% royalty retention and zero recurring annual fees.',
-      ALBUM: 'An Album release (7+ tracks) costs ₹1,000 (one-time fee) with 100% royalty retention and zero recurring annual fees.',
-      OVERVIEW: 'Adventure Records Pricing:\n• Single (1 Track): ₹100\n• EP (2–6 Tracks): ₹500\n• Album (7+ Tracks): ₹1,000\nAll plans include 100% royalty retention, free standard ISRC/UPC barcodes, and global store distribution.'
-    },
-    PAYMENT: 'Pay securely through Razorpay (Cards, UPI including GPay/PhonePe/Paytm, NetBanking, and Wallets) to enable your release upload fields.',
-    ISRC_UPC: 'ISRC (International Standard Recording Code) identifies individual audio tracks, while UPC (Universal Product Code) identifies full releases (Singles, EPs, Albums). Adventure Records assigns standard ISRCs and UPCs for all your releases.',
-    TECHNICAL_SPECS: 'Audio Specs: Uncompressed WAV or FLAC, 44.1 kHz, 16-bit or 24-bit stereo.\nArtwork Specs: Perfect square JPG or PNG, 3000 x 3000 pixels minimum, RGB color mode.',
-    ROYALTIES: 'You retain 100% of your earned streaming royalties and master rights. Adventure Records takes 0% commission.',
-    IMAGE_COPYRIGHT: 'Artwork Image Copyright Rules:\n• You must own full commercial distribution rights for your cover artwork (original photos, custom graphics, or licensed stock images).\n• Royalty-free stock images with commercial license are allowed.\n• Prohibited: Images downloaded from Google Images, celebrity photos without consent, store logos (Spotify/Apple logos), or trademarked brands.'
-  }
+  // Client-side guards & conversation context limits
+  REQUEST_TIMEOUT_MS: 20000,
+  MAX_MESSAGE_LENGTH: 500,
+  MAX_HISTORY_MESSAGES: 10,
+  MAX_OUTPUT_TOKENS: 500,
+
+  // Chatbot copy
+  WELCOME_MESSAGE: 'Kuch bhi poochiye. Music release, pricing, ya koi bhi sawaal.',
+  SUGGESTED_QUESTIONS: [
+    'Single release ka kitna lagega?',
+    'ISRC kya hota hai?',
+    'Aaj kya haal hai?'
+  ],
+  PRIVACY_WARNING: 'Chat mein password, OTP, ya card number share na karein.',
+  GENERIC_ERROR_MESSAGE: 'Abhi jawab nahi de pa raha. Kripya contact page pe likhiye ya thodi der baad try karein.',
+  OFFLINE_MESSAGE: 'Internet connection nahi hai. Connection check karke dobara try karein.'
 };

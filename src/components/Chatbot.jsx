@@ -1,25 +1,57 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Bot, X, Send, User, RotateCcw, RefreshCw, WifiOff } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { MessageSquare, X, Send, User, RotateCcw, RefreshCw, WifiOff, Bot } from 'lucide-react';
 import { queryAiAssistant } from '../services/aiService';
+import { AI_CONFIG } from '../config/aiConfig';
+import { useCookieConsent } from '../context/CookieConsentContext';
+
+const createWelcomeMessage = () => ({
+  role: 'assistant',
+  text: AI_CONFIG.WELCOME_MESSAGE,
+  isWelcome: true,
+  sources: []
+});
+
+/**
+ * Renders assistant text with clickable Contact page links (plain text otherwise).
+ */
+const MessageText = ({ text }) => {
+  const urlPattern = /(https:\/\/adventurerecords\.web\.app\/contact)/g;
+  const parts = String(text || '').split(urlPattern);
+
+  return (
+    <>
+      {parts.map((part, i) =>
+        part === 'https://adventurerecords.web.app/contact' ? (
+          <Link
+            key={i}
+            to="/contact"
+            className="underline font-semibold break-all hover:opacity-75"
+          >
+            Contact page
+          </Link>
+        ) : (
+          <React.Fragment key={i}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  );
+};
 
 const Chatbot = () => {
+  const { showBanner, showSettings } = useCookieConsent();
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    { 
-      role: 'assistant', 
-      text: "Hello, I am the Adventure Records Assistant. Ask me about release pricing, audio specs, or ISRC and UPC codes." 
-    }
-  ]);
+  const [messages, setMessages] = useState([createWelcomeMessage()]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [errorState, setErrorState] = useState(null);
   const [lastPrompt, setLastPrompt] = useState('');
-  const [isOffline, setIsOffline] = useState(typeof navigator !== 'undefined' ? !navigator.onLine : false);
+  const [isOffline, setIsOffline] = useState(
+    typeof navigator !== 'undefined' ? !navigator.onLine : false
+  );
 
   const messagesEndRef = useRef(null);
   const chatInputRef = useRef(null);
 
-  // Monitor network online/offline state
   useEffect(() => {
     const handleOnline = () => setIsOffline(false);
     const handleOffline = () => setIsOffline(true);
@@ -33,23 +65,17 @@ const Chatbot = () => {
     };
   }, []);
 
-  // Auto-scroll to latest message
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, isTyping, errorState]);
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isTyping]);
 
-  // Focus input field when chat opens
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => chatInputRef.current?.focus(), 150);
+      setTimeout(() => chatInputRef.current?.focus(), 120);
     }
   }, [isOpen]);
 
-  // Global Keyboard shortcuts (Escape to close)
+  // Escape closes the chat window
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) {
@@ -60,64 +86,73 @@ const Chatbot = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  // Clear Chat History
+  // Lock body scroll on mobile when full-screen chat is open
+  useEffect(() => {
+    if (!isOpen) return;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+    if (!isMobile) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
   const handleClearChat = () => {
-    setMessages([
-      { 
-        role: 'assistant', 
-        text: "Hello, I am the Adventure Records Assistant. Ask me about release pricing, audio specs, or ISRC and UPC codes." 
-      }
-    ]);
-    setErrorState(null);
+    setMessages([createWelcomeMessage()]);
     setLastPrompt('');
+    setInput('');
   };
 
-  // Send Message Handler
   const handleSendMessage = async (textToSend) => {
-    const text = textToSend || input;
-    if (!text || !text.trim() || isTyping) return;
+    const rawText = typeof textToSend === 'string' ? textToSend : input;
+    const trimmedText = rawText.trim();
+    if (!trimmedText || isTyping) return;
+    if (trimmedText.length > AI_CONFIG.MAX_MESSAGE_LENGTH) return;
 
-    const trimmedText = text.trim();
-    if (!textToSend) setInput('');
-    setErrorState(null);
+    if (typeof textToSend !== 'string') {
+      setInput('');
+    }
     setLastPrompt(trimmedText);
 
-    // 1. Append User Message
+    // Keep prior messages snapshot for API context (do not duplicate current user turn)
+    const priorHistory = messages;
     const userMsg = { role: 'user', text: trimmedText };
-    const updatedMessages = [...messages, userMsg];
-    setMessages(updatedMessages);
+    setMessages((prev) => [...prev, userMsg]);
     setIsTyping(true);
 
-    // 2. Query AI Service
     const result = await queryAiAssistant({
       message: trimmedText,
-      history: updatedMessages
+      history: priorHistory
     });
 
     setIsTyping(false);
 
     if (result.success && result.reply) {
-      setMessages(prev => [
-        ...prev, 
-        { role: 'assistant', text: result.reply }
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: result.reply,
+          sources: result.sources || []
+        }
       ]);
     } else {
-      const errorMsg = result.message || "Sorry, I couldn't process that request right now. Please try again.";
-      setErrorState(errorMsg);
-
-      setMessages(prev => [
-        ...prev, 
-        { 
-          role: 'assistant', 
+      const errorMsg = result.message || AI_CONFIG.GENERIC_ERROR_MESSAGE;
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
           text: errorMsg,
           isError: true,
+          showContactLink: result.showContactLink !== false,
           canRetry: result.canRetry !== false
         }
       ]);
     }
   };
 
-  const handleKeyPress = (e) => {
+  const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       if (!isTyping && input.trim()) {
@@ -126,62 +161,63 @@ const Chatbot = () => {
     }
   };
 
-  const suggestions = [
-    "How much does a Single cost?",
-    "Single vs EP vs Album pricing?",
-    "What audio & artwork format is required?",
-    "What is the Merchant UPI ID?"
-  ];
+  // Avoid overlapping the cookie banner on mobile/compact screens
+  const launcherVisibilityClass = showSettings
+    ? 'hidden'
+    : showBanner
+      ? 'bottom-[215px] right-4 sm:bottom-6 sm:right-6'
+      : 'bottom-4 right-4 sm:bottom-6 sm:right-6';
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-outfit select-none">
-      
-      {/* 1. Floating Action Chat Button */}
+    <div className="font-outfit">
+      {/* 1. Floating Square Chat Launcher Button */}
       {!isOpen && (
         <button
+          type="button"
           onClick={() => setIsOpen(true)}
-          className="chatbot-bubble-btn editorial-icon-btn relative cursor-pointer"
-          title="Open Adventure Records Assistant"
-          aria-label="Open Adventure Records Assistant"
+          className={`chatbot-bubble-btn fixed z-[9991] flex items-center justify-center cursor-pointer ${launcherVisibilityClass}`}
+          title="Open Chat Assistant"
+          aria-label="Open Chat Assistant"
         >
-          <Bot className="w-4 h-4 stroke-[1.75]" />
-          
-          {/* Online Indicator Status Dot */}
-          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span className="inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 border border-white dark:border-black" />
-          </span>
+          <MessageSquare className="w-4 h-4 stroke-[1.75]" />
         </button>
       )}
 
-      {/* 2. Floating Chat Modal Window */}
+      {/* 2. Square Monochrome Chat Window (full-screen on mobile, corner panel on desktop) */}
       {isOpen && (
-        <div 
-          role="dialog" 
-          aria-label="Adventure Records Assistant Chat Window"
-          className="w-[calc(100vw-2rem)] sm:w-[400px] h-[540px] max-h-[85vh] rounded-none border border-black/20 dark:border-white/20 bg-white dark:bg-[#0a0a0a] flex flex-col overflow-hidden relative" 
+        <div
+          role="dialog"
+          aria-modal="false"
+          aria-label="Adventure Records Chat Assistant"
+          className="fixed inset-0 h-[100dvh] w-full sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[400px] sm:h-[580px] sm:max-h-[85vh] z-[9995] rounded-none border-0 sm:border border-black/25 dark:border-white/25 bg-white dark:bg-[#0a0a0a] flex flex-col overflow-hidden"
         >
-
-          {/* Header Bar */}
-          <div className="p-4 bg-zinc-100 dark:bg-[#141414] border-b border-black/15 dark:border-white/15 flex items-center justify-between gap-3">
+          {/* Header */}
+          <div className="px-4 py-3.5 bg-zinc-100 dark:bg-[#141414] border-b border-black/15 dark:border-white/15 flex items-center justify-between gap-3 shrink-0">
             <div>
-              <h4 className="font-heading font-bold text-sm text-[#0a0a0a] dark:text-white">Adventure Help Desk</h4>
-              <p className="editorial-eyebrow !text-[11px] mt-0.5">Support Assistant</p>
+              <h4 className="font-heading font-bold text-sm text-[#0a0a0a] dark:text-white leading-tight">
+                Adventure Assistant
+              </h4>
+              <p className="editorial-eyebrow !text-[10px] mt-0.5">
+                General &amp; Support Chat
+              </p>
             </div>
-            
+
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={handleClearChat}
                 className="editorial-icon-btn"
-                title="Clear Chat History"
-                aria-label="Clear Chat History"
+                title="Clear Chat"
+                aria-label="Clear chat history"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
                 className="editorial-icon-btn"
                 title="Close Chat"
-                aria-label="Close Chat"
+                aria-label="Close chat window"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -190,63 +226,110 @@ const Chatbot = () => {
 
           {/* Offline Banner */}
           {isOffline && (
-            <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2 text-amber-700 dark:text-amber-400 text-xs font-semibold flex items-center gap-2">
+            <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2 text-amber-800 dark:text-amber-300 text-xs font-medium flex items-center gap-2 shrink-0">
               <WifiOff className="w-3.5 h-3.5 shrink-0" />
-              <span>Offline Mode: You are currently disconnected from the internet.</span>
+              <span>Offline mode: internet connection nahi hai.</span>
             </div>
           )}
 
-          {/* Messages Log Container */}
-          <div className="flex-grow overflow-y-auto p-4 space-y-4">
+          {/* Messages List */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
-                className={`flex gap-3 max-w-[88%] ${
+                className={`flex gap-2.5 max-w-[90%] ${
                   msg.role === 'user' ? 'ml-auto flex-row-reverse' : ''
                 }`}
               >
-                {/* Avatar Icon */}
-                <div className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center font-bold text-xs uppercase ${
-                  msg.role === 'user' 
-                    ? 'bg-[#0a0a0a] text-white dark:bg-white dark:text-[#0a0a0a] border border-black/15 dark:border-white/15' 
-                    : 'bg-zinc-200 text-[#0a0a0a] dark:bg-zinc-800 dark:text-white border border-black/15 dark:border-white/15'
-                }`}>
-                  {msg.role === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+                {/* Square Avatar */}
+                <div
+                  className={`w-7 h-7 rounded-none shrink-0 flex items-center justify-center border border-black/20 dark:border-white/20 ${
+                    msg.role === 'user'
+                      ? 'bg-transparent text-[#0a0a0a] dark:text-white'
+                      : 'bg-zinc-200 text-[#0a0a0a] dark:bg-zinc-800 dark:text-white'
+                  }`}
+                  aria-hidden="true"
+                >
+                  {msg.role === 'user' ? (
+                    <User className="w-3.5 h-3.5" />
+                  ) : (
+                    <Bot className="w-3.5 h-3.5" />
+                  )}
                 </div>
 
-                {/* Message Bubble */}
-                <div className={`p-3.5 rounded-none text-xs leading-relaxed whitespace-pre-wrap ${
-                  msg.role === 'user'
-                    ? 'bg-[#0a0a0a] text-white dark:bg-white dark:text-[#0a0a0a] font-medium'
-                    : msg.isError 
-                      ? 'bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-300 font-medium'
-                      : 'bg-zinc-100 dark:bg-white/5 border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-zinc-200 font-medium'
-                }`}>
-                  {msg.text}
+                {/* Message Bubble: User outlined, Bot light grey fill */}
+                <div
+                  className={`p-3 rounded-none text-xs leading-relaxed whitespace-pre-wrap break-words ${
+                    msg.role === 'user'
+                      ? 'bg-transparent border border-black/35 dark:border-white/35 text-[#0a0a0a] dark:text-white font-medium'
+                      : msg.isError
+                        ? 'bg-red-500/10 border border-red-500/35 text-red-700 dark:text-red-300 font-medium'
+                        : 'bg-zinc-100 dark:bg-zinc-900 border border-black/15 dark:border-white/15 text-[#0a0a0a] dark:text-zinc-200 font-normal'
+                  }`}
+                >
+                  <MessageText text={msg.text} />
 
-                  {/* Retry Button on Failure */}
-                  {msg.isError && msg.canRetry !== false && lastPrompt && (
-                    <div className="pt-2.5">
-                      <button
-                        onClick={() => handleSendMessage(lastPrompt)}
-                        className="editorial-tag editorial-tag-danger"
-                      >
-                        <RefreshCw className="w-3 h-3" /> Retry
-                      </button>
+                  {/* Optional Grounding Sources */}
+                  {Array.isArray(msg.sources) && msg.sources.length > 0 && (
+                    <div className="pt-2.5 mt-2.5 border-t border-black/10 dark:border-white/10 space-y-1">
+                      <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500 dark:text-zinc-400">
+                        Sources
+                      </p>
+                      <ul className="space-y-1">
+                        {msg.sources.map((src, sIdx) => (
+                          <li key={sIdx}>
+                            <a
+                              href={src.uri}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[11px] underline text-zinc-700 dark:text-zinc-300 hover:opacity-75 break-all"
+                            >
+                              {src.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Error Actions: Contact link & Retry */}
+                  {msg.isError && (msg.showContactLink || (msg.canRetry !== false && lastPrompt)) && (
+                    <div className="pt-2.5 flex flex-wrap items-center gap-2">
+                      {msg.showContactLink && (
+                        <Link
+                          to="/contact"
+                          onClick={() => setIsOpen(false)}
+                          className="editorial-tag"
+                        >
+                          Contact Support
+                        </Link>
+                      )}
+                      {msg.canRetry !== false && lastPrompt && (
+                        <button
+                          type="button"
+                          onClick={() => handleSendMessage(lastPrompt)}
+                          className="editorial-tag editorial-tag-danger"
+                        >
+                          <RefreshCw className="w-3 h-3" /> Retry
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
               </div>
             ))}
 
-            {/* Typing Status Indicator */}
+            {/* Typing Indicator */}
             {isTyping && (
-              <div className="flex gap-3 max-w-[85%]">
-                <div className="w-8 h-8 rounded-full bg-zinc-200 text-[#0a0a0a] dark:bg-zinc-800 dark:text-white border border-black/15 dark:border-white/15 flex items-center justify-center">
-                  <Bot className="w-4 h-4" />
+              <div className="flex gap-2.5 max-w-[85%]" role="status" aria-live="polite">
+                <div
+                  className="w-7 h-7 rounded-none shrink-0 bg-zinc-200 text-[#0a0a0a] dark:bg-zinc-800 dark:text-white border border-black/20 dark:border-white/20 flex items-center justify-center"
+                  aria-hidden="true"
+                >
+                  <Bot className="w-3.5 h-3.5" />
                 </div>
-                <div className="p-3.5 rounded-none bg-zinc-100 dark:bg-white/5 border border-black/15 dark:border-white/15 flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300">
-                  <span className="font-semibold">Replying...</span>
+                <div className="px-3.5 py-2.5 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-black/15 dark:border-white/15 text-xs text-zinc-600 dark:text-zinc-300">
+                  Typing...
                 </div>
               </div>
             )}
@@ -254,14 +337,16 @@ const Chatbot = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Quick Suggestions */}
-          {messages.length <= 2 && (
-            <div className="px-4 pb-3 pt-2.5 flex flex-wrap gap-2 border-t border-black/10 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.02]">
-              {suggestions.map((sug, idx) => (
+          {/* Suggested Questions (shown initially) */}
+          {messages.length === 1 && (
+            <div className="px-4 pb-3 pt-2.5 flex flex-wrap gap-2 border-t border-black/10 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.02] shrink-0">
+              {AI_CONFIG.SUGGESTED_QUESTIONS.map((sug, idx) => (
                 <button
                   key={idx}
+                  type="button"
+                  disabled={isTyping}
                   onClick={() => handleSendMessage(sug)}
-                  className="editorial-tag !whitespace-normal !min-h-0 !py-1.5 text-left !leading-snug !tracking-[0.06em]"
+                  className="editorial-tag !whitespace-normal !min-h-0 !py-1.5 text-left !leading-snug !tracking-[0.04em] !normal-case disabled:opacity-50"
                 >
                   {sug}
                 </button>
@@ -269,33 +354,45 @@ const Chatbot = () => {
             </div>
           )}
 
-          {/* Input & Send Footer Bar */}
-          <div className="p-3.5 bg-zinc-100 dark:bg-[#141414] border-t border-black/15 dark:border-white/15 flex gap-2 items-center">
-            <input
-              ref={chatInputRef}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleKeyPress}
-              disabled={isTyping}
-              placeholder={isOffline ? "Offline mode active..." : "Ask a question..."}
-              className="flex-grow rounded-none px-4 py-2.5 text-xs font-medium disabled:opacity-60"
-            />
+          {/* Privacy Warning + Multi-line Input */}
+          <div className="p-3 bg-zinc-100 dark:bg-[#141414] border-t border-black/15 dark:border-white/15 space-y-2 shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <div className="flex items-center justify-between gap-2 text-[10px] text-zinc-500 dark:text-zinc-400 leading-tight">
+              <span>{AI_CONFIG.PRIVACY_WARNING}</span>
+              {input.length >= 400 && (
+                <span className="shrink-0 tabular-nums">
+                  {input.length}/{AI_CONFIG.MAX_MESSAGE_LENGTH}
+                </span>
+              )}
+            </div>
 
-            <button
-              onClick={() => handleSendMessage()}
-              disabled={!input.trim() || isTyping}
-              className="editorial-icon-btn !w-[44px] !h-[44px] !min-w-[44px] !min-h-[44px] shrink-0"
-              title="Send Message"
-              aria-label="Send Message"
-            >
-              <Send className="w-4 h-4" />
-            </button>
+            <div className="flex gap-2 items-end">
+              <textarea
+                ref={chatInputRef}
+                rows={1}
+                value={input}
+                maxLength={AI_CONFIG.MAX_MESSAGE_LENGTH}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                disabled={isTyping}
+                aria-label="Chat message input"
+                placeholder={isOffline ? 'Offline mode active...' : 'Kuch bhi poochiye...'}
+                className="flex-grow resize-none max-h-24 rounded-none px-3 py-2.5 text-xs font-medium bg-white dark:bg-[#0a0a0a] border border-black/25 dark:border-white/25 text-[#0a0a0a] dark:text-white focus:outline-none focus:border-black dark:focus:border-white disabled:opacity-60"
+              />
+
+              <button
+                type="button"
+                onClick={() => handleSendMessage()}
+                disabled={!input.trim() || isTyping}
+                className="editorial-icon-btn !w-[40px] !h-[40px] !min-w-[40px] !min-h-[40px] shrink-0"
+                title="Send Message"
+                aria-label="Send message"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-
         </div>
       )}
-
     </div>
   );
 };

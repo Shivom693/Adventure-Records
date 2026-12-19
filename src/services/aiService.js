@@ -1,58 +1,18 @@
 import { API_URL } from '../config';
-import { auth } from '../firebase';
+import { auth, getAppCheckToken } from '../firebase';
 import { AI_CONFIG } from '../config/aiConfig';
 
 /**
- * Resolves prompt using client knowledge engine when backend AI endpoint is unreachable
- */
-const resolveClientKnowledge = (promptText) => {
-  const q = promptText.toLowerCase().trim();
-
-  if (q.includes('single') && (q.includes('cost') || q.includes('price') || q.includes('rate') || q.includes('how much') || q.includes('fee'))) {
-    return AI_CONFIG.KNOWLEDGE_BASE.PRICING.SINGLE;
-  }
-  if (q.includes('ep') && (q.includes('cost') || q.includes('price') || q.includes('rate') || q.includes('how much') || q.includes('fee'))) {
-    return AI_CONFIG.KNOWLEDGE_BASE.PRICING.EP;
-  }
-  if (q.includes('album') && (q.includes('cost') || q.includes('price') || q.includes('rate') || q.includes('how much') || q.includes('fee'))) {
-    return AI_CONFIG.KNOWLEDGE_BASE.PRICING.ALBUM;
-  }
-  if (q.includes('pricing') || q.includes('plan') || q.includes('package') || q.includes('charge') || q.includes('cost')) {
-    return AI_CONFIG.KNOWLEDGE_BASE.PRICING.OVERVIEW;
-  }
-  if (q.includes('payment') || q.includes('upi') || q.includes('pay') || q.includes('merchant') || q.includes('utr')) {
-    return AI_CONFIG.KNOWLEDGE_BASE.PAYMENT;
-  }
-  if (q.includes('isrc') || q.includes('upc') || q.includes('barcode') || q.includes('ean')) {
-    return AI_CONFIG.KNOWLEDGE_BASE.ISRC_UPC;
-  }
-  if (q.includes('image') || q.includes('artwork') || q.includes('picture') || q.includes('photo') || q.includes('cover art')) {
-    if (q.includes('copyright') || q.includes('rule') || q.includes('legal') || q.includes('google') || q.includes('allowed')) {
-      return AI_CONFIG.KNOWLEDGE_BASE.IMAGE_COPYRIGHT;
-    }
-    return AI_CONFIG.KNOWLEDGE_BASE.TECHNICAL_SPECS;
-  }
-  if (q.includes('royalty') || q.includes('royalties') || q.includes('percent') || q.includes('share') || q.includes('cut') || q.includes('earnings')) {
-    return AI_CONFIG.KNOWLEDGE_BASE.ROYALTIES;
-  }
-  if (q.includes('hello') || q.includes('hi') || q.includes('hey') || q === 'help') {
-    return "Hello, I am the Adventure Records Assistant. Ask me about release pricing (Single ₹100 / EP ₹500 / Album ₹1,000), audio requirements, or your release status.";
-  }
-
-  // [TODO: verify] "150+ stores" claim
-  return "Adventure Records sends tracks to Spotify, Apple Music, YouTube Music, Instagram, TikTok, and 150+ stores. One-time fees are ₹100 for Singles, ₹500 for EPs, and ₹1,000 for Albums with 100% royalties. What would you like to know?";
-};
-
-/**
- * Executes secure AI query request with full error handling, network check, timeout, and fallback
+ * Queries the secure backend Gemini chatbot endpoint.
+ * Never returns fake hardcoded promo replies when the API fails.
  */
 export const queryAiAssistant = async ({ message, history }) => {
-  // 1. Check Offline Status
   if (typeof navigator !== 'undefined' && !navigator.onLine) {
     return {
       success: false,
       errorType: 'OFFLINE',
-      message: 'No internet connection. Please check your network connection and try again.',
+      message: AI_CONFIG.OFFLINE_MESSAGE,
+      showContactLink: false,
       canRetry: true
     };
   }
@@ -62,61 +22,91 @@ export const queryAiAssistant = async ({ message, history }) => {
     return {
       success: false,
       errorType: 'INVALID_INPUT',
-      message: 'Please enter a valid question or message.',
+      message: 'Kripya koi sawaal ya message likhein.',
+      showContactLink: false,
       canRetry: false
     };
   }
 
-  // 2. Setup Request Abort Timeout (15 seconds)
+  if (trimmed.length > AI_CONFIG.MAX_MESSAGE_LENGTH) {
+    return {
+      success: false,
+      errorType: 'MESSAGE_TOO_LONG',
+      message: `Message bahut lamba hai. Kripya ${AI_CONFIG.MAX_MESSAGE_LENGTH} characters ke andar likhein.`,
+      showContactLink: false,
+      canRetry: false
+    };
+  }
+
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), AI_CONFIG.REQUEST_TIMEOUT_MS);
 
   try {
-    // 3. Get Auth Token if user is logged in
-    let idToken = null;
-    if (auth && auth.currentUser) {
+    const headers = { 'Content-Type': 'application/json' };
+
+    // Attach Firebase Auth token if user is signed in (for account release status & per-user limits)
+    if (auth?.currentUser) {
       try {
-        idToken = await auth.currentUser.getIdToken(false);
+        const idToken = await auth.currentUser.getIdToken(false);
+        if (idToken) {
+          headers['Authorization'] = `Bearer ${idToken}`;
+        }
       } catch (authErr) {
-        console.warn('[AI Service] Auth token retrieval skipped:', authErr.message);
+        console.warn('[Chatbot] Auth token skipped:', authErr.message);
       }
     }
 
-    const headers = { 'Content-Type': 'application/json' };
-    if (idToken) {
-      headers['Authorization'] = `Bearer ${idToken}`;
+    // Attach Firebase App Check token when configured
+    const appCheckToken = await getAppCheckToken();
+    if (appCheckToken) {
+      headers['X-Firebase-AppCheck'] = appCheckToken;
     }
 
-    // 4. Send API query request
+    // Send only the last N non-error, non-welcome turns (excluding current user message)
+    const sanitizedHistory = Array.isArray(history)
+      ? history
+          .filter((m) => m && !m.isError && !m.isWelcome && m.text)
+          .slice(-AI_CONFIG.MAX_HISTORY_MESSAGES)
+          .map((m) => ({
+            role: m.role === 'assistant' ? 'assistant' : 'user',
+            content: String(m.text)
+          }))
+      : [];
+
     const response = await fetch(`${API_URL}/api/chatbot/query`, {
       method: 'POST',
       headers,
       signal: controller.signal,
       body: JSON.stringify({
         message: trimmed,
-        history: (history || []).map(m => ({ role: m.role, content: m.text }))
+        history: sanitizedHistory
       })
     });
 
     clearTimeout(timeoutId);
 
-    // 5. Handle Status Codes
-    if (response.ok) {
-      const data = await response.json();
-      if (data && data.reply) {
-        return {
-          success: true,
-          reply: data.reply
-        };
-      }
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      data = null;
+    }
+
+    if (response.ok && data?.reply) {
+      return {
+        success: true,
+        reply: data.reply,
+        sources: Array.isArray(data.sources) ? data.sources : []
+      };
     }
 
     if (response.status === 429) {
       return {
         success: false,
         errorType: 'RATE_LIMIT',
-        message: 'AI service is temporarily busy. Please wait a moment and try again.',
-        canRetry: true
+        message: data?.message || 'Aaj ke liye chat ki limit khatam ho gayi hai, kal try karein ya Contact page pe likhein.',
+        showContactLink: true,
+        canRetry: false
       };
     }
 
@@ -124,38 +114,29 @@ export const queryAiAssistant = async ({ message, history }) => {
       return {
         success: false,
         errorType: 'BAD_REQUEST',
-        message: 'Your message could not be processed. Please try rephrasing your question.',
+        message: data?.message || 'Message process nahi ho saka. Kripya dobara likhkar try karein.',
+        showContactLink: false,
         canRetry: true
       };
     }
 
-    // If server error or unconfigured backend endpoint, fallback to client knowledge engine
-    const fallbackAnswer = resolveClientKnowledge(trimmed);
+    console.error('[Chatbot] API error status:', response.status, data?.error || '');
     return {
-      success: true,
-      reply: fallbackAnswer
+      success: false,
+      errorType: 'API_ERROR',
+      message: AI_CONFIG.GENERIC_ERROR_MESSAGE,
+      showContactLink: true,
+      canRetry: true
     };
-
   } catch (err) {
     clearTimeout(timeoutId);
-
-    // Check if error was caused by AbortController timeout
-    if (err.name === 'AbortError') {
-      // Return client knowledge fallback on timeout so user is never stranded!
-      const fallbackAnswer = resolveClientKnowledge(trimmed);
-      return {
-        success: true,
-        reply: fallbackAnswer
-      };
-    }
-
-    console.warn('[AI Service] Request exception caught, activating client knowledge fallback:', err.message);
-
-    // Return client knowledge resolution on network/CORS exception
-    const fallbackAnswer = resolveClientKnowledge(trimmed);
+    console.error('[Chatbot] Request failed:', err.name === 'AbortError' ? 'Timeout' : err.message);
     return {
-      success: true,
-      reply: fallbackAnswer
+      success: false,
+      errorType: err.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERROR',
+      message: AI_CONFIG.GENERIC_ERROR_MESSAGE,
+      showContactLink: true,
+      canRetry: true
     };
   }
 };
