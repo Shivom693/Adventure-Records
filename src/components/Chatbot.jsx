@@ -165,7 +165,7 @@ const Chatbot = () => {
   const launcherVisibilityClass = showSettings
     ? 'hidden'
     : showBanner
-      ? 'bottom-[215px] right-4 sm:bottom-6 sm:right-6'
+      ? 'bottom-[252px] right-4 sm:bottom-6 sm:right-6'
       : 'bottom-4 right-4 sm:bottom-6 sm:right-6';
 
   return (
