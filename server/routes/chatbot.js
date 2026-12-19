@@ -261,7 +261,7 @@ router.post('/query', async (req, res) => {
   if (!rawMessage || typeof rawMessage !== 'string' || !rawMessage.trim()) {
     return res.status(400).json({
       error: 'INVALID_INPUT',
-      message: 'Kripya koi sawaal ya message likhein.',
+      message: CHATBOT_CONFIG.INVALID_INPUT_MESSAGE,
     });
   }
 
@@ -269,7 +269,7 @@ router.post('/query', async (req, res) => {
   if (trimmedMessage.length > CHATBOT_CONFIG.MAX_MESSAGE_LENGTH) {
     return res.status(400).json({
       error: 'MESSAGE_TOO_LONG',
-      message: `Message bahut lamba hai. Kripya ${CHATBOT_CONFIG.MAX_MESSAGE_LENGTH} characters ke andar likhein.`,
+      message: CHATBOT_CONFIG.MESSAGE_TOO_LONG_MESSAGE,
     });
   }
 
@@ -371,7 +371,7 @@ router.post('/query', async (req, res) => {
       const blockReason = candidate?.finishReason || geminiResponse?.promptFeedback?.blockReason;
       if (blockReason === 'SAFETY' || blockReason === 'BLOCKLIST' || blockReason === 'PROHIBITED_CONTENT') {
         return res.status(200).json({
-          reply: 'Is sawaal ka jawab nahi diya ja sakta. Kripya kuch aur poochhein.',
+          reply: CHATBOT_CONFIG.SAFETY_REFUSAL_MESSAGE,
           sources: [],
         });
       }
@@ -381,7 +381,12 @@ router.post('/query', async (req, res) => {
     const sources = extractGroundingSources(geminiResponse);
     return res.status(200).json({ reply: replyText, sources });
   } catch (error) {
-    console.error('[Chatbot Gemini Error]:', error.message || error);
+    console.error('[Chatbot Gemini Error]:', {
+      name: error?.name,
+      status: error?.status,
+      model: CHATBOT_CONFIG.PRIMARY_MODEL,
+      message: error?.message || String(error),
+    });
     return res.status(502).json({
       error: 'AI_UNAVAILABLE',
       message: CHATBOT_CONFIG.GENERIC_ERROR_MESSAGE,

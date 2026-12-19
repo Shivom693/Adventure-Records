@@ -2,12 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageSquare, X, Send, User, RotateCcw, RefreshCw, WifiOff, Bot } from 'lucide-react';
 import { queryAiAssistant } from '../services/aiService';
-import { AI_CONFIG } from '../config/aiConfig';
+import { AI_CONFIG, CHATBOT_STRINGS } from '../config/aiConfig';
 import { useCookieConsent } from '../context/CookieConsentContext';
 
 const createWelcomeMessage = () => ({
   role: 'assistant',
-  text: AI_CONFIG.WELCOME_MESSAGE,
+  text: CHATBOT_STRINGS.WELCOME_MESSAGE,
   isWelcome: true,
   sources: []
 });
@@ -28,7 +28,7 @@ const MessageText = ({ text }) => {
             to="/contact"
             className="underline font-semibold break-all hover:opacity-75"
           >
-            Contact page
+            {CHATBOT_STRINGS.CONTACT_LINK_TEXT}
           </Link>
         ) : (
           <React.Fragment key={i}>{part}</React.Fragment>
@@ -138,7 +138,7 @@ const Chatbot = () => {
         }
       ]);
     } else {
-      const errorMsg = result.message || AI_CONFIG.GENERIC_ERROR_MESSAGE;
+      const errorMsg = result.message || CHATBOT_STRINGS.GENERIC_ERROR;
       setMessages((prev) => [
         ...prev,
         {
@@ -176,8 +176,8 @@ const Chatbot = () => {
           type="button"
           onClick={() => setIsOpen(true)}
           className={`chatbot-bubble-btn fixed z-[9991] flex items-center justify-center cursor-pointer ${launcherVisibilityClass}`}
-          title="Open Chat Assistant"
-          aria-label="Open Chat Assistant"
+          title={CHATBOT_STRINGS.LAUNCHER_TITLE}
+          aria-label={CHATBOT_STRINGS.LAUNCHER_ARIA}
         >
           <MessageSquare className="w-4 h-4 stroke-[1.75]" />
         </button>
@@ -188,17 +188,17 @@ const Chatbot = () => {
         <div
           role="dialog"
           aria-modal="false"
-          aria-label="Adventure Records Chat Assistant"
+          aria-label={CHATBOT_STRINGS.DIALOG_ARIA}
           className="fixed inset-0 h-[100dvh] w-full sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[400px] sm:h-[580px] sm:max-h-[85vh] z-[9995] rounded-none border-0 sm:border border-black/25 dark:border-white/25 bg-white dark:bg-[#0a0a0a] flex flex-col overflow-hidden"
         >
           {/* Header */}
           <div className="px-4 py-3.5 bg-zinc-100 dark:bg-[#141414] border-b border-black/15 dark:border-white/15 flex items-center justify-between gap-3 shrink-0">
             <div>
               <h4 className="font-heading font-bold text-sm text-[#0a0a0a] dark:text-white leading-tight">
-                Adventure Assistant
+                {CHATBOT_STRINGS.TITLE}
               </h4>
               <p className="editorial-eyebrow !text-[10px] mt-0.5">
-                General &amp; Support Chat
+                {CHATBOT_STRINGS.SUBTITLE}
               </p>
             </div>
 
@@ -207,8 +207,8 @@ const Chatbot = () => {
                 type="button"
                 onClick={handleClearChat}
                 className="editorial-icon-btn"
-                title="Clear Chat"
-                aria-label="Clear chat history"
+                title={CHATBOT_STRINGS.CLEAR_TITLE}
+                aria-label={CHATBOT_STRINGS.CLEAR_ARIA}
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -216,8 +216,8 @@ const Chatbot = () => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 className="editorial-icon-btn"
-                title="Close Chat"
-                aria-label="Close chat window"
+                title={CHATBOT_STRINGS.CLOSE_TITLE}
+                aria-label={CHATBOT_STRINGS.CLOSE_ARIA}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -228,7 +228,7 @@ const Chatbot = () => {
           {isOffline && (
             <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2 text-amber-800 dark:text-amber-300 text-xs font-medium flex items-center gap-2 shrink-0">
               <WifiOff className="w-3.5 h-3.5 shrink-0" />
-              <span>Offline mode: internet connection nahi hai.</span>
+              <span>{CHATBOT_STRINGS.OFFLINE_BANNER}</span>
             </div>
           )}
 
@@ -273,7 +273,7 @@ const Chatbot = () => {
                   {Array.isArray(msg.sources) && msg.sources.length > 0 && (
                     <div className="pt-2.5 mt-2.5 border-t border-black/10 dark:border-white/10 space-y-1">
                       <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500 dark:text-zinc-400">
-                        Sources
+                        {CHATBOT_STRINGS.SOURCES_LABEL}
                       </p>
                       <ul className="space-y-1">
                         {msg.sources.map((src, sIdx) => (
@@ -301,7 +301,7 @@ const Chatbot = () => {
                           onClick={() => setIsOpen(false)}
                           className="editorial-tag"
                         >
-                          Contact Support
+                          {CHATBOT_STRINGS.CONTACT_BUTTON_TEXT}
                         </Link>
                       )}
                       {msg.canRetry !== false && lastPrompt && (
@@ -310,7 +310,7 @@ const Chatbot = () => {
                           onClick={() => handleSendMessage(lastPrompt)}
                           className="editorial-tag editorial-tag-danger"
                         >
-                          <RefreshCw className="w-3 h-3" /> Retry
+                          <RefreshCw className="w-3 h-3" /> {CHATBOT_STRINGS.RETRY_BUTTON_TEXT}
                         </button>
                       )}
                     </div>
@@ -329,7 +329,7 @@ const Chatbot = () => {
                   <Bot className="w-3.5 h-3.5" />
                 </div>
                 <div className="px-3.5 py-2.5 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-black/15 dark:border-white/15 text-xs text-zinc-600 dark:text-zinc-300">
-                  Typing...
+                  {CHATBOT_STRINGS.TYPING}
                 </div>
               </div>
             )}
@@ -340,7 +340,7 @@ const Chatbot = () => {
           {/* Suggested Questions (shown initially) */}
           {messages.length === 1 && (
             <div className="px-4 pb-3 pt-2.5 flex flex-wrap gap-2 border-t border-black/10 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.02] shrink-0">
-              {AI_CONFIG.SUGGESTED_QUESTIONS.map((sug, idx) => (
+              {CHATBOT_STRINGS.SUGGESTED_QUESTIONS.map((sug, idx) => (
                 <button
                   key={idx}
                   type="button"
@@ -357,7 +357,7 @@ const Chatbot = () => {
           {/* Privacy Warning + Multi-line Input */}
           <div className="p-3 bg-zinc-100 dark:bg-[#141414] border-t border-black/15 dark:border-white/15 space-y-2 shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between gap-2 text-[10px] text-zinc-500 dark:text-zinc-400 leading-tight">
-              <span>{AI_CONFIG.PRIVACY_WARNING}</span>
+              <span>{CHATBOT_STRINGS.PRIVACY_WARNING}</span>
               {input.length >= 400 && (
                 <span className="shrink-0 tabular-nums">
                   {input.length}/{AI_CONFIG.MAX_MESSAGE_LENGTH}
@@ -374,8 +374,8 @@ const Chatbot = () => {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={isTyping}
-                aria-label="Chat message input"
-                placeholder={isOffline ? 'Offline mode active...' : 'Kuch bhi poochiye...'}
+                aria-label={CHATBOT_STRINGS.INPUT_ARIA}
+                placeholder={isOffline ? CHATBOT_STRINGS.OFFLINE_PLACEHOLDER : CHATBOT_STRINGS.INPUT_PLACEHOLDER}
                 className="flex-grow resize-none max-h-24 rounded-none px-3 py-2.5 text-xs font-medium bg-white dark:bg-[#0a0a0a] border border-black/25 dark:border-white/25 text-[#0a0a0a] dark:text-white focus:outline-none focus:border-black dark:focus:border-white disabled:opacity-60"
               />
 
@@ -384,8 +384,8 @@ const Chatbot = () => {
                 onClick={() => handleSendMessage()}
                 disabled={!input.trim() || isTyping}
                 className="editorial-icon-btn !w-[40px] !h-[40px] !min-w-[40px] !min-h-[40px] shrink-0"
-                title="Send Message"
-                aria-label="Send message"
+                title={CHATBOT_STRINGS.SEND_TITLE}
+                aria-label={CHATBOT_STRINGS.SEND_ARIA}
               >
                 <Send className="w-4 h-4" />
               </button>

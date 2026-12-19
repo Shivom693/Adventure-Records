@@ -1,17 +1,33 @@
 import { API_URL } from '../config';
 import { auth, getAppCheckToken } from '../firebase';
-import { AI_CONFIG } from '../config/aiConfig';
+import { AI_CONFIG, CHATBOT_STRINGS } from '../config/aiConfig';
+
+/**
+ * Dev-only debug flag enabled strictly via URL query `?chatdebug=1`.
+ * Off by default in production. Never logs API keys or auth tokens.
+ */
+function isChatDebugEnabled() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return new URLSearchParams(window.location.search).get('chatdebug') === '1';
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Queries the secure backend Gemini chatbot endpoint.
- * Never returns fake hardcoded promo replies when the API fails.
+ * Never masks errors with fake hardcoded replies.
  */
 export const queryAiAssistant = async ({ message, history }) => {
+  const debug = isChatDebugEnabled();
+  const startedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+
   if (typeof navigator !== 'undefined' && !navigator.onLine) {
     return {
       success: false,
       errorType: 'OFFLINE',
-      message: AI_CONFIG.OFFLINE_MESSAGE,
+      message: CHATBOT_STRINGS.OFFLINE_ERROR,
       showContactLink: false,
       canRetry: true
     };
@@ -22,7 +38,7 @@ export const queryAiAssistant = async ({ message, history }) => {
     return {
       success: false,
       errorType: 'INVALID_INPUT',
-      message: 'Kripya koi sawaal ya message likhein.',
+      message: CHATBOT_STRINGS.INVALID_INPUT_ERROR,
       showContactLink: false,
       canRetry: false
     };
@@ -32,7 +48,7 @@ export const queryAiAssistant = async ({ message, history }) => {
     return {
       success: false,
       errorType: 'MESSAGE_TOO_LONG',
-      message: `Message bahut lamba hai. Kripya ${AI_CONFIG.MAX_MESSAGE_LENGTH} characters ke andar likhein.`,
+      message: CHATBOT_STRINGS.MESSAGE_TOO_LONG_ERROR(AI_CONFIG.MAX_MESSAGE_LENGTH),
       showContactLink: false,
       canRetry: false
     };
@@ -40,26 +56,29 @@ export const queryAiAssistant = async ({ message, history }) => {
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), AI_CONFIG.REQUEST_TIMEOUT_MS);
+  const endpoint = `${API_URL}/api/chatbot/query`;
 
   try {
     const headers = { 'Content-Type': 'application/json' };
+    let hasAuth = false;
+    let hasAppCheck = false;
 
-    // Attach Firebase Auth token if user is signed in (for account release status & per-user limits)
     if (auth?.currentUser) {
       try {
         const idToken = await auth.currentUser.getIdToken(false);
         if (idToken) {
           headers['Authorization'] = `Bearer ${idToken}`;
+          hasAuth = true;
         }
       } catch (authErr) {
-        console.warn('[Chatbot] Auth token skipped:', authErr.message);
+        if (debug) console.log('[ChatDebug] Auth token skipped:', authErr.message);
       }
     }
 
-    // Attach Firebase App Check token when configured
     const appCheckToken = await getAppCheckToken();
     if (appCheckToken) {
       headers['X-Firebase-AppCheck'] = appCheckToken;
+      hasAppCheck = true;
     }
 
     // Send only the last N non-error, non-welcome turns (excluding current user message)
@@ -73,7 +92,17 @@ export const queryAiAssistant = async ({ message, history }) => {
           }))
       : [];
 
-    const response = await fetch(`${API_URL}/api/chatbot/query`, {
+    if (debug) {
+      console.log('[ChatDebug] Request', {
+        endpoint,
+        messageLength: trimmed.length,
+        historyCount: sanitizedHistory.length,
+        hasAuth,
+        hasAppCheck
+      });
+    }
+
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers,
       signal: controller.signal,
@@ -92,6 +121,20 @@ export const queryAiAssistant = async ({ message, history }) => {
       data = null;
     }
 
+    const latencyMs = Math.round(
+      (typeof performance !== 'undefined' ? performance.now() : Date.now()) - startedAt
+    );
+
+    if (debug) {
+      console.log('[ChatDebug] Response', {
+        status: response.status,
+        latencyMs,
+        errorCode: data?.error || null,
+        hasReply: Boolean(data?.reply),
+        sourcesCount: Array.isArray(data?.sources) ? data.sources.length : 0
+      });
+    }
+
     if (response.ok && data?.reply) {
       return {
         success: true,
@@ -101,12 +144,13 @@ export const queryAiAssistant = async ({ message, history }) => {
     }
 
     if (response.status === 429) {
+      const isDaily = data?.error === 'GLOBAL_DAILY_LIMIT' || data?.error === 'USER_DAILY_LIMIT';
       return {
         success: false,
-        errorType: 'RATE_LIMIT',
-        message: data?.message || 'Aaj ke liye chat ki limit khatam ho gayi hai, kal try karein ya Contact page pe likhein.',
-        showContactLink: true,
-        canRetry: false
+        errorType: isDaily ? 'DAILY_LIMIT' : 'RATE_LIMIT',
+        message: data?.message || (isDaily ? CHATBOT_STRINGS.DAILY_LIMIT_ERROR : CHATBOT_STRINGS.RATE_LIMIT_ERROR),
+        showContactLink: isDaily,
+        canRetry: !isDaily
       };
     }
 
@@ -114,27 +158,31 @@ export const queryAiAssistant = async ({ message, history }) => {
       return {
         success: false,
         errorType: 'BAD_REQUEST',
-        message: data?.message || 'Message process nahi ho saka. Kripya dobara likhkar try karein.',
+        message: data?.message || CHATBOT_STRINGS.BAD_REQUEST_ERROR,
         showContactLink: false,
         canRetry: true
       };
     }
 
-    console.error('[Chatbot] API error status:', response.status, data?.error || '');
+    console.error('[Chatbot] Request error status:', response.status, data?.error || '');
     return {
       success: false,
       errorType: 'API_ERROR',
-      message: AI_CONFIG.GENERIC_ERROR_MESSAGE,
+      message: CHATBOT_STRINGS.GENERIC_ERROR,
       showContactLink: true,
       canRetry: true
     };
   } catch (err) {
     clearTimeout(timeoutId);
-    console.error('[Chatbot] Request failed:', err.name === 'AbortError' ? 'Timeout' : err.message);
+    const isTimeout = err.name === 'AbortError';
+    if (debug) {
+      console.log('[ChatDebug] Network/Timeout error', { isTimeout, message: err.message });
+    }
+    console.error('[Chatbot] Request failed:', isTimeout ? 'Timeout' : err.message);
     return {
       success: false,
-      errorType: err.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERROR',
-      message: AI_CONFIG.GENERIC_ERROR_MESSAGE,
+      errorType: isTimeout ? 'TIMEOUT' : 'NETWORK_ERROR',
+      message: CHATBOT_STRINGS.GENERIC_ERROR,
       showContactLink: true,
       canRetry: true
     };
