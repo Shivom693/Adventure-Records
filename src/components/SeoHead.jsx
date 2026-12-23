@@ -1,12 +1,32 @@
 import { useEffect } from 'react';
 
+const HOME_URL = 'https://adventurerecords.web.app/';
+const SITE_NAME = 'Adventure Records';
+
+const WEBSITE_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  alternateName: ['Adventure Records Music Distribution', 'AdventureRecords'],
+  url: HOME_URL
+};
+
+const ORGANIZATION_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_NAME,
+  url: HOME_URL,
+  logo: 'https://adventurerecords.web.app/logo.png'
+};
+
 /**
  * Adventure Records — Dynamic SEO & Structured Data Head Manager
+ * Keeps static WebSite and Organization JSON-LD intact exclusively on the homepage.
  */
-const SeoHead = ({ 
+const SeoHead = ({
   title = 'Adventure Records | Music Distribution for Independent Artists',
   description = 'Music distribution and release management for independent artists. Release singles, EPs, and albums with transparent pricing and 0% royalty commission.',
-  canonicalUrl = 'https://adventurerecords.web.app/',
+  canonicalUrl = HOME_URL,
   ogType = 'website',
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   ogImage = 'https://adventurerecords.web.app/og-image.png',
@@ -15,6 +35,8 @@ const SeoHead = ({
   breadcrumbs = []
 }) => {
   useEffect(() => {
+    const isHomepage = canonicalUrl === HOME_URL;
+
     // 1. Title
     document.title = title;
 
@@ -29,16 +51,19 @@ const SeoHead = ({
       element.setAttribute('content', content);
     };
 
-    // 2. Standard Meta Tags
+    // 2. Standard Meta & Site Name Tags
     setMeta('description', description);
     setMeta('robots', robots);
+    setMeta('site_name', SITE_NAME);
+    setMeta('application-name', SITE_NAME);
+    setMeta('apple-mobile-web-app-title', SITE_NAME);
 
     // 3. Open Graph
     setMeta('og:title', title, 'property');
     setMeta('og:description', description, 'property');
     setMeta('og:url', canonicalUrl, 'property');
     setMeta('og:type', ogType, 'property');
-    setMeta('og:site_name', 'Adventure Records', 'property');
+    setMeta('og:site_name', SITE_NAME, 'property');
     setMeta('og:image', ogImage, 'property');
     setMeta('og:image:width', '1200', 'property');
     setMeta('og:image:height', '630', 'property');
@@ -59,24 +84,48 @@ const SeoHead = ({
     }
     canonicalElement.setAttribute('href', canonicalUrl);
 
-    // 6. Breadcrumbs Schema
+    // 6. Keep standalone static WebSite & Organization blocks strictly on the homepage.
+    // On initial homepage load they stay untouched from static index.html.
+    const existingWebsiteLd = document.getElementById('website-json-ld');
+    const existingOrgLd = document.getElementById('organization-json-ld');
+
+    if (isHomepage) {
+      if (!existingWebsiteLd) {
+        const wsScript = document.createElement('script');
+        wsScript.id = 'website-json-ld';
+        wsScript.type = 'application/ld+json';
+        wsScript.text = JSON.stringify(WEBSITE_SCHEMA);
+        document.head.appendChild(wsScript);
+      }
+      if (!existingOrgLd) {
+        const orgScript = document.createElement('script');
+        orgScript.id = 'organization-json-ld';
+        orgScript.type = 'application/ld+json';
+        orgScript.text = JSON.stringify(ORGANIZATION_SCHEMA);
+        document.head.appendChild(orgScript);
+      }
+    } else {
+      if (existingWebsiteLd) existingWebsiteLd.remove();
+      if (existingOrgLd) existingOrgLd.remove();
+    }
+
+    // 7. Page-specific schemas (Breadcrumbs / FAQPage) — separate from static WebSite/Org blocks
     let breadcrumbSchema = null;
     if (Array.isArray(breadcrumbs) && breadcrumbs.length > 0) {
       breadcrumbSchema = {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        'itemListElement': breadcrumbs.map((item, idx) => ({
+        itemListElement: breadcrumbs.map((item, idx) => ({
           '@type': 'ListItem',
-          'position': idx + 1,
-          'name': item.name,
-          'item': item.url
+          position: idx + 1,
+          name: item.name,
+          item: item.url
         }))
       };
     }
 
-    // Combine explicit page schemas and breadcrumbs
-    const extraSchemas = structuredData 
-      ? (Array.isArray(structuredData) ? structuredData : [structuredData]) 
+    const extraSchemas = structuredData
+      ? (Array.isArray(structuredData) ? structuredData : [structuredData])
       : [];
 
     const schemasToInject = [
@@ -84,15 +133,14 @@ const SeoHead = ({
       ...extraSchemas
     ];
 
-    // Replace or remove JSON-LD script cleanly (prevents duplicate schemas)
-    const existingScript = document.getElementById('seo-json-ld');
-    if (existingScript) existingScript.remove();
+    const existingPageScript = document.getElementById('seo-json-ld');
+    if (existingPageScript) existingPageScript.remove();
 
     if (schemasToInject.length > 0) {
       const script = document.createElement('script');
       script.id = 'seo-json-ld';
       script.type = 'application/ld+json';
-      script.text = JSON.stringify(schemasToInject);
+      script.text = JSON.stringify(schemasToInject.length === 1 ? schemasToInject[0] : schemasToInject);
       document.head.appendChild(script);
     }
 

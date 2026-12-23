@@ -2,25 +2,27 @@
 <html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="1024x1024" href="/logo.png" />
-    <link rel="shortcut icon" href="/logo.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <!-- Disable Browser Caching of HTML -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
 
     <title>Adventure Records | Music Distribution for Independent Artists</title>
-    
-    <!-- Explicit Site Name Signals for Google Search Snippet Header -->
+
+    <!-- Explicit Site Name Signals -->
     <meta name="site_name" content="Adventure Records" />
     <meta name="application-name" content="Adventure Records" />
     <meta name="apple-mobile-web-app-title" content="Adventure Records" />
     <meta property="og:site_name" content="Adventure Records" />
-    
-    <!-- SEO Optimization for Brand Search "Adventure Records" -->
+
+    <!-- SEO Verification & Core Meta -->
     <meta name="google-site-verification" content="1YieXpBZ-wrsTfCycRLeE-JL1hUOHTGu-XuTdLjoB5w" />
     <meta name="description" content="Release songs to Spotify, Apple Music, YouTube Music, JioSaavn, and 150+ stores. Pay once per release and keep 100% of your royalties with Adventure Records." />
     <meta name="author" content="Adventure Records" />
@@ -28,7 +30,7 @@
     <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)" />
     <link rel="canonical" href="https://adventurerecords.web.app/" />
-    
+
     <!-- Open Graph (Facebook / LinkedIn) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Adventure Records | Music Distribution for Independent Artists" />
@@ -44,27 +46,30 @@
     <meta name="twitter:title" content="Adventure Records | Music Distribution for Independent Artists" />
     <meta name="twitter:description" content="Release songs to 150+ stores and keep 100% of your royalties." />
     <meta name="twitter:image" content="https://adventurerecords.web.app/og-image.png" />
-    
-    <!-- JSON-LD Structured Data Schema -->
-    <script id="seo-json-ld" type="application/ld+json">
-      [
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "Adventure Records",
-          "url": "https://adventurerecords.web.app/",
-          "logo": "https://adventurerecords.web.app/logo.png"
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "name": "Adventure Records",
-          "url": "https://adventurerecords.web.app/"
-        }
-      ]
+
+    <!-- Standalone Static WebSite Structured Data (Homepage Only) -->
+    <script id="website-json-ld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Adventure Records",
+        "alternateName": ["Adventure Records Music Distribution", "AdventureRecords"],
+        "url": "https://adventurerecords.web.app/"
+      }
     </script>
-    
-    <!-- Google Fonts -->
+
+    <!-- Separate Static Organization Structured Data (Homepage Only) -->
+    <script id="organization-json-ld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Adventure Records",
+        "url": "https://adventurerecords.web.app/",
+        "logo": "https://adventurerecords.web.app/logo.png"
+      }
+    </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">

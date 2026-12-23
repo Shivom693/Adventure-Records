@@ -107,21 +107,6 @@ const faqs = [
 const Home = () => {
   const [openFaq, setOpenFaq] = useState(null);
 
-  const orgSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    'name': 'Adventure Records',
-    'url': 'https://adventurerecords.web.app/',
-    'logo': 'https://adventurerecords.web.app/logo.png'
-  };
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    'name': 'Adventure Records',
-    'url': 'https://adventurerecords.web.app/'
-  };
-
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -142,7 +127,7 @@ const Home = () => {
         title="Adventure Records | Music Distribution for Independent Artists"
         description="Release your singles, EPs, and albums to Spotify, Apple Music, JioSaavn, and 150+ stores. Pay once per release and keep 100% of royalties."
         canonicalUrl="https://adventurerecords.web.app/"
-        structuredData={[orgSchema, websiteSchema, faqSchema]}
+        structuredData={[faqSchema]}
       />
 
       {/* 1. HERO SECTION */}
