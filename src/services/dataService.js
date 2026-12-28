@@ -1,4 +1,5 @@
 import { db, storage } from '../firebase';
+import { registerListener } from '../utils/snapshotRegistry';
 import { 
   collection, doc, getDoc, setDoc, updateDoc, query, where, getDocs, addDoc, orderBy, serverTimestamp, onSnapshot 
 } from 'firebase/firestore';
@@ -1119,7 +1120,7 @@ export function subscribeUserPayments(userId, userEmail, callback) {
         }, (err) => {
           console.warn('userId payment subscription notice:', err.message);
         });
-        unsubscribers.push(unsub1);
+        unsubscribers.push(registerListener(unsub1));
       } catch (e) {}
     }
 
@@ -1132,7 +1133,7 @@ export function subscribeUserPayments(userId, userEmail, callback) {
         }, (err) => {
           console.warn('userEmail payment subscription notice:', err.message);
         });
-        unsubscribers.push(unsub2);
+        unsubscribers.push(registerListener(unsub2));
       } catch (e) {}
     }
 
