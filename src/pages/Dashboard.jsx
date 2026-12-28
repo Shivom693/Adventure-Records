@@ -71,7 +71,7 @@ const Dashboard = () => {
 
   const loadDashboardData = async () => {
     try {
-      const currentUser = contextUser;
+      let currentUser = contextUser;
 
       if (!currentUser) {
         setUser(null);
