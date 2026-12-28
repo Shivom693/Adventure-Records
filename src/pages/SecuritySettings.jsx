@@ -40,18 +40,29 @@ const SecuritySettings = () => {
 
   const navigate = useNavigate();
 
+  const { user: authUser, logoutUser, loggingOut, logoutError } = useAuth();
+
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      try {
-        const u = JSON.parse(storedUser);
-        setUser(u);
-        setTwoFactorEnabled(!!u.twoFactorEnabled);
-      } catch (e) {
-        setUser(null);
-      }
+    if (authUser) {
+      setUser(authUser);
+      setTwoFactorEnabled(!!authUser.twoFactorEnabled);
+      loadSessions();
+    } else {
+      setUser(null);
+      setSessions([]);
     }
-    loadSessions();
+  }, [authUser]);
+
+  useEffect(() => {
+    const clearSecurity = () => {
+      setUser(null);
+      setSessions([]);
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+    };
+    window.addEventListener('app-logout', clearSecurity);
+    return () => window.removeEventListener('app-logout', clearSecurity);
   }, []);
 
   const loadSessions = async () => {
@@ -168,8 +179,6 @@ const SecuritySettings = () => {
     }
     setLoadingSessions(false);
   };
-
-  const { logoutUser, loggingOut, logoutError } = useAuth();
 
   const handleLogout = async () => {
     if (loggingOut) return;

@@ -85,6 +85,11 @@ const UploadRelease = () => {
       setPaymentVerified(Boolean(verifiedPay));
     };
 
+    if (!userId && !userEmail) {
+      setPaymentVerified(false);
+      return;
+    }
+
     // 1. Initial Fetch
     fetchUserPayments(userId, userEmail).then(processPayments);
 
