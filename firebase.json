@@ -75,6 +75,34 @@
           ]
         },
         {
+          "source": "/dashboard",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+            { "key": "Pragma", "value": "no-cache" }
+          ]
+        },
+        {
+          "source": "/admin",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+            { "key": "Pragma", "value": "no-cache" }
+          ]
+        },
+        {
+          "source": "/upload",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+            { "key": "Pragma", "value": "no-cache" }
+          ]
+        },
+        {
+          "source": "/settings/**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+            { "key": "Pragma", "value": "no-cache" }
+          ]
+        },
+        {
           "source": "/sitemap.xml",
           "headers": [
             {
@@ -205,6 +233,34 @@
               "key": "Cache-Control",
               "value": "public, max-age=31536000, immutable"
             }
+          ]
+        },
+        {
+          "source": "/dashboard",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+            { "key": "Pragma", "value": "no-cache" }
+          ]
+        },
+        {
+          "source": "/admin",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+            { "key": "Pragma", "value": "no-cache" }
+          ]
+        },
+        {
+          "source": "/upload",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+            { "key": "Pragma", "value": "no-cache" }
+          ]
+        },
+        {
+          "source": "/settings/**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+            { "key": "Pragma", "value": "no-cache" }
           ]
         },
         {

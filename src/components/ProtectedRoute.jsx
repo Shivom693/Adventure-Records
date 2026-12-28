@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -12,37 +12,31 @@ const FullPageSpinner = () => (
 
 const ProtectedRoute = ({ children, adminOnly = false }) => {
   const location = useLocation();
-  const { user, authLoading, isAuthenticated } = useAuth();
+  const { user, authLoading, loggingOut, isAuthenticated } = useAuth();
 
-  // Read fallback only if backed by a backend session token while AuthContext initializes
-  let activeUser = user;
-  if (!activeUser) {
-    try {
-      const raw = localStorage.getItem('user');
-      const token = localStorage.getItem('token');
-      const tokenSource = localStorage.getItem('tokenSource');
-      if (raw && token && tokenSource === 'backend' && !token.startsWith('token_')) {
-        activeUser = JSON.parse(raw);
+  // Defeat browser back-forward cache (bfcache) on protected routes
+  useEffect(() => {
+    const handlePageShow = (event) => {
+      if (event.persisted) {
+        window.location.replace(adminOnly ? '/admin-login' : '/login');
       }
-    } catch {
-      activeUser = null;
-    }
-  }
+    };
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, [adminOnly]);
 
-  const isUserAuthenticated = isAuthenticated || Boolean(activeUser);
-
-  // 1. Wait until auth finishes restoring persistent state (if no user in memory or storage)
-  if (authLoading && !activeUser) {
+  // 1. Wait until auth resolves or logout finishes (prevents flash of protected UI)
+  if (authLoading || loggingOut) {
     return <FullPageSpinner />;
   }
 
-  // 2. Not authenticated -> Redirect to /admin-login (if adminOnly) or /login
-  if (!isUserAuthenticated || !activeUser) {
-    return <Navigate to={adminOnly ? "/admin-login" : "/login"} state={{ from: location }} replace />;
+  // 2. Trust AuthContext state only (never fall back to raw localStorage)
+  if (!isAuthenticated || !user) {
+    return <Navigate to={adminOnly ? '/admin-login' : '/login'} state={{ from: location }} replace />;
   }
 
-  // 3. Admin Route Check (allow role Admin or owner email)
-  if (adminOnly && activeUser?.role !== 'Admin' && activeUser?.email?.toLowerCase().trim() !== ADMIN_EMAIL) {
+  // 3. Admin Route Check
+  if (adminOnly && user.role !== 'Admin' && user.email?.toLowerCase().trim() !== ADMIN_EMAIL) {
     return <Navigate to="/dashboard" replace />;
   }
 

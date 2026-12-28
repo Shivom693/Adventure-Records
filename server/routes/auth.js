@@ -137,6 +137,11 @@ export const authenticateToken = async (req, res, next) => {
     if (!user) {
       return res.status(404).json({ message: 'User not found.' });
     }
+    const tokenVersion = typeof decoded.sv === 'number' ? decoded.sv : 0;
+    const currentVersion = typeof user.sessionVersion === 'number' ? user.sessionVersion : 0;
+    if (tokenVersion < currentVersion) {
+      return res.status(401).json({ message: 'Session has been signed out. Please log in again.' });
+    }
     req.user = user;
     next();
   } catch (error) {
@@ -306,7 +311,7 @@ router.post('/login', async (req, res) => {
 
     // Generate JWT
     const token = jwt.sign(
-      { id: user._id || user.id, email: user.email, role: user.role }, 
+      { id: user._id || user.id, email: user.email, role: user.role, sv: user.sessionVersion || 0 }, 
       getJwtSecret(), 
       { expiresIn: '12h' }
     );
@@ -393,7 +398,7 @@ router.post('/admin-login', async (req, res) => {
 
     // Generate JWT
     const token = jwt.sign(
-      { id: user._id || user.id, email: user.email, role: user.role },
+      { id: user._id || user.id, email: user.email, role: user.role, sv: user.sessionVersion || 0 },
       getJwtSecret(),
       { expiresIn: '8h' }
     );
@@ -489,7 +494,7 @@ router.post('/firebase-sync', async (req, res) => {
     }
 
     const token = jwt.sign(
-      { id: user._id || user.id, email: user.email, role: resolvedRole }, 
+      { id: user._id || user.id, email: user.email, role: resolvedRole, sv: user.sessionVersion || 0 }, 
       getJwtSecret(), 
       { expiresIn: '12h' }
     );
@@ -660,6 +665,79 @@ router.post('/reset-password', async (req, res) => {
   }
 });
 
+// 10b. VERIFY CURRENT SESSION ROUTE (Used to validate backend Admin JWT sessions)
+router.get('/me', authenticateToken, async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
+  const userResponse = { ...req.user };
+  delete userResponse.password;
+  delete userResponse.otpCode;
+  delete userResponse.resetOtpCode;
+  delete userResponse.resetOtpExpires;
+  res.status(200).json({ user: userResponse });
+});
+
+// 10c. EXPLICIT LOGOUT ROUTE (Clears cookies, increments sessionVersion, revokes Firebase refresh tokens)
+router.post('/logout', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
+
+  // Clear any possible session/auth cookies with matching path/flags
+  const cookieNames = ['session', 'token', 'auth_token'];
+  const clearCookies = cookieNames.flatMap((name) => [
+    `${name}=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax`,
+    `${name}=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=None; Secure`,
+  ]);
+  res.setHeader('Set-Cookie', clearCookies);
+
+  const authHeader = req.headers['authorization'];
+  const bearerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  let revokedUid = null;
+
+  if (bearerToken) {
+    // 1. Try revoking backend JWT session via sessionVersion increment
+    try {
+      const decoded = jwt.verify(bearerToken, getJwtSecret());
+      const userId = decoded?.id || decoded?._id;
+      if (userId) {
+        const user = await db.users.findById(userId);
+        if (user) {
+          await db.users.findByIdAndUpdate(userId, {
+            sessionVersion: (user.sessionVersion || 0) + 1
+          });
+          if (user.firebaseUid) revokedUid = user.firebaseUid;
+        }
+      }
+    } catch {
+      // Token may be a Firebase ID token or already expired — try Firebase check next
+    }
+
+    // 2. Try verifying as Firebase ID token and revoking refresh tokens via Firebase Admin (if initialized)
+    if (!revokedUid) {
+      try {
+        const decodedFb = await verifyFirebaseIdToken(bearerToken);
+        revokedUid = decodedFb?.uid || decodedFb?.sub || null;
+      } catch {
+        // Ignore invalid/expired token during logout
+      }
+    }
+  }
+
+  if (revokedUid) {
+    try {
+      const { getApps } = await import('firebase-admin/app');
+      if (getApps().length > 0) {
+        const { getAuth } = await import('firebase-admin/auth');
+        await getAuth().revokeRefreshTokens(revokedUid);
+      }
+    } catch (err) {
+      console.warn('[Logout] Firebase refresh token revoke skipped:', err?.message || err);
+    }
+  }
+
+  return res.status(200).json({ success: true, message: 'Logged out successfully.' });
+});
+
 // 11. ACTIVE SESSIONS MONITORING ROUTE
 router.get('/sessions', authenticateToken, async (req, res) => {
   try {
@@ -676,7 +754,10 @@ router.post('/revoke-sessions', authenticateToken, async (req, res) => {
   try {
     const user = await db.users.findById(req.user._id || req.user.id);
     const recentSession = (user.loginHistory || []).slice(0, 1);
-    await db.users.findByIdAndUpdate(user._id || user.id, { loginHistory: recentSession });
+    await db.users.findByIdAndUpdate(user._id || user.id, {
+      loginHistory: recentSession,
+      sessionVersion: (user.sessionVersion || 0) + 1
+    });
     res.status(200).json({ message: 'All other active session tokens revoked successfully.', sessions: recentSession });
   } catch (error) {
     res.status(500).json({ message: 'Error revoking sessions.' });

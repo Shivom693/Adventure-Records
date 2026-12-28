@@ -10,6 +10,7 @@ import {
 import { auth, db } from '../firebase';
 import { doc, updateDoc } from 'firebase/firestore';
 import { API_URL, ADMIN_EMAIL } from '../config';
+import { useAuth } from '../context/AuthContext';
 import { 
   fetchAllReleasesAdmin, fetchAllTicketsAdmin, fetchAllPaymentsAdmin,
   updateReleaseStatusAdmin, verifyPaymentAdmin, retryTicketEmailAdmin,
@@ -18,6 +19,7 @@ import {
 
 const AdminPanel = () => {
   const navigate = useNavigate();
+  const { user: authContextUser, isAuthenticated } = useAuth();
   const [currentUser, setCurrentUser] = useState(null);
   const [releases, setReleases] = useState([]);
   const [tickets, setTickets] = useState([]);
@@ -32,6 +34,17 @@ const AdminPanel = () => {
   const [reviewAction, setReviewAction] = useState('');
   const [reviewReason, setReviewReason] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
+
+  useEffect(() => {
+    const clearAdminState = () => {
+      setCurrentUser(null);
+      setReleases([]);
+      setTickets([]);
+      setPayments([]);
+    };
+    window.addEventListener('app-logout', clearAdminState);
+    return () => window.removeEventListener('app-logout', clearAdminState);
+  }, []);
 
   // Payment Verification Action Modal
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -120,29 +133,25 @@ const AdminPanel = () => {
 
   const loadAdminData = async () => {
     try {
-      const storedUserStr = localStorage.getItem('user');
-      const token = localStorage.getItem('token');
-      const tokenSource = localStorage.getItem('tokenSource');
       const authUser = auth?.currentUser;
+      const parsedUser = authContextUser || (
+        authUser
+          ? {
+              uid: authUser.uid,
+              email: authUser.email,
+              artistName: authUser.displayName || 'Owner Console',
+              role: authUser.email?.toLowerCase().trim() === ADMIN_EMAIL ? 'Admin' : 'Artist'
+            }
+          : null
+      );
 
-      const hasBackendSession = Boolean(storedUserStr && token && tokenSource === 'backend' && !token.startsWith('token_'));
-
-      if (!authUser && !hasBackendSession) {
-        navigate('/admin-login');
+      if (!isAuthenticated || !parsedUser) {
+        setCurrentUser(null);
+        setReleases([]);
+        setTickets([]);
+        setPayments([]);
+        navigate('/admin-login', { replace: true });
         return;
-      }
-
-      let parsedUser = null;
-      if (hasBackendSession) {
-        try { parsedUser = JSON.parse(storedUserStr); } catch { parsedUser = null; }
-      }
-      if (!parsedUser && authUser) {
-        parsedUser = {
-          uid: authUser.uid,
-          email: authUser.email,
-          artistName: authUser.displayName || 'Owner Console',
-          role: authUser.email?.toLowerCase().trim() === ADMIN_EMAIL ? 'Admin' : 'Artist'
-        };
       }
 
       setCurrentUser(parsedUser);

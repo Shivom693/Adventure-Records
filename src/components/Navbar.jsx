@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { ShieldAlert, LayoutDashboard, LogOut, X, Menu } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ShieldAlert, LayoutDashboard, LogOut, X, Menu, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import BrandLogo from './BrandLogo';
 import ThemeToggle from './ThemeToggle';
@@ -17,8 +17,7 @@ const navLinks = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user, logoutUser, loggingOut, logoutError } = useAuth();
   const location = useLocation();
 
   /* ── Scroll-shrink detection ── */
@@ -40,8 +39,9 @@ const Navbar = () => {
   }, [isOpen]);
 
   const handleLogout = async () => {
-    await logout();
-    navigate('/');
+    if (loggingOut) return;
+    setIsOpen(false);
+    await logoutUser({ redirectTo: '/login' });
   };
 
   const isActive = (path) => {
@@ -153,12 +153,14 @@ const Navbar = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleLogout}
-                  className="editorial-icon-btn hover:border-red-500/40 hover:text-red-600"
-                  title="Log out"
-                  aria-label="Log out"
+                  disabled={loggingOut}
+                  className="editorial-icon-btn hover:border-red-500/40 hover:text-red-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                  title={loggingOut ? 'Logging out...' : 'Log out'}
+                  aria-label={loggingOut ? 'Logging out' : 'Log out'}
                 >
-                  <LogOut className="w-4 h-4" />
+                  {loggingOut ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogOut className="w-4 h-4" />}
                 </button>
               </div>
             ) : (
@@ -202,6 +204,15 @@ const Navbar = () => {
           </div>
         </div>
       </motion.nav>
+
+      {logoutError && (
+        <div
+          role="alert"
+          className="fixed top-[72px] right-4 z-[9998] px-4 py-2.5 border border-red-500/40 bg-white dark:bg-[#141414] text-red-600 dark:text-red-400 text-xs font-semibold"
+        >
+          {logoutError}
+        </div>
+      )}
 
       {/* ── Mobile Drawer Portal ── */}
       <AnimatePresence>
@@ -313,11 +324,13 @@ const Navbar = () => {
                     </div>
 
                     <button
-                      onClick={() => { setIsOpen(false); handleLogout(); }}
-                      className="btn-secondary w-full !border-red-500/40 !text-red-600 text-sm"
+                      type="button"
+                      disabled={loggingOut}
+                      onClick={handleLogout}
+                      className="btn-secondary w-full !border-red-500/40 !text-red-600 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      <LogOut className="w-4 h-4" />
-                      Log out
+                      {loggingOut ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogOut className="w-4 h-4" />}
+                      {loggingOut ? 'Logging out...' : 'Log out'}
                     </button>
                   </>
                 ) : (

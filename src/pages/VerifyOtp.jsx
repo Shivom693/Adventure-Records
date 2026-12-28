@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { CheckCircle2, RefreshCw, AlertCircle, Mail } from 'lucide-react';
 import { verifyOtpCode, resendOtpCode, maskEmail } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 import SeoHead from '../components/SeoHead';
 
 const VerifyOtp = () => {
@@ -18,6 +19,7 @@ const VerifyOtp = () => {
 
   const inputRefs = useRef([]);
   const navigate = useNavigate();
+  const { logoutUser, loggingOut } = useAuth();
 
   // Load session email and demo OTP
   useEffect(() => {
@@ -188,13 +190,10 @@ const VerifyOtp = () => {
     }
   };
 
-  // Change Account (Clear pending session and restart)
-  const handleChangeAccount = () => {
-    sessionStorage.removeItem('pending_otp_session');
-    localStorage.removeItem('user');
-    localStorage.removeItem('token');
-    window.dispatchEvent(new Event('auth-change'));
-    navigate('/login');
+  // Change Account (use central logout so Firebase + backend + storage are all cleared)
+  const handleChangeAccount = async () => {
+    if (loggingOut) return;
+    await logoutUser({ redirectTo: '/login' });
   };
 
   return (
@@ -312,10 +311,11 @@ const VerifyOtp = () => {
               <div>
                 <button
                   type="button"
+                  disabled={loggingOut}
                   onClick={handleChangeAccount}
-                  className="text-zinc-500 hover:text-black dark:hover:text-zinc-300 transition-colors text-[11px]"
+                  className="text-zinc-500 hover:text-black dark:hover:text-zinc-300 transition-colors text-[11px] disabled:opacity-50"
                 >
-                  Change account / Log out
+                  {loggingOut ? 'Logging out...' : 'Change account / Log out'}
                 </button>
               </div>
             </div>

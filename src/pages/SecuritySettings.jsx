@@ -4,7 +4,7 @@ import {
   ShieldCheck, Key, LogOut, Trash2, CheckCircle2, AlertCircle, Lock, 
   Smartphone, Monitor, RefreshCw, XCircle, ShieldAlert, Cpu, Eye, EyeOff
 } from 'lucide-react';
-import { updatePassword, signOut } from 'firebase/auth';
+import { updatePassword } from 'firebase/auth';
 import { auth, isConfigured } from '../firebase';
 import { CONTACT_EMAIL } from '../config';
 import { 
@@ -169,11 +169,11 @@ const SecuritySettings = () => {
     setLoadingSessions(false);
   };
 
-  const { logout } = useAuth();
+  const { logoutUser, loggingOut, logoutError } = useAuth();
 
   const handleLogout = async () => {
-    await logout();
-    navigate('/');
+    if (loggingOut) return;
+    await logoutUser({ redirectTo: '/login' });
   };
 
   const handleDeleteAccountSubmit = async (e) => {
@@ -502,10 +502,12 @@ const SecuritySettings = () => {
 
           <div className="flex flex-wrap gap-4 pt-2">
             <button
+              type="button"
               onClick={handleLogout}
-              className="btn-secondary text-xs cursor-pointer"
+              disabled={loggingOut}
+              className="btn-secondary text-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <LogOut className="w-4 h-4" /> Sign Out of All Devices
+              <LogOut className="w-4 h-4" /> {loggingOut ? 'Logging out...' : 'Sign Out of All Devices'}
             </button>
 
             <button
@@ -515,6 +517,11 @@ const SecuritySettings = () => {
               <Trash2 className="w-4 h-4" /> Request Data Erasure & Account Deletion
             </button>
           </div>
+          {logoutError && (
+            <p role="alert" className="text-xs font-semibold text-red-600 dark:text-red-400">
+              {logoutError}
+            </p>
+          )}
         </div>
 
 

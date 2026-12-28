@@ -236,7 +236,13 @@ app.use('/uploads', (_req, res, next) => {
   etag: true
 }));
 
-// API Routes
+// API Routes (private API responses must never be cached by browsers/proxies)
+app.use('/api', (_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  next();
+});
 app.use('/api/auth', authRoutes);
 app.use('/api', musicRoutes);
 app.use('/api/analytics', analyticsRoutes);

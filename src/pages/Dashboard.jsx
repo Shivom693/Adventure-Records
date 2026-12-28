@@ -57,17 +57,27 @@ const Dashboard = () => {
 
   const navigate = useNavigate();
 
+  useEffect(() => {
+    const clearDashboard = () => {
+      setUser(null);
+      setReleases([]);
+      setPayouts([]);
+      setTickets([]);
+      setRoyalties({ totalEarnings: 0, totalStreams: 0, items: [] });
+    };
+    window.addEventListener('app-logout', clearDashboard);
+    return () => window.removeEventListener('app-logout', clearDashboard);
+  }, []);
+
   const loadDashboardData = async () => {
     try {
-      let currentUser = contextUser;
-      if (!currentUser) {
-        const storedUserStr = localStorage.getItem('user');
-        if (storedUserStr) {
-          try { currentUser = JSON.parse(storedUserStr); } catch (e) {}
-        }
-      }
+      const currentUser = contextUser;
 
       if (!currentUser) {
+        setUser(null);
+        setReleases([]);
+        setPayouts([]);
+        setTickets([]);
         setLoading(false);
         return;
       }

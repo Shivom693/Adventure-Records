@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, Mail, Lock, AlertCircle, RefreshCw, Key, Eye, EyeOff, CheckCircle2, Wifi } from 'lucide-react';
 import { API_URL } from '../config';
+import { useAuth } from '../context/AuthContext';
 import SeoHead from '../components/SeoHead';
 
 // Fetch with a custom timeout (ms)
@@ -24,6 +25,7 @@ const AdminLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   const navigate = useNavigate();
+  const { user, isAuthenticated, authLoading } = useAuth();
 
   // Generate a random 6 character text Captcha code
   const generateCaptcha = () => {
@@ -37,16 +39,13 @@ const AdminLogin = () => {
 
   useEffect(() => {
     generateCaptcha();
-    const storedUserStr = localStorage.getItem('user');
-    if (storedUserStr) {
-      try {
-        const u = JSON.parse(storedUserStr);
-        if (u.role === 'Admin') {
-          navigate('/admin');
-        }
-      } catch (e) {}
+  }, []);
+
+  useEffect(() => {
+    if (!authLoading && isAuthenticated && user?.role === 'Admin') {
+      navigate('/admin', { replace: true });
     }
-  }, [navigate]);
+  }, [authLoading, isAuthenticated, user, navigate]);
 
   // Admin Login — connects directly to Vercel backend
   const handleAdminCredentialsSubmit = async (e) => {
@@ -113,11 +112,12 @@ const AdminLogin = () => {
 
       localStorage.setItem('token', data.token);
       localStorage.setItem('tokenSource', 'backend');
+      localStorage.setItem('authMode', 'backend');
       localStorage.setItem('user', JSON.stringify(userResponse));
       window.dispatchEvent(new Event('auth-change'));
 
       setSuccess('Access granted. Opening admin panel...');
-      setTimeout(() => navigate('/admin'), 800);
+      setTimeout(() => navigate('/admin', { replace: true }), 400);
 
     } catch (err) {
       if (err.name === 'AbortError') {

@@ -50,13 +50,15 @@ const Login = () => {
         const response = await fetch(`${backendUrl}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
           body: JSON.stringify({ email: cleanEmail, password })
         });
-        if (response.ok) {
+        if (response.ok && localStorage.getItem('user')) {
           const data = await response.json();
           if (data.token) {
             localStorage.setItem('token', data.token);
             localStorage.setItem('tokenSource', 'backend');
+            localStorage.setItem('authMode', 'firebase');
           }
         }
       } catch (backendErr) {
@@ -64,9 +66,9 @@ const Login = () => {
       }
 
       if (profile?.role === 'Admin') {
-        navigate('/admin');
+        navigate('/admin', { replace: true });
       } else {
-        navigate('/dashboard');
+        navigate('/dashboard', { replace: true });
       }
     } catch (err) {
       setError(mapFirebaseAuthError(err));
@@ -84,9 +86,9 @@ const Login = () => {
       const profile = await loginWithGoogle();
 
       if (profile?.role === 'Admin') {
-        navigate('/admin');
+        navigate('/admin', { replace: true });
       } else {
-        navigate('/dashboard');
+        navigate('/dashboard', { replace: true });
       }
     } catch (err) {
       setError(mapFirebaseAuthError(err));

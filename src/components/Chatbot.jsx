@@ -104,6 +104,18 @@ const Chatbot = () => {
     setInput('');
   };
 
+  // Clear conversation history immediately when user logs out
+  useEffect(() => {
+    const onAppLogout = () => {
+      setMessages([createWelcomeMessage()]);
+      setLastPrompt('');
+      setInput('');
+      setIsOpen(false);
+    };
+    window.addEventListener('app-logout', onAppLogout);
+    return () => window.removeEventListener('app-logout', onAppLogout);
+  }, []);
+
   const handleSendMessage = async (textToSend) => {
     const rawText = typeof textToSend === 'string' ? textToSend : input;
     const trimmedText = rawText.trim();
