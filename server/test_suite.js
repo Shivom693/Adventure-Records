@@ -524,15 +524,30 @@ async function runTests() {
     const createdAttacker = await db.users.findOne({ email: attackerEmail });
     assert(createdAttacker && createdAttacker.role === 'Artist', 'Signup ignores role="Admin" and assigns "Artist"');
 
-    // 4. Legacy /api/chatbot/query route is removed (chatbot now uses Firebase AI Logic)
-    const resChatRemoved = await fetch(`${BASE_URL}/api/chatbot/query`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: 'hello' })
+    // 4. Forged unsigned JWT on /api/chatbot/query must NOT leak victim catalog data
+    const victimUid = 'victim_uid_chat_test';
+    await db.releases.create({
+      title: 'Top Secret Unreleased Track',
+      artistName: 'Victim Artist',
+      userId: victimUid,
+      status: 'Pending'
     });
+    const fakeHeader = Buffer.from(JSON.stringify({ alg: 'none', typ: 'JWT' })).toString('base64url');
+    const fakePayload = Buffer.from(JSON.stringify({ uid: victimUid, email: 'victim@example.com' })).toString('base64url');
+    const forgedJwt = `${fakeHeader}.${fakePayload}.forgedsig`;
+    const resChatSpoof = await fetch(`${BASE_URL}/api/chatbot/query`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${forgedJwt}`
+      },
+      body: JSON.stringify({ message: 'check my release status' })
+    });
+    const chatData = await resChatSpoof.json();
     assert(
-      resChatRemoved.status === 404,
-      'Legacy /api/chatbot/query endpoint is removed (404 Not Found)'
+      [200, 429, 502, 503].includes(resChatSpoof.status) &&
+        !(chatData.reply || chatData.message || '').includes('Top Secret Unreleased Track'),
+      'Chatbot ignores forged/unsigned JWT and never leaks another user release catalog'
     );
 
     // 5. Password-protected user cannot delete account without supplying password

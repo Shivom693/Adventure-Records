@@ -138,68 +138,32 @@ const Chatbot = () => {
 
     const result = await queryAiAssistant({
       message: trimmedText,
-      history: priorHistory,
-      onChunk: (partialText) => {
-        if (!partialText) return;
-        setMessages((prev) => {
-          const last = prev[prev.length - 1];
-          if (last && last.isStreaming) {
-            return [...prev.slice(0, -1), { ...last, text: partialText }];
-          }
-          return [
-            ...prev,
-            {
-              role: 'assistant',
-              text: partialText,
-              isStreaming: true,
-              sources: []
-            }
-          ];
-        });
-      }
+      history: priorHistory
     });
 
     setIsTyping(false);
 
     if (result.success && result.reply) {
-      setMessages((prev) => {
-        const last = prev[prev.length - 1];
-        if (last && last.isStreaming) {
-          return [
-            ...prev.slice(0, -1),
-            {
-              role: 'assistant',
-              text: result.reply,
-              sources: result.sources || []
-            }
-          ];
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: result.reply,
+          sources: result.sources || []
         }
-        return [
-          ...prev,
-          {
-            role: 'assistant',
-            text: result.reply,
-            sources: result.sources || []
-          }
-        ];
-      });
+      ]);
     } else {
       const errorMsg = result.message || CHATBOT_STRINGS.GENERIC_ERROR;
-      setMessages((prev) => {
-        const base = prev.length > 0 && prev[prev.length - 1].isStreaming
-          ? prev.slice(0, -1)
-          : prev;
-        return [
-          ...base,
-          {
-            role: 'assistant',
-            text: errorMsg,
-            isError: true,
-            showContactLink: result.showContactLink !== false,
-            canRetry: result.canRetry !== false
-          }
-        ];
-      });
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: errorMsg,
+          isError: true,
+          showContactLink: result.showContactLink !== false,
+          canRetry: result.canRetry !== false
+        }
+      ]);
     }
   };
 

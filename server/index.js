@@ -7,6 +7,7 @@ import { connectDB, getWritableDir } from './db/dbFallback.js';
 import authRoutes, { authenticateToken } from './routes/auth.js';
 import musicRoutes from './routes/music.js';
 import analyticsRoutes from './routes/analytics.js';
+import chatbotRoutes from './routes/chatbot.js';
 import ticketRoutes from './routes/tickets.js';
 import paymentRoutes from './routes/payments.js';
 import razorpayRoutes from './routes/razorpay.js';
@@ -245,6 +246,7 @@ app.use('/api', (_req, res, next) => {
 app.use('/api/auth', authRoutes);
 app.use('/api', musicRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/tickets', ticketRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/razorpay', razorpayRoutes);
@@ -538,6 +540,17 @@ app.get('/api/health', (req, res) => {
     version: '1.0.0',
     concurrencyCapacity: 'high-scale'
   });
+});
+
+// Clean JSON error handler for CORS rejections (instead of HTML stack trace)
+app.use((err, _req, res, next) => {
+  if (err && err.message === 'Not allowed by CORS') {
+    return res.status(403).json({
+      error: 'CORS_FORBIDDEN',
+      message: 'Origin not allowed.'
+    });
+  }
+  return next(err);
 });
 
 // Connect Database & Start Server with High-Scale Socket Settings
