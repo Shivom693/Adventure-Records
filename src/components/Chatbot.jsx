@@ -86,14 +86,17 @@ const Chatbot = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  // Lock body scroll on mobile when full-screen chat is open
+  // Lock body scroll on mobile when full-screen chat is open (updates on viewport resize too)
   useEffect(() => {
-    if (!isOpen) return;
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
-    if (!isMobile) return;
+    if (!isOpen || typeof window === 'undefined') return;
     const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const syncOverflow = () => {
+      document.body.style.overflow = window.innerWidth < 640 ? 'hidden' : prevOverflow;
+    };
+    syncOverflow();
+    window.addEventListener('resize', syncOverflow);
     return () => {
+      window.removeEventListener('resize', syncOverflow);
       document.body.style.overflow = prevOverflow;
     };
   }, [isOpen]);

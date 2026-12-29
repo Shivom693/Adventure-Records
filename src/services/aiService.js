@@ -332,11 +332,9 @@ export const queryAiAssistant = async ({ message, history, onChunk }) => {
     const safeMessage = err?.message ? String(err.message).slice(0, 300) : 'Unknown error';
 
     // Log status code & error message only — never log API keys, tokens, or full user prompts
-    console.error('[Chatbot] Firebase AI Logic error:', {
-      code,
-      status,
-      message: safeMessage
-    });
+    console.error(
+      `[Chatbot] Firebase AI Logic error: code=${code} status=${status ?? 'none'} message=${safeMessage}`
+    );
 
     if (isRateLimitOrQuotaError(err)) {
       return {
