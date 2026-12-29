@@ -24,7 +24,7 @@ export const CHATBOT_STRINGS = {
   OFFLINE_PLACEHOLDER: 'Offline mode active',
   OFFLINE_BANNER: 'Offline mode: No internet connection.',
   TYPING: 'Typing...',
-  PRIVACY_WARNING: 'Do not share passwords, OTPs or card numbers here.',
+  PRIVACY_WARNING: 'Do not share passwords, OTPs or card numbers. Chats may be processed by Google.',
   SOURCES_LABEL: 'Sources',
 
   // Welcome message & 3 suggested starter prompts
@@ -37,12 +37,12 @@ export const CHATBOT_STRINGS = {
 
   // Error & limit messages
   GENERIC_ERROR: 'Sorry, I could not answer right now. Please try again in a moment or write to us on the Contact page.',
-  RATE_LIMIT_ERROR: 'You are sending messages too quickly. Please wait a moment.',
-  DAILY_LIMIT_ERROR: "Today's chat limit is over. Please try again tomorrow or write to us on the Contact page.",
+  RATE_LIMIT_ERROR: 'Chat is busy right now. Please try again in a few minutes or write to us on the Contact page.',
+  SOFT_LIMIT_ERROR: 'Chat is busy right now. Please try again in a few minutes or write to us on the Contact page.',
+  SAFETY_REFUSAL: 'I cannot answer that request. Please ask something else.',
   OFFLINE_ERROR: 'No internet connection. Please check your network and try again.',
   INVALID_INPUT_ERROR: 'Please enter a message.',
   MESSAGE_TOO_LONG_ERROR: (max) => `Message is too long. Please keep it under ${max} characters.`,
-  BAD_REQUEST_ERROR: 'Could not process that message. Please rephrase and try again.',
 
   // Action labels
   CONTACT_LINK_TEXT: 'Contact page',

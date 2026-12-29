@@ -50,7 +50,9 @@ if (isConfigured) {
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-    // Initialize Firebase App Check only when a public reCAPTCHA site key is configured
+    // Initialize Firebase App Check when a public reCAPTCHA site key is configured.
+    // For local development ONLY, set VITE_APP_CHECK_DEBUG_TOKEN=true in an untracked
+    // .env.local file (NEVER commit debug tokens or .env.local to Git).
     const siteKey = (import.meta.env.VITE_RECAPTCHA_SITE_KEY || '').trim();
     const hasValidSiteKey =
       Boolean(siteKey) &&
@@ -73,6 +75,8 @@ if (isConfigured) {
         provider,
         isTokenAutoRefreshEnabled: true
       });
+    } else if (typeof window !== 'undefined' && import.meta.env.DEV) {
+      console.warn('Firebase App Check site key (VITE_RECAPTCHA_SITE_KEY) is not set.');
     }
   } catch (error) {
     console.error('Firebase client initialization failed:', error);
@@ -94,5 +98,5 @@ export async function getAppCheckToken() {
   }
 }
 
-export { auth, googleProvider, db, storage, appCheck, isConfigured };
+export { app, auth, googleProvider, db, storage, appCheck, isConfigured };
 export default auth;

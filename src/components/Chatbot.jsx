@@ -135,32 +135,68 @@ const Chatbot = () => {
 
     const result = await queryAiAssistant({
       message: trimmedText,
-      history: priorHistory
+      history: priorHistory,
+      onChunk: (partialText) => {
+        if (!partialText) return;
+        setMessages((prev) => {
+          const last = prev[prev.length - 1];
+          if (last && last.isStreaming) {
+            return [...prev.slice(0, -1), { ...last, text: partialText }];
+          }
+          return [
+            ...prev,
+            {
+              role: 'assistant',
+              text: partialText,
+              isStreaming: true,
+              sources: []
+            }
+          ];
+        });
+      }
     });
 
     setIsTyping(false);
 
     if (result.success && result.reply) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: 'assistant',
-          text: result.reply,
-          sources: result.sources || []
+      setMessages((prev) => {
+        const last = prev[prev.length - 1];
+        if (last && last.isStreaming) {
+          return [
+            ...prev.slice(0, -1),
+            {
+              role: 'assistant',
+              text: result.reply,
+              sources: result.sources || []
+            }
+          ];
         }
-      ]);
+        return [
+          ...prev,
+          {
+            role: 'assistant',
+            text: result.reply,
+            sources: result.sources || []
+          }
+        ];
+      });
     } else {
       const errorMsg = result.message || CHATBOT_STRINGS.GENERIC_ERROR;
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: 'assistant',
-          text: errorMsg,
-          isError: true,
-          showContactLink: result.showContactLink !== false,
-          canRetry: result.canRetry !== false
-        }
-      ]);
+      setMessages((prev) => {
+        const base = prev.length > 0 && prev[prev.length - 1].isStreaming
+          ? prev.slice(0, -1)
+          : prev;
+        return [
+          ...base,
+          {
+            role: 'assistant',
+            text: errorMsg,
+            isError: true,
+            showContactLink: result.showContactLink !== false,
+            canRetry: result.canRetry !== false
+          }
+        ];
+      });
     }
   };
 
@@ -331,8 +367,8 @@ const Chatbot = () => {
               </div>
             ))}
 
-            {/* Typing Indicator */}
-            {isTyping && (
+            {/* Typing Indicator (hidden once streamed text starts arriving) */}
+            {isTyping && !messages[messages.length - 1]?.isStreaming && (
               <div className="flex gap-2.5 max-w-[85%]" role="status" aria-live="polite">
                 <div
                   className="w-7 h-7 rounded-none shrink-0 bg-zinc-200 text-[#0a0a0a] dark:bg-zinc-800 dark:text-white border border-black/20 dark:border-white/20 flex items-center justify-center"

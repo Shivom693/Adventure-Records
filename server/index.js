@@ -7,7 +7,6 @@ import { connectDB, getWritableDir } from './db/dbFallback.js';
 import authRoutes, { authenticateToken } from './routes/auth.js';
 import musicRoutes from './routes/music.js';
 import analyticsRoutes from './routes/analytics.js';
-import chatbotRoutes from './routes/chatbot.js';
 import ticketRoutes from './routes/tickets.js';
 import paymentRoutes from './routes/payments.js';
 import razorpayRoutes from './routes/razorpay.js';
@@ -246,7 +245,6 @@ app.use('/api', (_req, res, next) => {
 app.use('/api/auth', authRoutes);
 app.use('/api', musicRoutes);
 app.use('/api/analytics', analyticsRoutes);
-app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/tickets', ticketRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/razorpay', razorpayRoutes);

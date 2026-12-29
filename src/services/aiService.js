@@ -1,10 +1,22 @@
-import { API_URL } from '../config';
-import { auth, getAppCheckToken } from '../firebase';
-import { AI_CONFIG, CHATBOT_STRINGS } from '../config/aiConfig';
+import {
+  getAI,
+  GoogleAIBackend,
+  getGenerativeModel,
+  HarmCategory,
+  HarmBlockThreshold,
+  ThinkingLevel
+} from 'firebase/ai';
+import { app, isConfigured } from '../firebase';
+import {
+  AI_CONFIG,
+  CHAT_MODEL,
+  CHATBOT_STRINGS,
+  CHATBOT_SYSTEM_PROMPT
+} from '../config/aiConfig';
 
 /**
  * Dev-only debug flag enabled strictly via URL query `?chatdebug=1`.
- * Off by default in production. Never logs API keys or auth tokens.
+ * Off by default in production. Never logs API keys, tokens, or full user prompts.
  */
 function isChatDebugEnabled() {
   if (typeof window === 'undefined') return false;
@@ -15,11 +27,169 @@ function isChatDebugEnabled() {
   }
 }
 
+// Client-side soft rate limit storage (UX ONLY — NOT real security protection).
+// Anyone can bypass browser storage; actual enforcement comes from Firebase App Check
+// (limited-use tokens), Firebase AI Logic per-user rate limit in Google Cloud Console,
+// and Gemini API quota.
+const SOFT_LIMIT_STORAGE_KEY = 'ar_chatbot_soft_limit_ts';
+let memoryTimestamps = [];
+
+function readSoftLimitTimestamps() {
+  const now = Date.now();
+  const windowMs = AI_CONFIG.SOFT_RATE_LIMIT_WINDOW_MS;
+
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const raw = window.localStorage.getItem(SOFT_LIMIT_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        return parsed.filter((ts) => typeof ts === 'number' && now - ts < windowMs);
+      }
+    }
+  } catch {
+    // Storage unavailable (private mode, etc.) — fall back to in-memory list
+  }
+
+  memoryTimestamps = memoryTimestamps.filter((ts) => now - ts < windowMs);
+  return [...memoryTimestamps];
+}
+
+function writeSoftLimitTimestamps(timestamps) {
+  memoryTimestamps = timestamps;
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.setItem(SOFT_LIMIT_STORAGE_KEY, JSON.stringify(timestamps));
+    }
+  } catch {
+    // Ignore storage quota/access errors
+  }
+}
+
+function checkAndRecordSoftLimit() {
+  const valid = readSoftLimitTimestamps();
+  if (valid.length >= AI_CONFIG.SOFT_RATE_LIMIT_MAX) {
+    return false;
+  }
+  valid.push(Date.now());
+  writeSoftLimitTimestamps(valid);
+  return true;
+}
+
+const SAFETY_SETTINGS = [
+  {
+    category: HarmCategory.HARM_CATEGORY_HARASSMENT,
+    threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE
+  },
+  {
+    category: HarmCategory.HARM_CATEGORY_HATE_SPEECH,
+    threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE
+  },
+  {
+    category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
+    threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE
+  },
+  {
+    category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
+    threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE
+  }
+];
+
+let cachedModel = null;
+
+function getChatModel() {
+  if (cachedModel) return cachedModel;
+  if (!isConfigured || !app) {
+    throw new Error('Firebase app is not configured.');
+  }
+
+  // Always enable replay protection via limited-use App Check tokens
+  const ai = getAI(app, {
+    backend: new GoogleAIBackend(),
+    useLimitedUseAppCheckTokens: true
+  });
+
+  cachedModel = getGenerativeModel(ai, {
+    model: CHAT_MODEL,
+    systemInstruction: CHATBOT_SYSTEM_PROMPT,
+    generationConfig: {
+      maxOutputTokens: AI_CONFIG.MAX_OUTPUT_TOKENS,
+      temperature: AI_CONFIG.TEMPERATURE,
+      thinkingConfig: {
+        thinkingLevel: ThinkingLevel.MINIMAL
+      }
+    },
+    safetySettings: SAFETY_SETTINGS
+  });
+
+  return cachedModel;
+}
+
 /**
- * Queries the secure backend Gemini chatbot endpoint.
- * Never masks errors with fake hardcoded replies.
+ * Formats conversation history for Firebase AI Logic (`user` / `model` roles).
+ * Gemini requires history to begin with a `user` turn and never duplicate the active prompt.
  */
-export const queryAiAssistant = async ({ message, history }) => {
+function buildGeminiHistory(history, currentMessage) {
+  const sanitized = Array.isArray(history)
+    ? history
+        .filter((m) => m && !m.isError && !m.isWelcome && typeof m.text === 'string' && m.text.trim())
+        .map((m) => ({
+          role: m.role === 'assistant' || m.role === 'model' ? 'model' : 'user',
+          text: m.text.trim().slice(0, AI_CONFIG.MAX_MESSAGE_LENGTH * 2)
+        }))
+    : [];
+
+  if (
+    sanitized.length > 0 &&
+    sanitized[sanitized.length - 1].role === 'user' &&
+    sanitized[sanitized.length - 1].text === currentMessage
+  ) {
+    sanitized.pop();
+  }
+
+  const trimmed = sanitized.slice(-AI_CONFIG.MAX_HISTORY_MESSAGES);
+  while (trimmed.length > 0 && trimmed[0].role === 'model') {
+    trimmed.shift();
+  }
+
+  return trimmed.map((m) => ({
+    role: m.role,
+    parts: [{ text: m.text }]
+  }));
+}
+
+function isRateLimitOrQuotaError(err) {
+  const status = err?.customErrorData?.status ?? err?.status;
+  const code = String(err?.code || '').toLowerCase();
+  const message = String(err?.message || '').toLowerCase();
+  return (
+    status === 429 ||
+    code.includes('429') ||
+    code.includes('resource-exhausted') ||
+    code.includes('quota') ||
+    message.includes('429') ||
+    message.includes('resource_exhausted') ||
+    message.includes('quota') ||
+    message.includes('rate limit') ||
+    message.includes('too many requests')
+  );
+}
+
+function isSafetyBlockReason(reason) {
+  return (
+    reason === 'SAFETY' ||
+    reason === 'BLOCKLIST' ||
+    reason === 'PROHIBITED_CONTENT' ||
+    reason === 'IMAGE_SAFETY' ||
+    reason === 'SPII'
+  );
+}
+
+/**
+ * Sends a chat message directly to Gemini via Firebase AI Logic (Gemini Developer API).
+ * Supports real streaming via optional `onChunk(partialText)` callback.
+ * Never exposes API keys, App Check tokens, or raw technical errors to the user.
+ */
+export const queryAiAssistant = async ({ message, history, onChunk }) => {
   const debug = isChatDebugEnabled();
   const startedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
 
@@ -54,72 +224,71 @@ export const queryAiAssistant = async ({ message, history }) => {
     };
   }
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), AI_CONFIG.REQUEST_TIMEOUT_MS);
-  const endpoint = `${API_URL}/api/chatbot/query`;
+  // Client-side soft rate limit (UX only — not real security)
+  if (!checkAndRecordSoftLimit()) {
+    return {
+      success: false,
+      errorType: 'RATE_LIMIT',
+      message: CHATBOT_STRINGS.SOFT_LIMIT_ERROR,
+      showContactLink: true,
+      canRetry: false
+    };
+  }
+
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  let timeoutId = null;
+  let timedOut = false;
 
   try {
-    const headers = { 'Content-Type': 'application/json' };
-    let hasAuth = false;
-    let hasAppCheck = false;
-
-    if (auth?.currentUser) {
-      try {
-        const idToken = await auth.currentUser.getIdToken(false);
-        if (idToken) {
-          headers['Authorization'] = `Bearer ${idToken}`;
-          hasAuth = true;
-        }
-      } catch (authErr) {
-        if (debug) console.log('[ChatDebug] Auth token skipped:', authErr.message);
-      }
-    }
-
-    const appCheckToken = await getAppCheckToken();
-    if (appCheckToken) {
-      headers['X-Firebase-AppCheck'] = appCheckToken;
-      hasAppCheck = true;
-    }
-
-    // Send only the last N non-error, non-welcome turns (excluding current user message)
-    const sanitizedHistory = Array.isArray(history)
-      ? history
-          .filter((m) => m && !m.isError && !m.isWelcome && m.text)
-          .slice(-AI_CONFIG.MAX_HISTORY_MESSAGES)
-          .map((m) => ({
-            role: m.role === 'assistant' ? 'assistant' : 'user',
-            content: String(m.text)
-          }))
-      : [];
+    const model = getChatModel();
+    const geminiHistory = buildGeminiHistory(history, trimmed);
+    const chat = model.startChat({ history: geminiHistory });
 
     if (debug) {
       console.log('[ChatDebug] Request', {
-        endpoint,
+        backend: AI_CONFIG.BACKEND,
+        model: CHAT_MODEL,
         messageLength: trimmed.length,
-        historyCount: sanitizedHistory.length,
-        hasAuth,
-        hasAppCheck
+        historyCount: geminiHistory.length
       });
     }
 
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers,
-      signal: controller.signal,
-      body: JSON.stringify({
-        message: trimmed,
-        history: sanitizedHistory
-      })
+    const timeoutPromise = new Promise((_, reject) => {
+      timeoutId = setTimeout(() => {
+        timedOut = true;
+        if (controller) controller.abort();
+        reject(new Error('AI request timed out'));
+      }, AI_CONFIG.REQUEST_TIMEOUT_MS);
     });
 
-    clearTimeout(timeoutId);
+    const runStream = async () => {
+      const streamResult = await chat.sendMessageStream(trimmed, {
+        timeout: AI_CONFIG.REQUEST_TIMEOUT_MS,
+        ...(controller ? { signal: controller.signal } : {})
+      });
 
-    let data = null;
-    try {
-      data = await response.json();
-    } catch {
-      data = null;
-    }
+      let accumulated = '';
+      for await (const chunk of streamResult.stream) {
+        if (timedOut) break;
+        const piece = typeof chunk.text === 'function' ? chunk.text() : '';
+        if (piece) {
+          accumulated += piece;
+          if (typeof onChunk === 'function') {
+            onChunk(accumulated);
+          }
+        }
+      }
+
+      const finalResponse = await streamResult.response;
+      if (!accumulated.trim() && finalResponse && typeof finalResponse.text === 'function') {
+        accumulated = finalResponse.text() || '';
+      }
+
+      return { accumulated: accumulated.trim(), finalResponse };
+    };
+
+    const { accumulated, finalResponse } = await Promise.race([runStream(), timeoutPromise]);
+    clearTimeout(timeoutId);
 
     const latencyMs = Math.round(
       (typeof performance !== 'undefined' ? performance.now() : Date.now()) - startedAt
@@ -127,61 +296,61 @@ export const queryAiAssistant = async ({ message, history }) => {
 
     if (debug) {
       console.log('[ChatDebug] Response', {
-        status: response.status,
+        model: CHAT_MODEL,
         latencyMs,
-        errorCode: data?.error || null,
-        hasReply: Boolean(data?.reply),
-        sourcesCount: Array.isArray(data?.sources) ? data.sources.length : 0
+        hasReply: Boolean(accumulated),
+        finishReason: finalResponse?.candidates?.[0]?.finishReason || null
       });
     }
 
-    if (response.ok && data?.reply) {
-      return {
-        success: true,
-        reply: data.reply,
-        sources: Array.isArray(data.sources) ? data.sources : []
-      };
+    if (!accumulated) {
+      const blockReason =
+        finalResponse?.candidates?.[0]?.finishReason ||
+        finalResponse?.promptFeedback?.blockReason;
+
+      if (isSafetyBlockReason(blockReason)) {
+        return {
+          success: true,
+          reply: CHATBOT_STRINGS.SAFETY_REFUSAL,
+          sources: []
+        };
+      }
+
+      throw new Error(`Empty response returned (reason: ${blockReason || 'unknown'})`);
     }
 
-    if (response.status === 429) {
-      const isDaily = data?.error === 'GLOBAL_DAILY_LIMIT' || data?.error === 'USER_DAILY_LIMIT';
-      return {
-        success: false,
-        errorType: isDaily ? 'DAILY_LIMIT' : 'RATE_LIMIT',
-        message: data?.message || (isDaily ? CHATBOT_STRINGS.DAILY_LIMIT_ERROR : CHATBOT_STRINGS.RATE_LIMIT_ERROR),
-        showContactLink: isDaily,
-        canRetry: !isDaily
-      };
-    }
-
-    if (response.status === 400) {
-      return {
-        success: false,
-        errorType: 'BAD_REQUEST',
-        message: data?.message || CHATBOT_STRINGS.BAD_REQUEST_ERROR,
-        showContactLink: false,
-        canRetry: true
-      };
-    }
-
-    console.error('[Chatbot] Request error status:', response.status, data?.error || '');
     return {
-      success: false,
-      errorType: 'API_ERROR',
-      message: CHATBOT_STRINGS.GENERIC_ERROR,
-      showContactLink: true,
-      canRetry: true
+      success: true,
+      reply: accumulated,
+      sources: []
     };
   } catch (err) {
-    clearTimeout(timeoutId);
-    const isTimeout = err.name === 'AbortError';
-    if (debug) {
-      console.log('[ChatDebug] Network/Timeout error', { isTimeout, message: err.message });
+    if (timeoutId) clearTimeout(timeoutId);
+
+    const status = err?.customErrorData?.status ?? err?.status ?? null;
+    const code = err?.code || err?.name || 'error';
+    const safeMessage = err?.message ? String(err.message).slice(0, 300) : 'Unknown error';
+
+    // Log status code & error message only — never log API keys, tokens, or full user prompts
+    console.error('[Chatbot] Firebase AI Logic error:', {
+      code,
+      status,
+      message: safeMessage
+    });
+
+    if (isRateLimitOrQuotaError(err)) {
+      return {
+        success: false,
+        errorType: 'RATE_LIMIT',
+        message: CHATBOT_STRINGS.RATE_LIMIT_ERROR,
+        showContactLink: true,
+        canRetry: false
+      };
     }
-    console.error('[Chatbot] Request failed:', isTimeout ? 'Timeout' : err.message);
+
     return {
       success: false,
-      errorType: isTimeout ? 'TIMEOUT' : 'NETWORK_ERROR',
+      errorType: timedOut ? 'TIMEOUT' : 'API_ERROR',
       message: CHATBOT_STRINGS.GENERIC_ERROR,
       showContactLink: true,
       canRetry: true
