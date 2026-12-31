@@ -43,7 +43,7 @@ export function evaluateOfferState(config = DEFAULT_OFFER_CONFIG, nowMs = Date.n
   const enabled = Boolean(config.OFFER_ENABLED);
   const validRange = Number.isFinite(startMs) && Number.isFinite(endMs) && endMs >= startMs;
   const isActive = enabled && validRange && nowMs >= startMs && nowMs <= endMs;
-  const hasEnded = validRange && nowMs > endMs;
+  const hasEnded = Number.isFinite(endMs) && nowMs > endMs;
   const notStarted = enabled && validRange && nowMs < startMs;
 
   return {
