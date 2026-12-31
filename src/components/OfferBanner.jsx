@@ -24,9 +24,8 @@ function writeBannerDismissed() {
 
 /**
  * Full-width inverted monochrome top announcement bar (non-sticky; scrolls with page).
- * Light mode: solid black background with white text.
- * Dark mode: solid white background with black text.
- * Driven strictly by server OFFER config (`offer.isActive`, `offer.endDateLabel`).
+ * Styled via `.offer-announcement-bar` in index.css so Light Mode is strictly black bg / white text
+ * and Dark Mode is strictly white bg / black text.
  */
 const OfferBanner = () => {
   const { offer, openOfferTerms } = useOffer();
@@ -51,7 +50,7 @@ const OfferBanner = () => {
     <div
       role="region"
       aria-label="New Year offer announcement"
-      className="relative z-[60] w-full rounded-none border-b border-black dark:border-white bg-[#0a0a0a] text-white dark:bg-white dark:text-[#0a0a0a]"
+      className="offer-announcement-bar relative z-[60] w-full rounded-none"
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
         <div className="flex-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
@@ -72,7 +71,7 @@ const OfferBanner = () => {
           onClick={handleDismiss}
           aria-label="Dismiss announcement bar"
           title="Dismiss"
-          className="w-7 h-7 rounded-none shrink-0 flex items-center justify-center border border-white/40 dark:border-black/40 text-white dark:text-[#0a0a0a] hover:border-white dark:hover:border-black transition-colors cursor-pointer"
+          className="offer-bar-close w-7 h-7 rounded-none shrink-0 flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-3.5 h-3.5" />
         </button>

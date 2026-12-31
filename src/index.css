@@ -755,6 +755,43 @@ a.editorial-tag:hover {
   color: #ffffff !important;
 }
 
+/* Inverted Top Offer Announcement Bar (immune to legacy .light/.dark utility overrides) */
+.offer-announcement-bar {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid #0a0a0a !important;
+}
+.offer-announcement-bar,
+.offer-announcement-bar * {
+  color: #ffffff !important;
+}
+.offer-announcement-bar .offer-bar-close {
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+}
+.offer-announcement-bar .offer-bar-close:hover {
+  border-color: #ffffff !important;
+}
+
+.dark .offer-announcement-bar {
+  background-color: #ffffff !important;
+  color: #0a0a0a !important;
+  border-bottom: 1px solid #ffffff !important;
+}
+.dark .offer-announcement-bar,
+.dark .offer-announcement-bar * {
+  color: #0a0a0a !important;
+}
+.dark .offer-announcement-bar .offer-bar-close {
+  border: 1px solid rgba(0, 0, 0, 0.4) !important;
+  color: #0a0a0a !important;
+  background-color: transparent !important;
+}
+.dark .offer-announcement-bar .offer-bar-close:hover {
+  border-color: #0a0a0a !important;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    LIGHT MODE SPECIFIC VISIBILITY OVERRIDES
    ═══════════════════════════════════════════════════════════════ */
