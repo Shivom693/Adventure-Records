@@ -66,8 +66,16 @@ const UploadRelease = () => {
     offerUserStatus.authenticated &&
     offerUserStatus.reason === 'ALREADY_USED'
   );
+  const isAccountSuspended = Boolean(
+    errors.fraud || offerUserStatus.reason === 'ACCOUNT_SUSPENDED'
+  );
   const isOfferEnded = Boolean(offer?.hasEnded);
-  const isUnlockedForSubmission = paymentVerified || isFreeOfferEligible;
+  const isUnlockedForSubmission = !isAccountSuspended && (paymentVerified || isFreeOfferEligible);
+
+  const openPaymentModal = () => {
+    if (isAccountSuspended) return;
+    setIsPaymentModalOpen(true);
+  };
 
   // Real-time live synchronization with Firebase payments (onSnapshot & auto-check)
   useEffect(() => {
@@ -140,8 +148,12 @@ const UploadRelease = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (isAccountSuspended) {
+      return;
+    }
+
     if (!isUnlockedForSubmission) {
-      setIsPaymentModalOpen(true);
+      openPaymentModal();
       return;
     }
 
@@ -377,15 +389,41 @@ const UploadRelease = () => {
           </p>
         </div>
 
+        {/* Account Suspended / Fraud Alert Banner (shown first, blocks payment modal & uploads) */}
+        {isAccountSuspended && (
+          <div
+            role="alert"
+            className="p-6 rounded-none border border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300"
+          >
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 font-bold text-sm text-[#0a0a0a] dark:text-white">
+                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" />
+                  <span>Account suspended</span>
+                </div>
+                <p className="text-xs text-red-700 dark:text-red-300">
+                  {errors.fraud || 'Account suspended. Flagged for fraudulent payment activity. Payments and release uploads are disabled.'}
+                </p>
+              </div>
+              <Link
+                to="/contact"
+                className="btn-secondary text-xs uppercase tracking-wider shrink-0"
+              >
+                Contact support
+              </Link>
+            </div>
+          </div>
+        )}
+
         {/* Loading offer eligibility state (prevents flashing red payment lock) */}
-        {!paymentVerified && loadingOffer && (
+        {!isAccountSuspended && !paymentVerified && loadingOffer && (
           <div className="p-4 rounded-none border border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#141414] text-xs text-zinc-600 dark:text-zinc-400">
             Checking New Year offer eligibility...
           </div>
         )}
 
         {/* Free New Year Offer Banner (Eligible Verified Account) */}
-        {!paymentVerified && !loadingOffer && isFreeOfferEligible && (
+        {!isAccountSuspended && !paymentVerified && !loadingOffer && isFreeOfferEligible && (
           <div className="p-6 rounded-none border border-black/25 dark:border-white/25 bg-zinc-100 dark:bg-[#141414] text-[#0a0a0a] dark:text-white">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
@@ -412,7 +450,7 @@ const UploadRelease = () => {
         )}
 
         {/* Payment Locked / Email Verify Banner (Not yet paid & not eligible for free claim) */}
-        {!isUnlockedForSubmission && !loadingOffer && (
+        {!isAccountSuspended && !isUnlockedForSubmission && !loadingOffer && (
           <div className={`p-6 rounded-none border transition-all ${
             isFreeOfferNeedsEmailVerify
               ? 'bg-zinc-100 dark:bg-[#141414] border-black/30 dark:border-white/30 text-[#0a0a0a] dark:text-white'
@@ -467,7 +505,7 @@ const UploadRelease = () => {
                 )}
                 <button
                   type="button"
-                  onClick={() => setIsPaymentModalOpen(true)}
+                  onClick={openPaymentModal}
                   className={`${isFreeOfferNeedsEmailVerify ? 'btn-secondary' : 'btn-primary'} text-xs uppercase tracking-wider cursor-pointer`}
                 >
                   <span>Pay ₹{currentPrice}</span>
@@ -478,7 +516,7 @@ const UploadRelease = () => {
         )}
 
         {/* 3. Payment Verified Banner (Approved by Admin) */}
-        {paymentVerified && (
+        {!isAccountSuspended && paymentVerified && (
           <div className="p-4 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <div>
@@ -703,15 +741,26 @@ const UploadRelease = () => {
                 {!isUnlockedForSubmission ? (
                   <button
                     type="button"
-                    onClick={() => setIsPaymentModalOpen(true)}
-                    className="w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
+                    disabled={isAccountSuspended}
+                    onClick={openPaymentModal}
+                    className={`w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 transition-colors ${
+                      isAccountSuspended ? 'cursor-not-allowed opacity-75' : 'cursor-pointer hover:bg-red-500/10'
+                    }`}
                   >
                     <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
                     <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">
-                      {isFreeOfferNeedsEmailVerify ? 'Verify email for free upload' : `Pay ₹${currentPrice} to enable upload`}
+                      {isAccountSuspended
+                        ? 'Account suspended'
+                        : isFreeOfferNeedsEmailVerify
+                          ? 'Verify email for free upload'
+                          : `Pay ₹${currentPrice} to enable upload`}
                     </span>
                     <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">
-                      {isFreeOfferNeedsEmailVerify ? 'Email verification required for New Year offer' : 'Payment verification required'}
+                      {isAccountSuspended
+                        ? 'Release uploads are disabled for this account'
+                        : isFreeOfferNeedsEmailVerify
+                          ? 'Email verification required for New Year offer'
+                          : 'Payment verification required'}
                     </span>
                   </button>
                 ) : (
@@ -773,15 +822,26 @@ const UploadRelease = () => {
                 {!isUnlockedForSubmission ? (
                   <button
                     type="button"
-                    onClick={() => setIsPaymentModalOpen(true)}
-                    className="w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
+                    disabled={isAccountSuspended}
+                    onClick={openPaymentModal}
+                    className={`w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 transition-colors ${
+                      isAccountSuspended ? 'cursor-not-allowed opacity-75' : 'cursor-pointer hover:bg-red-500/10'
+                    }`}
                   >
                     <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
                     <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">
-                      {isFreeOfferNeedsEmailVerify ? 'Verify email for free upload' : `Pay ₹${currentPrice} to enable upload`}
+                      {isAccountSuspended
+                        ? 'Account suspended'
+                        : isFreeOfferNeedsEmailVerify
+                          ? 'Verify email for free upload'
+                          : `Pay ₹${currentPrice} to enable upload`}
                     </span>
                     <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">
-                      {isFreeOfferNeedsEmailVerify ? 'Email verification required for New Year offer' : 'Payment verification required'}
+                      {isAccountSuspended
+                        ? 'Release uploads are disabled for this account'
+                        : isFreeOfferNeedsEmailVerify
+                          ? 'Email verification required for New Year offer'
+                          : 'Payment verification required'}
                     </span>
                   </button>
                 ) : (
@@ -848,12 +908,16 @@ const UploadRelease = () => {
             <div className="flex justify-end pt-4">
               <button
                 type="submit"
-                disabled={uploading}
-                className="btn-primary text-sm disabled:opacity-50"
+                disabled={uploading || isAccountSuspended}
+                className="btn-primary text-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {uploading ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" /> Uploading...
+                  </>
+                ) : isAccountSuspended ? (
+                  <>
+                    <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400" /> Account suspended
                   </>
                 ) : !isUnlockedForSubmission ? (
                   <>
@@ -874,7 +938,7 @@ const UploadRelease = () => {
 
       {/* Razorpay Payment Modal */}
       <UpiPaymentModal
-        isOpen={isPaymentModalOpen}
+        isOpen={isPaymentModalOpen && !isAccountSuspended}
         onClose={() => setIsPaymentModalOpen(false)}
         paymentType="release"
         targetId={createdReleaseId || 'pending_rel'}
