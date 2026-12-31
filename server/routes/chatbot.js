@@ -139,9 +139,9 @@ function sanitizeErrorMessage(msg, apiKey) {
   return clean.slice(0, 300);
 }
 
-function isSafetyOrBlockedError(status, payload) {
-  const errCode = String(payload?.error?.status || payload?.error?.code || '').toUpperCase();
-  const msg = String(payload?.error?.message || '').toLowerCase();
+function isSafetyOrBlockedError(status, errObj) {
+  const errCode = String(errObj?.status || errObj?.code || '').toUpperCase();
+  const msg = String(errObj?.message || '').toLowerCase();
   return (
     status === 400 &&
     (errCode.includes('SAFETY') || msg.includes('safety') || msg.includes('blocked') || msg.includes('prohibited'))
@@ -294,8 +294,9 @@ router.post('/query', async (req, res) => {
     }
 
     if (!response.ok) {
-      const apiErrStatus = data?.error?.status || null;
-      const apiErrMsg = sanitizeErrorMessage(data?.error?.message || `HTTP ${response.status}`, apiKey);
+      const errObj = Array.isArray(data) ? data[0]?.error : data?.error;
+      const apiErrStatus = errObj?.status || null;
+      const apiErrMsg = sanitizeErrorMessage(errObj?.message || `HTTP ${response.status}`, apiKey);
 
       // Log status/code/redacted message only — never log API key, headers, or user prompts
       console.error(
@@ -310,7 +311,7 @@ router.post('/query', async (req, res) => {
         });
       }
 
-      if (isSafetyOrBlockedError(response.status, data)) {
+      if (isSafetyOrBlockedError(response.status, errObj)) {
         return res.status(200).json({
           reply: CHATBOT_CONFIG.SAFETY_REFUSAL_MESSAGE,
           sources: []
