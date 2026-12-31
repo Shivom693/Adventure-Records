@@ -56,6 +56,9 @@ const IsrcGuide = lazy(() => import('./pages/IsrcGuide'));
 const UpcGuide = lazy(() => import('./pages/UpcGuide'));
 const CopyrightGuide = lazy(() => import('./pages/CopyrightGuide'));
 
+// Deferred client-only offer modal (excluded from LCP & initial bundle)
+const NewYearOfferModal = lazy(() => import('./components/NewYearOfferModal'));
+
 // High Performance Lightweight Fallback Loader
 const PageLoader = () => (
   <div className="pt-32 flex flex-col items-center justify-center min-h-[400px] text-zinc-900 dark:text-zinc-100 font-outfit">
@@ -254,6 +257,11 @@ function App() {
 
         {/* Global Offer Terms Modal */}
         <OfferTermsModal />
+
+        {/* Deferred First-Visit New Year Offer Modal (client-side only, never prerendered) */}
+        <Suspense fallback={null}>
+          <NewYearOfferModal />
+        </Suspense>
 
       </div>
     </Router>

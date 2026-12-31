@@ -6,6 +6,8 @@ import {
 import InteractiveVinyl from '../components/vinyl/InteractiveVinyl';
 import SeoHead from '../components/SeoHead';
 import PricingCardsGrid from '../components/PricingCardsGrid';
+import { useOffer } from '../context/OfferContext';
+import { useAuth } from '../context/AuthContext';
 import shivomImg from '../assets/shivom-tripathi.jpg';
 import misfitImg from '../assets/misfit-arya.jpg';
 
@@ -106,6 +108,8 @@ const faqs = [
 
 const Home = () => {
   const [openFaq, setOpenFaq] = useState(null);
+  const { offer, openOfferTerms } = useOffer();
+  const { user } = useAuth();
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -147,6 +151,34 @@ const Home = () => {
             <p className="text-zinc-600 dark:text-zinc-300 text-base sm:text-xl max-w-xl leading-relaxed font-normal">
               Your music on Spotify, Apple Music, YouTube Music, and 150+ stores. Pay once per release.
             </p>
+
+            {/* Server-driven New Year Offer Hero Block (auto-hides after OFFER_END or OFFER_ENABLED=false) */}
+            {offer?.isActive && (
+              <div className="max-w-xl rounded-none border border-black dark:border-white bg-white dark:bg-[#0d0d0d] p-5 sm:p-6 space-y-3">
+                <p className="editorial-eyebrow">NEW YEAR OFFER</p>
+                <p className="font-heading font-black text-2xl sm:text-3xl tracking-tight text-[#0a0a0a] dark:text-white leading-tight">
+                  Your first release is free.
+                </p>
+                <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                  Valid until {offer.endDateLabel || '7 January 2027'}. One free release per account.
+                </p>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <Link
+                    to={user ? '/upload' : '/signup'}
+                    className="btn-primary text-xs sm:text-sm"
+                  >
+                    Release for free
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={openOfferTerms}
+                    className="text-xs sm:text-sm font-semibold underline underline-offset-4 text-[#0a0a0a] dark:text-white hover:opacity-75 transition-opacity cursor-pointer"
+                  >
+                    Offer terms
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
               <Link
