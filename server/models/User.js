@@ -15,6 +15,8 @@ const userSchema = new mongoose.Schema({
   legalName: { type: String, default: '' },
   idFilePath: { type: String, default: '' },
   isActive: { type: Boolean, default: false },
+  offerClaims: { type: mongoose.Schema.Types.Mixed, default: {} },
+  freeReleaseClaimedAt: { type: String, default: null },
   otpCode: { type: String, default: null },
   twoFactorEnabled: { type: Boolean, default: false },
   loginHistory: [

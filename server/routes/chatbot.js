@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { db } from '../db/dbFallback.js';
 import { getJwtSecret, verifyFirebaseIdToken } from './auth.js';
 import { CHATBOT_CONFIG, buildSystemPrompt, getThinkingLevel } from '../config/chatbotConfig.js';
+import { getEffectiveOfferConfig, buildOfferChatbotFact } from '../config/offerConfig.js';
 import { checkAndConsumeChatbotLimit } from '../services/rateLimitStore.js';
 
 const router = express.Router();
@@ -264,9 +265,12 @@ router.post('/query', async (req, res) => {
   const timeoutId = setTimeout(() => controller.abort(), CHATBOT_CONFIG.REQUEST_TIMEOUT_MS);
 
   try {
+    const offerConfig = await getEffectiveOfferConfig();
+    const offerFact = buildOfferChatbotFact(offerConfig);
+
     const payload = {
       model,
-      system_instruction: buildSystemPrompt({ userContext }),
+      system_instruction: buildSystemPrompt({ userContext, offerFact }),
       generation_config: {
         max_output_tokens: CHATBOT_CONFIG.MAX_OUTPUT_TOKENS,
         thinking_level: getThinkingLevel(model)

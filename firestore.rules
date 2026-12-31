@@ -26,6 +26,12 @@ service cloud.firestore {
       return request.auth.token.email != null && request.auth.token.email == 'tripathihariom573@gmail.com';
     }
 
+    // Public read-only offer/site config (writable strictly by Admin / server Admin SDK)
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // User Profiles
     match /users/{userId} {
       allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
@@ -37,13 +43,17 @@ service cloud.firestore {
           (!('walletBalance' in request.resource.data) || request.resource.data.walletBalance == 0) &&
           (!('balance' in request.resource.data) || request.resource.data.balance == 0) &&
           (!('totalRoyalties' in request.resource.data) || request.resource.data.totalRoyalties == 0) &&
-          (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == false)
+          (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == false) &&
+          !('offerClaims' in request.resource.data) &&
+          !('freeReleasesUsed' in request.resource.data) &&
+          !('freeReleaseClaimedAt' in request.resource.data)
         )
       );
       allow update: if isAuthenticated() && (
         isAdmin() || 
         (isOwner(userId) && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
-          'role', 'verificationStatus', 'walletBalance', 'balance', 'totalRoyalties', 'payouts', 'isAdmin'
+          'role', 'verificationStatus', 'walletBalance', 'balance', 'totalRoyalties', 'payouts', 'isAdmin',
+          'offerClaims', 'freeReleasesUsed', 'freeReleaseClaimedAt'
         ]))
       );
       allow delete: if isAdmin();
@@ -59,7 +69,10 @@ service cloud.firestore {
           request.resource.data.status in ['submitted', 'draft', 'pending'] && (
             isVipFreeAccount() || (
               request.resource.data.uploadUnlocked == false &&
-              request.resource.data.paymentStatus in ['pending_verification', 'pending']
+              request.resource.data.paymentStatus in ['pending_verification', 'pending'] &&
+              !('offer' in request.resource.data) &&
+              !('pricePaid' in request.resource.data) &&
+              !('offerClaimedAt' in request.resource.data)
             )
           )
         )
@@ -71,7 +84,8 @@ service cloud.firestore {
           !isFraudFlagged() &&
           request.resource.data.userId == resource.data.userId &&
           !request.resource.data.diff(resource.data).affectedKeys().hasAny([
-            'status', 'rejectionReason', 'changesRequired', 'paymentStatus', 'uploadUnlocked', 'userEmail'
+            'status', 'rejectionReason', 'changesRequired', 'paymentStatus', 'uploadUnlocked', 'userEmail',
+            'offer', 'pricePaid', 'offerClaimedAt'
           ])
         )
       );

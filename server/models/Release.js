@@ -21,6 +21,11 @@ const releaseSchema = new mongoose.Schema({
   audioDriveLink: { type: String },
   googleDriveLink: { type: String },
   status: { type: String, enum: ['Pending', 'Processing', 'Distributed', 'approved', 'rejected', 'changes_required', 'submitted'], default: 'Pending' },
+  paymentStatus: { type: String, default: 'pending_verification' },
+  uploadUnlocked: { type: Boolean, default: false },
+  pricePaid: { type: Number, default: null },
+  offer: { type: String, default: null },
+  offerClaimedAt: { type: String, default: null },
   userId: { type: String, required: true },
   tracks: [trackSchema]
 }, { timestamps: true });

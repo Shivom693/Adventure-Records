@@ -9,6 +9,7 @@ import musicRoutes from './routes/music.js';
 import analyticsRoutes from './routes/analytics.js';
 import chatbotRoutes from './routes/chatbot.js';
 import ticketRoutes from './routes/tickets.js';
+import offerRoutes from './routes/offers.js';
 import paymentRoutes from './routes/payments.js';
 import razorpayRoutes from './routes/razorpay.js';
 import {
@@ -248,6 +249,7 @@ app.use('/api', musicRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/tickets', ticketRoutes);
+app.use('/api/offers', offerRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/razorpay', razorpayRoutes);
 app.use('/api', razorpayRoutes);

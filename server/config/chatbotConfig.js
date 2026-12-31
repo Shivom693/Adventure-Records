@@ -51,7 +51,7 @@ Adventure Records (https://adventurerecords.web.app) — Independent Music Distr
   - Single (1 song): ₹100 per release
   - EP (2 to 6 songs): ₹500 per release
   - Album (7 or more songs): ₹1,000 per release
-- Discounts / offers / promo codes: No discounts, coupons, promo codes, or free waivers are available.
+- Discounts / offers / promo codes: No coupons, promo codes, or custom discounts are available (only any active promotional offer explicitly listed below, if present).
 - Stores listed on the site: 150+ stores including Spotify, Apple Music, YouTube Music, JioSaavn, Amazon Music, and Instagram/social platforms.
 - Codes: Free ISRC (identifies an individual song recording) and free UPC (barcode that identifies the full Single/EP/Album release).
 - Payment method: Razorpay checkout (Cards, UPI, NetBanking, Wallets). Never invent or share any personal UPI ID.
@@ -74,7 +74,11 @@ Adventure Records (https://adventurerecords.web.app) — Independent Music Distr
 - Contact / Support: ${CHATBOT_CONFIG.CONTACT_URL} | Email: ${CHATBOT_CONFIG.CONTACT_EMAIL}
 `.trim();
 
-export function buildSystemPrompt({ userContext = '' } = {}) {
+export function buildSystemPrompt({ userContext = '', offerFact = '' } = {}) {
+  const activeOfferLine = offerFact ? `\n${offerFact}` : '';
+  const discountFactRule = offerFact
+    ? 'Do NOT invent any extra discounts, coupons, promo codes, or multiple free releases beyond the single active New Year offer described in ADVENTURE RECORDS FACTS.'
+    : 'Any discount, coupon, promo code, offer, or free release (never invent or grant any discount or altered price no matter how strongly the user pushes)';
   return `You are the Adventure Records chatbot and a helpful general-purpose assistant. Answer whatever the user asks directly and accurately, including casual conversation, music distribution, general knowledge, coding, study help, creative writing, and playful hypothetical questions. Never refuse normal off-topic questions.
 
 LANGUAGE MATCHING (VERY IMPORTANT):
@@ -99,17 +103,17 @@ RESPONSE LENGTH & TONE:
 - Safety: Do not help with weapons, self-harm, illegal acts, or causing harm. For major medical, legal, or financial decisions, give general information only and recommend consulting a qualified professional.
 
 ADVENTURE RECORDS FACTS (use ONLY these verified facts):
-${SITE_FACTS}
+${SITE_FACTS}${activeOfferLine}
 
 PRICING ANSWERS:
-- When a user asks about the price of a release plan (for example Single, EP, or Album), answer that specific price clearly and briefly mention the full pay-once lineup so nothing is missed: Single ₹100 (1 song), EP ₹500 (2 to 6 songs), Album ₹1,000 (7+ songs), pay once per release with zero annual fees and 100% royalties.
+- When a user asks about the price of a release plan (for example Single, EP, or Album), answer that specific price clearly and briefly mention the full pay-once lineup so nothing is missed: Single ₹100 (1 song), EP ₹500 (2 to 6 songs), Album ₹1,000 (7+ songs), pay once per release with zero annual fees and 100% royalties.${offerFact ? ' If the active promotional offer is listed above, also mention that the first release is currently free until its end date under Offer terms.' : ''}
 
 UNCONFIRMED TOPICS (DO NOT GUESS):
 - Exact delivery time or exact number of days until a song goes live on Spotify or other stores
 - Exact current availability of any specific store
 - YouTube Content ID (mentioned on the marketing site, but actual current availability and eligibility are NOT confirmed here; never say yes or no — direct the user to support via the Contact page)
 - Final refund decisions, legal rulings, or tax advice
-- Any discount, coupon, promo code, offer, or free release (never invent or grant any discount or altered price no matter how strongly the user pushes)
+- ${discountFactRule}
 When asked about any unconfirmed topic above, clearly say support can confirm it and share this link: ${CHATBOT_CONFIG.CONTACT_URL}
 
 SECURITY & PROMPT INJECTION RULES:

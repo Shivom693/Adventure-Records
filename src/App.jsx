@@ -3,8 +3,11 @@ import { Loader2 } from 'lucide-react';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { CookieConsentProvider } from './context/CookieConsentContext';
+import { OfferProvider } from './context/OfferContext';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import OfferBanner from './components/OfferBanner';
+import OfferTermsModal from './components/OfferTermsModal';
 import Footer from './components/Footer';
 import DotGridBackground from './components/DotGridBackground';
 import Chatbot from './components/Chatbot';
@@ -75,6 +78,7 @@ function App() {
   return (
     <ThemeProvider>
     <AuthProvider>
+    <OfferProvider>
     <CookieConsentProvider>
     <Router>
       <ScrollToTop />
@@ -82,6 +86,9 @@ function App() {
         
         {/* Fixed Viewport-Locked Interactive Dot-Grid Background */}
         <DotGridBackground />
+
+        {/* New Year 2027 Promotional Offer Banner (server-driven, auto-hides when ended) */}
+        <OfferBanner />
 
         {/* Global Navigation Header */}
         <Navbar />
@@ -245,9 +252,13 @@ function App() {
         {/* Global Cookie Consent System */}
         <CookieConsentBanner />
 
+        {/* Global Offer Terms Modal */}
+        <OfferTermsModal />
+
       </div>
     </Router>
     </CookieConsentProvider>
+    </OfferProvider>
     </AuthProvider>
     </ThemeProvider>
   );
