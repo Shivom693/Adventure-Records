@@ -19,7 +19,7 @@ service cloud.firestore {
     }
 
     function isFraudFlagged() {
-      return request.auth.token.email != null && request.auth.token.email == 'bhoomiadventure7@gmail.com';
+      return false;
     }
 
     function isVipFreeAccount() {

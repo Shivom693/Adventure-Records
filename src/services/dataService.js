@@ -23,7 +23,7 @@ const withTimeout = (promise, ms = 10000) => {
 // ----------------------------------------------------
 // FRAUD PREVENT & PRODUCT FLAGGING SAFEGUARDS
 // ----------------------------------------------------
-export const FLAGGED_FRAUD_EMAILS = ['bhoomiadventure7@gmail.com'];
+export const FLAGGED_FRAUD_EMAILS = [];
 
 export const isEmailFlaggedFraud = (email) => {
   return FLAGGED_FRAUD_EMAILS.includes((email || '').toLowerCase().trim());

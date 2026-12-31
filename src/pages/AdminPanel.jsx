@@ -14,7 +14,7 @@ import { useAuth } from '../context/AuthContext';
 import { 
   fetchAllReleasesAdmin, fetchAllTicketsAdmin, fetchAllPaymentsAdmin,
   updateReleaseStatusAdmin, verifyPaymentAdmin, retryTicketEmailAdmin,
-  detectFakeUtr
+  detectFakeUtr, isEmailFlaggedFraud
 } from '../services/dataService';
 
 const AdminPanel = () => {
@@ -164,9 +164,9 @@ const AdminPanel = () => {
 
       // 1. Fetch real gateway payments from Firestore & Gateway API
       const allPayments = await fetchAllPaymentsAdmin();
-      // Automatically flag bhoomiadventure7@gmail.com as REJECTED (only sync Firestore if not already updated)
+      // Automatically flag blacklisted emails as REJECTED (only sync Firestore if not already updated)
       for (const pay of allPayments) {
-        if (pay.userEmail && pay.userEmail.toLowerCase().trim() === 'bhoomiadventure7@gmail.com') {
+        if (isEmailFlaggedFraud(pay.userEmail)) {
           const alreadyRejected = pay.status === 'rejected' && pay.rejectedReason;
           pay.status = 'rejected';
           pay.rejectedReason = 'Fake payment detected - account flagged by Owner';
@@ -200,7 +200,7 @@ const AdminPanel = () => {
       // 2. Fetch real releases from Firestore
       const allReleases = await fetchAllReleasesAdmin();
       for (const rel of allReleases) {
-        if (rel.userEmail && rel.userEmail.toLowerCase().trim() === 'bhoomiadventure7@gmail.com') {
+        if (isEmailFlaggedFraud(rel.userEmail)) {
           const alreadyRejected = rel.status === 'rejected' && rel.paymentStatus === 'rejected' && !rel.uploadUnlocked;
           rel.paymentStatus = 'rejected';
           rel.status = 'rejected';
@@ -435,7 +435,7 @@ const AdminPanel = () => {
                               <Clock className="w-3 h-3" strokeWidth={1.75} /> PENDING GATEWAY CONFIRMATION
                             </span>
                           )}
-                          {pay.isFraudFlagged || pay.userEmail === 'bhoomiadventure7@gmail.com' ? (
+                          {pay.isFraudFlagged || isEmailFlaggedFraud(pay.userEmail) ? (
                             <span className="editorial-tag editorial-tag-danger">
                               <AlertCircle className="w-3.5 h-3.5" strokeWidth={1.75} /> FAKE PAYMENT (REJECTED BY OWNER)
                             </span>
@@ -481,7 +481,7 @@ const AdminPanel = () => {
                           </div>
                         </div>
 
-                        {(pay.isFraudFlagged || pay.userEmail === 'bhoomiadventure7@gmail.com') && (
+                        {(pay.isFraudFlagged || isEmailFlaggedFraud(pay.userEmail)) && (
                           <div className="p-2.5 rounded-none bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center gap-2">
                             <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-500 shrink-0" />
                             <span>Fraud Alert: Account flagged for fake payment. Releases rejected and uploads locked.</span>

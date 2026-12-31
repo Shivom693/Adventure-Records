@@ -21,6 +21,7 @@ process.env.PAYMENT_WEBHOOK_SECRET = 'test_webhook_secret_adventure_12345';
 process.env.RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_ci_placeholder';
 process.env.RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'test_razorpay_secret_placeholder';
 process.env.SMTP_DRY_RUN = 'true';
+process.env.FLAGGED_FRAUD_EMAILS = 'fraud-test@example.com';
 
 console.log('🧪 ========================================================');
 console.log('🧪 ADVENTURE RECORDS — AUTOMATED INTEGRATION TEST SUITE');
@@ -573,7 +574,7 @@ async function runTests() {
     const resRzpFraud = await fetch(`${BASE_URL}/api/razorpay/create-order`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ amount: 10000, currency: 'INR', userEmail: 'bhoomiadventure7@gmail.com' })
+      body: JSON.stringify({ amount: 10000, currency: 'INR', userEmail: 'fraud-test@example.com' })
     });
     assert(resRzpFraud.status === 403, 'Razorpay /create-order blocks flagged fraud email with 403 Forbidden');
 

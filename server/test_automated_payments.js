@@ -6,6 +6,7 @@ import path from 'path';
 const ISOLATED_PAY_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'ar-paytest-'));
 process.env.ADVENTURE_DATA_DIR = ISOLATED_PAY_DIR;
 process.env.SMTP_DRY_RUN = 'true';
+process.env.FLAGGED_FRAUD_EMAILS = 'fraud-test@example.com';
 import crypto from 'crypto';
 import express from 'express';
 const { default: paymentRoutes } = await import('./routes/payments.js');
@@ -321,7 +322,7 @@ const runTests = async () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           userId: 'fraud_user',
-          userEmail: 'bhoomiadventure7@gmail.com',
+          userEmail: 'fraud-test@example.com',
           customerName: 'Flagged Account',
           amount: 100
         })

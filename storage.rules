@@ -18,7 +18,7 @@ service firebase.storage {
     }
 
     function isFraudFlagged() {
-      return request.auth.token.email != null && request.auth.token.email == 'bhoomiadventure7@gmail.com';
+      return false;
     }
 
     // User Audio WAV/FLAC Files (max 50 MB per file)

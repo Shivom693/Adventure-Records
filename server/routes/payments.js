@@ -21,8 +21,11 @@ import {
 
 const router = express.Router();
 
-// Blacklist of flagged fraudulent emails
-export const FLAGGED_FRAUD_EMAILS = ['bhoomiadventure7@gmail.com'];
+// Blacklist of flagged fraudulent emails (optional comma-separated env var)
+export const FLAGGED_FRAUD_EMAILS = (process.env.FLAGGED_FRAUD_EMAILS || '')
+  .split(',')
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
 export const isEmailFlaggedFraud = (email) => {
   if (!email || typeof email !== 'string') return false;
   return FLAGGED_FRAUD_EMAILS.includes(email.toLowerCase().trim());
