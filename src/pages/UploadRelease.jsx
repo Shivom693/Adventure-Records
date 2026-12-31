@@ -2,10 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Music, Image, CheckCircle2, AlertCircle, RefreshCw, Lock, Link2, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { auth } from '../firebase';
+import { API_URL } from '../config';
+import { useOffer } from '../context/OfferContext';
 import { createFirestoreRelease, fetchUserPayments, subscribeUserPayments } from '../services/dataService';
 import UpiPaymentModal from '../components/UpiPaymentModal';
 
 const UploadRelease = () => {
+  const { offer, refreshOffer, openOfferTerms } = useOffer();
   const [formData, setFormData] = useState({
     title: '',
     artistName: '',
@@ -42,6 +45,26 @@ const UploadRelease = () => {
   };
 
   const currentPrice = getReleasePrice(formData.releaseType);
+
+  // Server-decided New Year offer eligibility (never trust device clock alone)
+  const offerUserStatus = offer?.userStatus || {};
+  const isFreeOfferEligible = Boolean(
+    offer?.isActive &&
+    offerUserStatus.eligible &&
+    offerUserStatus.remainingFreeReleases > 0
+  );
+  const isFreeOfferNeedsEmailVerify = Boolean(
+    offer?.isActive &&
+    offerUserStatus.authenticated &&
+    offerUserStatus.reason === 'EMAIL_NOT_VERIFIED'
+  );
+  const isFreeOfferAlreadyUsed = Boolean(
+    offer?.isActive &&
+    offerUserStatus.authenticated &&
+    offerUserStatus.reason === 'ALREADY_USED'
+  );
+  const isOfferEnded = Boolean(offer?.hasEnded);
+  const isUnlockedForSubmission = paymentVerified || isFreeOfferEligible;
 
   // Real-time live synchronization with Firebase payments (onSnapshot & auto-check)
   useEffect(() => {
@@ -114,7 +137,7 @@ const UploadRelease = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!paymentVerified) {
+    if (!isUnlockedForSubmission) {
       setIsPaymentModalOpen(true);
       return;
     }
@@ -185,7 +208,61 @@ const UploadRelease = () => {
       setUploadProgress(95);
 
       const primaryArtistName = formData.primaryArtist.trim() || formData.artistName.trim();
+
+      // Path A: Server-enforced Free New Year Offer claim (atomic transaction on server, no Razorpay order)
+      if (!paymentVerified && isFreeOfferEligible) {
+        let bearerToken = '';
+        if (auth?.currentUser) {
+          bearerToken = await auth.currentUser.getIdToken(false).catch(() => '');
+        }
+        if (!bearerToken) {
+          bearerToken = localStorage.getItem('token') || '';
+        }
+
+        const claimRes = await fetch(`${API_URL}/api/offers/claim-free-release`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(bearerToken ? { Authorization: `Bearer ${bearerToken}` } : {})
+          },
+          body: JSON.stringify({
+            releaseTitle: formData.title.trim(),
+            releaseType: formData.releaseType,
+            primaryArtist: primaryArtistName,
+            artistName: primaryArtistName,
+            featuringArtists: formData.featuringArtists.trim(),
+            genre: formData.genre,
+            language: formData.language,
+            releaseDate: formData.releaseDate,
+            explicitContent: formData.explicit,
+            copyrightOwner: formData.cLine.trim() || `${new Date().getFullYear()} ${primaryArtistName}`,
+            pLine: formData.pLine.trim() || `${new Date().getFullYear()} Adventure Records`,
+            cLine: formData.cLine.trim() || `${new Date().getFullYear()} Adventure Records`,
+            upc: formData.upc.trim() || 'Not assigned',
+            isrc: formData.isrc.trim() || 'Not assigned',
+            artworkUrl,
+            artworkDriveLink: artworkUrl,
+            audioUrl,
+            audioDriveLink: audioUrl
+          })
+        });
+
+        const claimData = await claimRes.json().catch(() => ({}));
+        setUploadProgress(100);
+
+        if (!claimRes.ok || !claimData?.success) {
+          // Refresh offer status immediately (handles window ending or tab double-claim)
+          await refreshOffer();
+          throw new Error(claimData?.message || 'Could not claim the free release. Regular pricing may apply.');
+        }
+
+        await refreshOffer();
+        setCreatedReleaseId(claimData.release?.id || tempReleaseId);
+        setSuccess(true);
+        return;
+      }
       
+      // Path B: Existing Paid Razorpay Flow (unchanged)
       const releaseResult = await createFirestoreRelease({
         userId,
         releaseTitle: formData.title.trim(),
@@ -259,8 +336,35 @@ const UploadRelease = () => {
           </p>
         </div>
 
-        {/* Payment Locked Banner (Not yet paid) */}
-        {!paymentVerified && (
+        {/* Free New Year Offer Banner (Eligible Verified Account) */}
+        {!paymentVerified && isFreeOfferEligible && (
+          <div className="p-6 rounded-none border border-black/25 dark:border-white/25 bg-zinc-100 dark:bg-[#141414] text-[#0a0a0a] dark:text-white">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="editorial-tag">Free (New Year offer)</span>
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400">₹0 now · regular price ₹{currentPrice}</span>
+                </div>
+                <p className="text-xs text-zinc-700 dark:text-zinc-300">
+                  Your first release is free until 7 January 2027, 23:59:59 IST. Normal content policy and copyright review still apply.{' '}
+                  <button
+                    type="button"
+                    onClick={openOfferTerms}
+                    className="underline font-semibold text-[#0a0a0a] dark:text-white cursor-pointer"
+                  >
+                    Offer terms
+                  </button>
+                </p>
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-wider shrink-0">
+                Ready to submit
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Payment Locked Banner (Not yet paid & not eligible for free claim) */}
+        {!isUnlockedForSubmission && (
           <div className="p-6 rounded-none border transition-all bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
@@ -269,7 +373,13 @@ const UploadRelease = () => {
                   <span>Uploads locked until ₹{currentPrice} payment completes</span>
                 </div>
                 <p className="text-xs text-zinc-700 dark:text-zinc-300">
-                  Pay <strong className="text-[#0a0a0a] dark:text-white">₹{currentPrice}</strong> for your {formData.releaseType} via Razorpay. Upload fields open right after confirmation.
+                  {isFreeOfferNeedsEmailVerify
+                    ? 'Verify your email address to claim your free New Year release, or pay via Razorpay below.'
+                    : isFreeOfferAlreadyUsed
+                      ? 'Your free release has been used. Pay via Razorpay for this release.'
+                      : isOfferEnded
+                        ? 'The offer has ended. Regular pricing now applies via Razorpay.'
+                        : `Pay ₹${currentPrice} for your ${formData.releaseType} via Razorpay. Upload fields open right after confirmation.`}
                 </p>
               </div>
 
@@ -493,12 +603,12 @@ const UploadRelease = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               
               {/* Audio Drive Link */}
-              <div className={`minimal-card rounded-none p-8 space-y-4 relative ${!paymentVerified ? 'opacity-80' : ''}`}>
+              <div className={`minimal-card rounded-none p-8 space-y-4 relative ${!isUnlockedForSubmission ? 'opacity-80' : ''}`}>
                 <div className="flex justify-between items-center">
                   <h3 className="font-heading font-bold text-base text-[#0a0a0a] dark:text-white flex items-center gap-2">
                     <Music className="w-4 h-4 text-[#0a0a0a] dark:text-white" /> Audio File *
                   </h3>
-                  {!paymentVerified && (
+                  {!isUnlockedForSubmission && (
                     <span className="editorial-tag editorial-tag-danger">
                       <Lock className="w-3 h-3" strokeWidth={1.75} /> Locked
                     </span>
@@ -507,7 +617,7 @@ const UploadRelease = () => {
                 {/* [TODO: verify] Format mismatch: mentions MP3 here vs WAV/FLAC only elsewhere, and accepts Drive URL */}
                 <p className="text-[11px] text-zinc-600 dark:text-zinc-400">Supported formats: WAV, FLAC, MP3 (16-bit / 24-bit 44.1kHz)</p>
 
-                {!paymentVerified ? (
+                {!isUnlockedForSubmission ? (
                   <button
                     type="button"
                     onClick={() => setIsPaymentModalOpen(true)}
@@ -560,12 +670,12 @@ const UploadRelease = () => {
               </div>
 
               {/* Artwork Drive Link */}
-              <div className={`minimal-card rounded-none p-8 space-y-4 relative ${!paymentVerified ? 'opacity-80' : ''}`}>
+              <div className={`minimal-card rounded-none p-8 space-y-4 relative ${!isUnlockedForSubmission ? 'opacity-80' : ''}`}>
                 <div className="flex justify-between items-center">
                   <h3 className="font-heading font-bold text-base text-[#0a0a0a] dark:text-white flex items-center gap-2">
                     <Image className="w-4 h-4 text-[#0a0a0a] dark:text-white" /> Cover Artwork *
                   </h3>
-                  {!paymentVerified && (
+                  {!isUnlockedForSubmission && (
                     <span className="editorial-tag editorial-tag-danger">
                       <Lock className="w-3 h-3" strokeWidth={1.75} /> Locked
                     </span>
@@ -573,7 +683,7 @@ const UploadRelease = () => {
                 </div>
                 <p className="text-[11px] text-zinc-600 dark:text-zinc-400">Recommended: Square 3000 × 3000 px JPG/PNG file</p>
 
-                {!paymentVerified ? (
+                {!isUnlockedForSubmission ? (
                   <button
                     type="button"
                     onClick={() => setIsPaymentModalOpen(true)}
@@ -654,7 +764,7 @@ const UploadRelease = () => {
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" /> Uploading...
                   </>
-                ) : !paymentVerified ? (
+                ) : !isUnlockedForSubmission ? (
                   <>
                     <Lock className="w-4 h-4 text-red-600 dark:text-red-400" /> Pay ₹{currentPrice} &amp; enable upload
                   </>

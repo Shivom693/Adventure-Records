@@ -548,7 +548,7 @@ const AdminPanel = () => {
                             <h4 className="font-heading font-bold text-base text-[#0a0a0a] dark:text-white">{releaseTitle}</h4>
                             <p className="text-zinc-600 dark:text-zinc-400 text-xs">{artistName} • {rel.genre || 'Pop'} • {rel.releaseType || 'Single'}</p>
                             <p className="text-[10px] text-zinc-500 font-mono">
-                              Payment: <span className={rel.paymentStatus === 'paid' ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-amber-700 dark:text-amber-400 font-medium'}>{rel.paymentStatus || 'unpaid'}</span> • UPC: {rel.upc || 'Not assigned'}
+                              Payment: <span className={rel.paymentStatus === 'paid' || rel.paymentStatus === 'free_claimed' ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-amber-700 dark:text-amber-400 font-medium'}>{rel.paymentStatus === 'free_claimed' ? `free (${rel.offer || 'offer'})` : (rel.paymentStatus || 'unpaid')}</span> • UPC: {rel.upc || 'Not assigned'}
                             </p>
                             {rel.userEmail && (
                               <p className="text-[10px] text-zinc-600 dark:text-zinc-400">

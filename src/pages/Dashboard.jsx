@@ -499,11 +499,12 @@ const Dashboard = () => {
                       <span className="text-zinc-500 font-mono">Date: {rel.releaseDate || rel.createdAt?.split('T')[0]}</span>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={`editorial-tag ${
-                          rel.paymentStatus === 'paid' ? 'editorial-tag-success' :
+                          rel.paymentStatus === 'paid' || rel.paymentStatus === 'free_claimed' ? 'editorial-tag-success' :
                           rel.paymentStatus === 'pending_verification' ? 'editorial-tag-warning' :
                           'editorial-tag-danger'
                         }`}>
                           {rel.paymentStatus === 'paid' ? 'Payment Verified' :
+                           rel.paymentStatus === 'free_claimed' ? 'Free (New Year Offer)' :
                            rel.paymentStatus === 'pending_verification' ? 'Payment Pending Verification' :
                            'Payment Locked'}
                         </span>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import PricingCardsGrid from '../components/PricingCardsGrid';
+import { useOffer } from '../context/OfferContext';
 
 const faqs = [
   {
@@ -24,6 +25,8 @@ const faqs = [
 
 const Pricing = () => {
   const [openFaq, setOpenFaq] = useState(null);
+  const { offer, openOfferTerms } = useOffer();
+  const isOfferActive = Boolean(offer?.isActive);
 
   const breadcrumbs = [
     { name: 'Home', url: 'https://adventurerecords.web.app/' },
@@ -80,22 +83,56 @@ const Pricing = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-black/15 dark:bg-white/15 border border-black/15 dark:border-white/15">
             <div className="p-5 bg-white dark:bg-[#141414] space-y-1">
-              <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹100</p>
+              <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white flex items-baseline gap-2">
+                {isOfferActive ? (
+                  <>
+                    <span>Free</span>
+                    <span className="text-base text-zinc-500 line-through">₹100</span>
+                  </>
+                ) : '₹100'}
+              </p>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 font-bold">Single Release</p>
             </div>
             <div className="p-5 bg-zinc-100 dark:bg-[#1c1c1c] space-y-2">
               <span className="editorial-tag">Popular</span>
-              <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹500</p>
+              <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white flex items-baseline gap-2">
+                {isOfferActive ? (
+                  <>
+                    <span>Free</span>
+                    <span className="text-base text-zinc-500 line-through">₹500</span>
+                  </>
+                ) : '₹500'}
+              </p>
               <p className="text-xs text-[#0a0a0a] dark:text-white font-bold">EP Release</p>
             </div>
             <div className="p-5 bg-white dark:bg-[#141414] space-y-1">
-              <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white">₹1,000</p>
+              <p className="font-heading font-black text-3xl text-[#0a0a0a] dark:text-white flex items-baseline gap-2">
+                {isOfferActive ? (
+                  <>
+                    <span>Free</span>
+                    <span className="text-base text-zinc-500 line-through">₹1,000</span>
+                  </>
+                ) : '₹1,000'}
+              </p>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 font-bold">Album Release</p>
             </div>
           </div>
 
           <p className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-            One-time distribution fee per release. Keep 100% of your earnings.
+            {isOfferActive ? (
+              <>
+                Free until 7 Jan 2027 (one release per account). After that, regular pricing applies.{' '}
+                <button
+                  type="button"
+                  onClick={openOfferTerms}
+                  className="underline font-semibold text-[#0a0a0a] dark:text-white cursor-pointer"
+                >
+                  Offer terms
+                </button>
+              </>
+            ) : (
+              'One-time distribution fee per release. Keep 100% of your earnings.'
+            )}
           </p>
         </div>
       </section>
