@@ -2,13 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { Music, Image, CheckCircle2, AlertCircle, RefreshCw, Lock, Link2, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { auth } from '../firebase';
+import { sendEmailVerification } from 'firebase/auth';
 import { API_URL } from '../config';
 import { useOffer } from '../context/OfferContext';
 import { createFirestoreRelease, fetchUserPayments, subscribeUserPayments } from '../services/dataService';
 import UpiPaymentModal from '../components/UpiPaymentModal';
 
 const UploadRelease = () => {
-  const { offer, refreshOffer, openOfferTerms } = useOffer();
+  const { offer, loadingOffer, refreshOffer, openOfferTerms } = useOffer();
+  const [verifyMsg, setVerifyMsg] = useState('');
+  const [sendingVerify, setSendingVerify] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     artistName: '',
@@ -213,7 +216,7 @@ const UploadRelease = () => {
       if (!paymentVerified && isFreeOfferEligible) {
         let bearerToken = '';
         if (auth?.currentUser) {
-          bearerToken = await auth.currentUser.getIdToken(false).catch(() => '');
+          bearerToken = await auth.currentUser.getIdToken(true).catch(() => '');
         }
         if (!bearerToken) {
           bearerToken = localStorage.getItem('token') || '';
@@ -320,6 +323,44 @@ const UploadRelease = () => {
     }
   };
 
+  const handleSendVerificationEmail = async () => {
+    if (!auth?.currentUser) {
+      setVerifyMsg('Please log in again to verify your email.');
+      return;
+    }
+    setSendingVerify(true);
+    setVerifyMsg('');
+    try {
+      await sendEmailVerification(auth.currentUser);
+      setVerifyMsg('Verification email sent. Click the link in your inbox, then press "Refresh status".');
+    } catch (err) {
+      setVerifyMsg(err?.message || 'Could not send verification email right now.');
+    } finally {
+      setSendingVerify(false);
+    }
+  };
+
+  const handleRefreshVerification = async () => {
+    setSendingVerify(true);
+    setVerifyMsg('');
+    try {
+      if (auth?.currentUser) {
+        await auth.currentUser.reload();
+        await auth.currentUser.getIdToken(true);
+      }
+      await refreshOffer();
+      if (auth?.currentUser?.emailVerified) {
+        setVerifyMsg('Email verified. Your free release is ready below.');
+      } else {
+        setVerifyMsg('Email is not verified yet. Please click the link sent to your inbox first.');
+      }
+    } catch (err) {
+      setVerifyMsg(err?.message || 'Could not refresh status.');
+    } finally {
+      setSendingVerify(false);
+    }
+  };
+
   return (
     <div className="relative pt-20 pb-24 min-h-screen bg-transparent text-[#0a0a0a] dark:text-zinc-100 font-outfit">
       
@@ -336,8 +377,15 @@ const UploadRelease = () => {
           </p>
         </div>
 
+        {/* Loading offer eligibility state (prevents flashing red payment lock) */}
+        {!paymentVerified && loadingOffer && (
+          <div className="p-4 rounded-none border border-black/15 dark:border-white/15 bg-zinc-50 dark:bg-[#141414] text-xs text-zinc-600 dark:text-zinc-400">
+            Checking New Year offer eligibility...
+          </div>
+        )}
+
         {/* Free New Year Offer Banner (Eligible Verified Account) */}
-        {!paymentVerified && isFreeOfferEligible && (
+        {!paymentVerified && !loadingOffer && isFreeOfferEligible && (
           <div className="p-6 rounded-none border border-black/25 dark:border-white/25 bg-zinc-100 dark:bg-[#141414] text-[#0a0a0a] dark:text-white">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
@@ -363,33 +411,68 @@ const UploadRelease = () => {
           </div>
         )}
 
-        {/* Payment Locked Banner (Not yet paid & not eligible for free claim) */}
-        {!isUnlockedForSubmission && (
-          <div className="p-6 rounded-none border transition-all bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300">
+        {/* Payment Locked / Email Verify Banner (Not yet paid & not eligible for free claim) */}
+        {!isUnlockedForSubmission && !loadingOffer && (
+          <div className={`p-6 rounded-none border transition-all ${
+            isFreeOfferNeedsEmailVerify
+              ? 'bg-zinc-100 dark:bg-[#141414] border-black/30 dark:border-white/30 text-[#0a0a0a] dark:text-white'
+              : 'bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300'
+          }`}>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-center gap-2 font-bold text-sm text-[#0a0a0a] dark:text-white">
-                  <Lock className="w-5 h-5 text-red-600 dark:text-red-400" />
-                  <span>Uploads locked until ₹{currentPrice} payment completes</span>
+                  <Lock className={`w-5 h-5 ${isFreeOfferNeedsEmailVerify ? 'text-[#0a0a0a] dark:text-white' : 'text-red-600 dark:text-red-400'}`} />
+                  <span>
+                    {isFreeOfferNeedsEmailVerify
+                      ? 'Verify your email to unlock your free New Year release'
+                      : `Uploads locked until ₹${currentPrice} payment completes`}
+                  </span>
                 </div>
                 <p className="text-xs text-zinc-700 dark:text-zinc-300">
                   {isFreeOfferNeedsEmailVerify
-                    ? 'Verify your email address to claim your free New Year release, or pay via Razorpay below.'
+                    ? 'The New Year offer is active (free until 7 January 2027, 23:59:59 IST). Verify your email address to claim your free release, or pay via Razorpay.'
                     : isFreeOfferAlreadyUsed
                       ? 'Your free release has been used. Pay via Razorpay for this release.'
                       : isOfferEnded
                         ? 'The offer has ended. Regular pricing now applies via Razorpay.'
                         : `Pay ₹${currentPrice} for your ${formData.releaseType} via Razorpay. Upload fields open right after confirmation.`}
                 </p>
+                {verifyMsg && (
+                  <p className="text-xs font-medium text-[#0a0a0a] dark:text-white pt-1">
+                    {verifyMsg}
+                  </p>
+                )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => setIsPaymentModalOpen(true)}
-                className="btn-primary text-xs uppercase tracking-wider shrink-0 cursor-pointer"
-              >
-                <span>Pay ₹{currentPrice}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {isFreeOfferNeedsEmailVerify && (
+                  <>
+                    <button
+                      type="button"
+                      disabled={sendingVerify}
+                      onClick={handleSendVerificationEmail}
+                      className="btn-primary text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                    >
+                      Send verification email
+                    </button>
+                    <button
+                      type="button"
+                      disabled={sendingVerify}
+                      onClick={handleRefreshVerification}
+                      className="btn-secondary text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                    >
+                      Refresh status
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setIsPaymentModalOpen(true)}
+                  className={`${isFreeOfferNeedsEmailVerify ? 'btn-secondary' : 'btn-primary'} text-xs uppercase tracking-wider cursor-pointer`}
+                >
+                  <span>Pay ₹{currentPrice}</span>
+                </button>
+              </div>
             </div>
           </div>
         )}
@@ -624,8 +707,12 @@ const UploadRelease = () => {
                     className="w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
                   >
                     <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
-                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Pay ₹{currentPrice} to enable upload</span>
-                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">Payment verification required</span>
+                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">
+                      {isFreeOfferNeedsEmailVerify ? 'Verify email for free upload' : `Pay ₹${currentPrice} to enable upload`}
+                    </span>
+                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">
+                      {isFreeOfferNeedsEmailVerify ? 'Email verification required for New Year offer' : 'Payment verification required'}
+                    </span>
                   </button>
                 ) : (
                   <div className="space-y-3">
@@ -690,8 +777,12 @@ const UploadRelease = () => {
                     className="w-full border border-dashed border-red-500/40 rounded-none p-8 flex flex-col items-center justify-center text-center bg-red-500/5 cursor-pointer transition-colors hover:bg-red-500/10"
                   >
                     <Lock className="w-8 h-8 text-red-600 dark:text-red-400 mb-2" />
-                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">Pay ₹{currentPrice} to enable upload</span>
-                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">Payment verification required</span>
+                    <span className="text-xs font-bold text-[#0a0a0a] dark:text-white">
+                      {isFreeOfferNeedsEmailVerify ? 'Verify email for free upload' : `Pay ₹${currentPrice} to enable upload`}
+                    </span>
+                    <span className="text-[10px] text-red-600 dark:text-red-400/80 mt-1">
+                      {isFreeOfferNeedsEmailVerify ? 'Email verification required for New Year offer' : 'Payment verification required'}
+                    </span>
                   </button>
                 ) : (
                   <div className="space-y-3">
