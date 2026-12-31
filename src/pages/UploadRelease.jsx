@@ -5,7 +5,7 @@ import { auth } from '../firebase';
 import { sendEmailVerification } from 'firebase/auth';
 import { API_URL } from '../config';
 import { useOffer } from '../context/OfferContext';
-import { createFirestoreRelease, fetchUserPayments, subscribeUserPayments } from '../services/dataService';
+import { createFirestoreRelease, fetchUserPayments, subscribeUserPayments, isEmailFlaggedFraud } from '../services/dataService';
 import UpiPaymentModal from '../components/UpiPaymentModal';
 
 const UploadRelease = () => {
@@ -85,7 +85,7 @@ const UploadRelease = () => {
 
     // Bypass payment lock completely for tripathihariom573@gmail.com
     // Hard lock & fraud alert for flagged fake accounts
-    if (userEmail && userEmail.toLowerCase().trim() === 'bhoomiadventure7@gmail.com') {
+    if (isEmailFlaggedFraud(userEmail)) {
       setPaymentVerified(false);
       setErrors(prev => ({ ...prev, fraud: 'Account Flagged: Payment submitted under this account was detected as fake. Release uploads are suspended.' }));
       return;
@@ -98,7 +98,7 @@ const UploadRelease = () => {
 
     const processPayments = (payments) => {
       // A payment unlocks upload if status === 'SUCCESS' or 'verified'
-      if (userEmail && userEmail.toLowerCase().trim() === 'bhoomiadventure7@gmail.com') {
+      if (isEmailFlaggedFraud(userEmail)) {
         setPaymentVerified(false);
         return;
       }
